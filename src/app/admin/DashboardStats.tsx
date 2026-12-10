@@ -126,7 +126,7 @@ export default function DashboardStats({
 
   return (
     <>
-      <div className="grid-auto">
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: "1rem" }}>
         {stats.map((stat) => {
           return (
             <div
@@ -137,11 +137,11 @@ export default function DashboardStats({
                 cursor: stat.noModal ? "default" : "pointer",
                 position: "relative",
                 overflow: "hidden",
-                borderRadius: "18px",
-                padding: "1.25rem 1.4rem",
+                borderRadius: "20px",
+                padding: "1.25rem 1.35rem",
                 display: "flex",
                 flexDirection: "column",
-                gap: "0.5rem",
+                gap: "0.55rem",
                 transition: "transform 0.2s ease, box-shadow 0.2s ease",
                 opacity: 1,
               }}
@@ -159,13 +159,13 @@ export default function DashboardStats({
             >
               {/* Colored top accent bar */}
               <div style={{
-                position: "absolute", top: 0, left: 0, right: 0, height: "3px",
+                position: "absolute", top: 0, left: 0, right: 0, height: "4px",
               }} className="dashboard-stat-accent" />
 
               {/* Upper row: Label + Icon */}
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginTop: "0.25rem" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "0.2rem" }}>
                 <span style={{
-                  color: "var(--text-muted)", fontSize: "0.75rem", fontWeight: 700,
+                  color: "var(--text-muted)", fontSize: "0.74rem", fontWeight: 800,
                   textTransform: "uppercase", letterSpacing: "0.06em", display: "block"
                 }}>
                   {stat.label}
@@ -173,7 +173,7 @@ export default function DashboardStats({
                 
                 {/* SVG Icon Box */}
                 <div className="dashboard-stat-icon" style={{
-                  width: "36px", height: "36px", borderRadius: "10px",
+                  width: "38px", height: "38px", borderRadius: "12px",
                   border: "1px solid",
                   display: "flex", alignItems: "center", justifyContent: "center",
                 }}>
@@ -183,8 +183,8 @@ export default function DashboardStats({
 
               {/* Stat Value */}
               <h3 style={{
-                fontSize: "1.75rem", fontWeight: 900, fontFamily: "var(--font-heading)",
-                color: "var(--text-main)"
+                fontSize: "1.85rem", fontWeight: 900, fontFamily: "var(--font-heading)",
+                color: "var(--text-main)", margin: "0.1rem 0"
               }}>
                 {stat.count}
               </h3>
@@ -192,10 +192,10 @@ export default function DashboardStats({
               {/* Footer View details */}
               {!stat.noModal && (
                 <div style={{
-                  marginTop: "0.25rem", fontSize: "0.72rem", fontWeight: 700,
-                  color: "var(--brand-primary-light)", display: "flex", alignItems: "center", gap: "0.2rem"
+                  marginTop: "0.15rem", fontSize: "0.74rem", fontWeight: 800,
+                  color: "var(--stat-accent)", display: "inline-flex", alignItems: "center", gap: "0.25rem"
                 }}>
-                  View details <span style={{ transition: "transform 0.2s" }}>→</span>
+                  View details <span>→</span>
                 </div>
               )}
             </div>

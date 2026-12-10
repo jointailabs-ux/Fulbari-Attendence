@@ -293,18 +293,46 @@ export default async function AdminDashboard() {
     const totalPendingAdvancesAmount = pendingAdvancesRecords.reduce((acc, curr) => acc + (curr.amount || 0), 0);
 
     return (
-      <div className="animate-slide-up" style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
-        <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem' }}>
-          <div>
-            <h1 className="text-gradient" style={{ fontSize: '3rem', marginBottom: '0.5rem' }}>Executive Overview</h1>
-            <p style={{ color: 'var(--text-muted)', fontSize: '1.1rem' }}>Welcome to the Fulbari Restora intelligence hub.</p>
+      <div className="animate-slide-up" style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
+        {/* Deep Violet Executive Overview Banner */}
+        <header className="violet-banner" style={{
+          borderRadius: '22px',
+          background: 'linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%)',
+          padding: '1.3rem 1.5rem',
+          boxShadow: '0 12px 28px rgba(109, 40, 217, 0.24)',
+          position: 'relative',
+          overflow: 'hidden',
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          flexWrap: 'wrap',
+          gap: '1rem'
+        }}>
+          <div style={{ position: 'absolute', right: '-20px', top: '-25px', width: '140px', height: '140px', borderRadius: '50%', background: 'rgba(255,255,255,0.07)', pointerEvents: 'none' }} />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.9rem', position: 'relative', zIndex: 1 }}>
+            <div style={{ width: '48px', height: '48px', borderRadius: '14px', background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.4rem', flexShrink: 0 }}>
+              📊
+            </div>
+            <div>
+              <h1 style={{ fontSize: '1.65rem', fontWeight: 900, margin: 0, color: '#ffffff', fontFamily: 'var(--font-heading)' }}>Executive Overview</h1>
+              <p style={{ color: 'rgba(255,255,255,0.86)', fontSize: '0.84rem', margin: '0.15rem 0 0 0' }}>Real-time operations, payroll & attendance summary.</p>
+            </div>
           </div>
-          <div style={{ display: 'flex', gap: '1rem' }}>
-            <button className="btn-modern btn-secondary">
-               Sync Data
+          <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap', position: 'relative', zIndex: 1 }}>
+            <button style={{
+              padding: '0.52rem 1rem', fontSize: '0.82rem', fontWeight: 800,
+              borderRadius: '999px', border: '1px solid rgba(255,255,255,0.32)',
+              background: 'rgba(255,255,255,0.16)', color: '#ffffff', cursor: 'pointer'
+            }}>
+              🔄 Sync Data
             </button>
-            <button className="btn-modern btn-primary">
-              Export Report
+            <button style={{
+              padding: '0.52rem 1.15rem', fontSize: '0.82rem', fontWeight: 900,
+              borderRadius: '999px', border: 'none', cursor: 'pointer',
+              background: 'rgba(255,255,255,0.95)', color: '#4c1d95',
+              boxShadow: '0 4px 12px rgba(0,0,0,0.16)'
+            }}>
+              📥 Export Report
             </button>
           </div>
         </header>

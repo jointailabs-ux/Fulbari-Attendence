@@ -252,51 +252,85 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     <div className="admin-shell">
       <div className="bg-mesh" />
 
-      {/* ── Desktop Sidebar ── */}
-      <aside className="sidebar-modern glass" style={{ borderRadius: 0, borderTop: "none", borderBottom: "none", borderLeft: "none", position: "sticky", top: 0, height: "100vh", overflowY: "auto" }}>
-        <div style={{ padding: "0 0.35rem 1.75rem 0.35rem", display: "flex", alignItems: "center", gap: "0.75rem" }}>
-          <div style={{ width: "40px", height: "40px", borderRadius: "13px", background: "linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontWeight: 900, fontSize: "1.2rem", fontFamily: "var(--font-heading)", boxShadow: "0 6px 16px rgba(109, 40, 217, 0.35)", flexShrink: 0 }}>
+      {/* ── Desktop Sidebar (Matching Deep Violet Dock Design) ── */}
+      <aside className="sidebar-modern violet-banner" style={{
+        borderRadius: 0,
+        borderTop: "none",
+        borderBottom: "none",
+        borderLeft: "none",
+        borderRight: "1px solid rgba(255,255,255,0.16)",
+        background: "linear-gradient(180deg, #3b0764 0%, #4c1d95 48%, #5b21b6 100%)",
+        boxShadow: "6px 0 28px rgba(59, 7, 100, 0.25)",
+        position: "sticky",
+        top: 0,
+        height: "100vh",
+        overflowY: "auto",
+        padding: "1.65rem 1.05rem"
+      }}>
+        <div style={{ padding: "0 0.35rem 1.5rem 0.35rem", display: "flex", alignItems: "center", gap: "0.75rem" }}>
+          <div style={{ width: "42px", height: "42px", borderRadius: "14px", background: "rgba(255,255,255,0.18)", border: "1px solid rgba(255,255,255,0.3)", display: "flex", alignItems: "center", justifyContent: "center", color: "#ffffff", fontWeight: 900, fontSize: "1.25rem", fontFamily: "var(--font-heading)", boxShadow: "0 6px 16px rgba(0,0,0,0.2)", flexShrink: 0 }}>
             F
           </div>
           <div>
-            <h2 className="text-gradient" style={{ fontSize: "1.55rem", fontWeight: "800", lineHeight: 1.05, margin: 0 }}>Fulbari</h2>
-            <p style={{ fontSize: "0.66rem", color: "var(--text-muted)", fontWeight: "700", letterSpacing: "0.14em", margin: "0.15rem 0 0" }}>CONTROL CENTER</p>
+            <h2 style={{ fontSize: "1.5rem", fontWeight: 900, lineHeight: 1.05, margin: 0, color: "#ffffff" }}>Fulbari</h2>
+            <p style={{ fontSize: "0.64rem", color: "rgba(255,255,255,0.78)", fontWeight: 700, letterSpacing: "0.14em", margin: "0.15rem 0 0" }}>CONTROL CENTER</p>
           </div>
         </div>
 
-        <nav style={{ display: "flex", flexDirection: "column", gap: "0.25rem" }}>
+        <nav style={{ display: "flex", flexDirection: "column", gap: "0.35rem" }}>
           {navLinks.map((link) => {
             const isActive = isLinkActive(link.href);
             const isKiosk = link.name === "Kiosk";
             return (
               <Link key={link.href} href={link.href}
-                className={`sidebar-link ${isActive ? "active" : ""}`}
-                style={isKiosk ? { background: "linear-gradient(135deg, rgba(124, 58, 237, 0.14) 0%, rgba(147, 51, 234, 0.08) 100%)", border: "1px solid rgba(124, 58, 237, 0.28)", borderRadius: "14px", marginTop: "0.85rem", color: "var(--brand-primary-light)" } : undefined}
+                style={{
+                  padding: "0.62rem 0.85rem",
+                  borderRadius: "999px",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "0.8rem",
+                  textDecoration: "none",
+                  background: isActive
+                    ? "rgba(255,255,255,0.96)"
+                    : isKiosk
+                      ? "rgba(255,255,255,0.14)"
+                      : "transparent",
+                  border: isActive
+                    ? "1px solid transparent"
+                    : isKiosk
+                      ? "1px solid rgba(255,255,255,0.26)"
+                      : "1px solid transparent",
+                  boxShadow: isActive ? "0 6px 18px rgba(0,0,0,0.22)" : "none",
+                  marginTop: isKiosk ? "0.75rem" : 0,
+                  color: isActive ? "#5b21b6" : "rgba(255,255,255,0.9)",
+                  transition: "all 0.2s ease",
+                }}
               >
                 <span style={{
-                  width: "32px", height: "32px", borderRadius: "10px",
+                  width: "32px", height: "32px", borderRadius: "50%",
                   display: "flex", alignItems: "center", justifyContent: "center",
-                  background: isActive ? link.color : link.bg,
-                  color: isActive ? "#ffffff" : link.color,
-                  boxShadow: isActive ? `0 4px 12px ${link.shadow}` : "none",
-                  transition: "all 0.2s ease", flexShrink: 0
+                  background: isActive ? "rgba(109, 40, 217, 0.14)" : "rgba(255,255,255,0.14)",
+                  color: isActive ? "#5b21b6" : "#ffffff",
+                  flexShrink: 0,
                 }}>
                   <link.icon />
                 </span>
-                <span style={{ fontWeight: isKiosk || isActive ? 800 : 700, fontSize: "0.9rem" }}>{link.name}</span>
+                <span style={{ fontWeight: isActive || isKiosk ? 900 : 700, fontSize: "0.88rem", color: isActive ? "#5b21b6" : "#ffffff" }}>
+                  {link.name}
+                </span>
               </Link>
             );
           })}
         </nav>
 
-        <div style={{ marginTop: "auto" }}>
+        <div style={{ marginTop: "auto", paddingTop: "1rem" }}>
           <button
             onClick={handleLogout}
             style={{
-              width: "100%", display: "flex", alignItems: "center", gap: "0.75rem",
-              padding: "0.9rem 1.25rem", borderRadius: "12px", border: "1px solid rgba(244,63,94,0.2)",
-              background: "rgba(244,63,94,0.06)", color: "var(--brand-secondary)",
-              cursor: "pointer", fontWeight: 700, fontSize: "0.9rem",
+              width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.65rem",
+              padding: "0.78rem 1.1rem", borderRadius: "999px", border: "1px solid rgba(255,255,255,0.24)",
+              background: "rgba(244,63,94,0.22)", color: "#ffffff",
+              cursor: "pointer", fontWeight: 800, fontSize: "0.86rem",
               transition: "all 0.2s ease", fontFamily: "var(--font-heading)"
             }}
           >
