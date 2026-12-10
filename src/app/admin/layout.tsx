@@ -273,7 +273,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 style={{
                   background: isActive ? "var(--brand-primary)" : link.bg,
                   border: `1px solid ${isActive ? "rgba(255,255,255,0.4)" : `${link.color}33`}`,
-                  color: isActive ? "#ffffff" : link.color,
+                  color: isActive ? "var(--text-on-primary)" : link.color,
                   boxShadow: isActive ? `0 4px 16px ${link.shadow}` : "none",
                 }}
               >
@@ -282,9 +282,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <span 
                 className="mobile-nav-label" 
                 style={{ 
-                  color: isActive ? "#ffffff" : link.color,
+                  color: isActive ? "var(--brand-primary)" : link.color,
                   fontWeight: isActive ? 900 : 700,
-                  opacity: isActive ? 1 : 0.8
+                  opacity: isActive ? 1 : 0.85
                 }}
               >
                 {link.short}
@@ -311,7 +311,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             style={{
               background: isMobileMenuOpen ? "var(--brand-primary)" : "var(--glass-hover)",
               border: "1px solid var(--glass-border)",
-              color: isMobileMenuOpen ? "#ffffff" : "var(--brand-primary-light)",
+              color: isMobileMenuOpen ? "var(--text-on-primary)" : "var(--brand-primary-light)",
               boxShadow: "none",
             }}
           >
@@ -320,9 +320,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <span 
             className="mobile-nav-label" 
             style={{ 
-              color: isMobileMenuOpen ? "#ffffff" : "var(--brand-primary-light)",
+              color: isMobileMenuOpen ? "var(--brand-primary)" : "var(--brand-primary-light)",
               fontWeight: isMobileMenuOpen ? 900 : 700,
-              opacity: isMobileMenuOpen ? 1 : 0.8
+              opacity: isMobileMenuOpen ? 1 : 0.85
             }}
           >
             MENU
@@ -353,21 +353,21 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             onClick={(e) => e.stopPropagation()}
             style={{
               width: "100%", maxWidth: "400px",
-              background: "rgba(12, 12, 22, 0.96)",
-              border: "1px solid rgba(255, 255, 255, 0.12)",
+              background: "var(--surface-overlay)",
+              border: "1px solid var(--glass-border)",
               borderRadius: "28px", padding: "1.75rem 1.4rem",
-              boxShadow: "0 30px 70px rgba(0, 0, 0, 0.9), 0 0 35px rgba(139, 92, 246, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1)",
+              boxShadow: "var(--glass-shadow)",
               display: "flex", flexDirection: "column", gap: "1.35rem"
             }}
           >
             {/* Header */}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
-                <div style={{ width: "38px", height: "38px", borderRadius: "12px", background: "var(--brand-primary)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.1rem" }}>
+                <div style={{ width: "38px", height: "38px", borderRadius: "12px", background: "var(--brand-primary)", color: "var(--text-on-primary)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.1rem" }}>
                   ⚡
                 </div>
                 <div>
-                  <h2 style={{ fontSize: "1.35rem", fontWeight: 900, color: "#fff", margin: 0, letterSpacing: "-0.01em" }}>
+                  <h2 style={{ fontSize: "1.35rem", fontWeight: 900, color: "var(--text-main)", margin: 0, letterSpacing: "-0.01em" }}>
                     ADMIN MENU
                   </h2>
                   <p style={{ fontSize: "0.65rem", color: "var(--text-muted)", margin: 0, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em" }}>
@@ -381,8 +381,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 onClick={() => setIsMobileMenuOpen(false)}
                 style={{
                   width: "34px", height: "34px", borderRadius: "50%",
-                  background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)",
-                  color: "#fff", display: "flex", alignItems: "center", justifyContent: "center",
+                  background: "var(--glass-hover)", border: "1px solid var(--glass-border)",
+                  color: "var(--text-main)", display: "flex", alignItems: "center", justifyContent: "center",
                   cursor: "pointer", transition: "all 0.2s"
                 }}
               >
@@ -412,8 +412,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                       display: "flex", alignItems: "center", justifyContent: "center",
                       background: isActive ? "var(--brand-primary)" : link.bg,
                       border: `1px solid ${isActive ? "rgba(255,255,255,0.4)" : `${link.color}40`}`,
-                      color: isActive ? "#fff" : link.color,
-                      boxShadow: isActive ? `0 8px 24px ${link.shadow}` : `0 4px 12px rgba(0,0,0,0.3)`,
+                      color: isActive ? "var(--text-on-primary)" : link.color,
+                      boxShadow: isActive ? `0 8px 24px ${link.shadow}` : "var(--glass-shadow)",
                       transition: "all 0.2s ease"
                     }}>
                       <link.icon />
@@ -421,7 +421,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     <span style={{
                       fontSize: "0.62rem", fontWeight: 800,
                       textTransform: "uppercase", letterSpacing: "0.05em",
-                      color: isActive ? "#fff" : link.color
+                      color: isActive ? "var(--brand-primary)" : link.color
                     }}>
                       {link.short}
                     </span>

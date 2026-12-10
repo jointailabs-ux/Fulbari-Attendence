@@ -402,7 +402,7 @@ function ActivityModal({ staffId, staffName, month, onClose }: { staffId: string
                   <div key={day.date} style={{ background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "14px", padding: "0.85rem 1rem", overflow: "hidden" }}>
                     {/* Date row */}
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.6rem" }}>
-                      <span style={{ fontSize: "0.78rem", fontWeight: 800, color: "#fff" }}>{fmtDate(day.date)}</span>
+                      <span style={{ fontSize: "0.78rem", fontWeight: 800, color: "var(--text-main)" }}>{fmtDate(day.date)}</span>
                       <div style={{ display: "flex", gap: "0.5rem" }}>
                         <span style={{ fontSize: "0.65rem", fontWeight: 700, color: "#10b981", background: "rgba(16,185,129,0.1)", border: "1px solid rgba(16,185,129,0.2)", padding: "0.15rem 0.5rem", borderRadius: "6px" }}>
                           {workHrs.toFixed(2)} hrs
@@ -422,7 +422,7 @@ function ActivityModal({ staffId, staffName, month, onClose }: { staffId: string
                           <div key={i} style={{ display: "flex", alignItems: "center", gap: "0.3rem", background: s.bg, border: `1px solid ${s.border}`, borderRadius: "8px", padding: "0.25rem 0.5rem" }}>
                             <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: s.dot, flexShrink: 0 }} />
                             <span style={{ fontSize: "0.65rem", fontWeight: 700, color: s.text }}>{ev.label}</span>
-                            <span style={{ fontSize: "0.62rem", color: "rgba(255,255,255,0.4)", fontFamily: "monospace" }}>{fmtTime(ev.time)}</span>
+                            <span style={{ fontSize: "0.62rem", color: "var(--text-muted)", fontFamily: "monospace" }}>{fmtTime(ev.time)}</span>
                           </div>
                         );
                       })}
@@ -646,9 +646,9 @@ export default function PayrollCalculationPage() {
                       <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
                         <Avatar name={r.name} index={idx} />
                         <div>
-                          <p style={{ fontWeight: 900, fontSize: "1.05rem", margin: 0, color: "#fff" }}>{r.name}</p>
+                          <p style={{ fontWeight: 900, fontSize: "1.05rem", margin: 0, color: "var(--text-main)" }}>{r.name}</p>
                           <p style={{ fontSize: "0.75rem", color: "var(--text-muted)", margin: "0.15rem 0 0 0" }}>
-                            {r.slotName || "Standard Slot"} &nbsp;•&nbsp; Monthly Base: <strong style={{ color: "#fff" }}>₹{r.monthlySalary.toLocaleString("en-IN")}</strong>
+                            {r.slotName || "Standard Slot"} &nbsp;•&nbsp; Monthly Base: <strong style={{ color: "var(--text-main)" }}>₹{r.monthlySalary.toLocaleString("en-IN")}</strong>
                           </p>
                         </div>
                       </div>
@@ -664,7 +664,7 @@ export default function PayrollCalculationPage() {
                             automaticFreeLeaves: r.automaticFreeLeaves ?? r.metrics.automaticFreeLeaves ?? freeLeaves,
                             adjustment: r.leaveBalanceAdjustment ?? null,
                           })}
-                          style={{ fontSize: "0.68rem", color: "#c084fc", background: "rgba(168,85,247,0.12)", border: "1px solid rgba(168,85,247,0.28)", padding: "0.25rem 0.6rem", borderRadius: "8px", fontWeight: 800, cursor: "pointer" }}
+                          style={{ fontSize: "0.68rem", color: "var(--brand-primary-light)", background: "rgba(168,85,247,0.12)", border: "1px solid rgba(168,85,247,0.28)", padding: "0.25rem 0.6rem", borderRadius: "8px", fontWeight: 800, cursor: "pointer" }}
                         >
                           🎁 Leave Earned: {freeLeaves} of 4 · {r.leaveBalanceAdjustment ? "Adjusted" : "Edit"}
                         </button>
@@ -692,13 +692,13 @@ export default function PayrollCalculationPage() {
 
                         {/* Absence context */}
                         {rawAbsentDays > 0 ? (
-                          <div style={{ fontSize: "0.65rem", color: "var(--text-muted)", padding: "0.25rem 0.5rem", background: "rgba(255,255,255,0.03)", borderRadius: "6px", lineHeight: 1.4 }}>
-                            📋 <strong style={{ color: "#fff" }}>{rawAbsentDays} absent</strong>:
+                          <div style={{ fontSize: "0.65rem", color: "var(--text-muted)", padding: "0.25rem 0.5rem", background: "var(--glass-hover)", borderRadius: "6px", lineHeight: 1.4 }}>
+                            📋 <strong style={{ color: "var(--text-main)" }}>{rawAbsentDays} absent</strong>:
                             {normalAbsences > 0 && <span> {normalAbsences}×1.0</span>}
                             {satCount > 0 && <span>, {satCount} Sat×1.5</span>}
                             {sunCount > 0 && <span>, {sunCount} Sun×1.5</span>}
                             {occCount > 0 && <span>, {occCount} Occ×1.5</span>}
-                            <strong style={{ color: "#a78bfa" }}> = {weightedLeaves}w | {freeLeavesUsedCount}w covered free ({freeLeaves} earned), {unpaidAbsences}w excess</strong>
+                            <strong style={{ color: "var(--brand-primary-light)" }}> = {weightedLeaves}w | {freeLeavesUsedCount}w covered free ({freeLeaves} earned), {unpaidAbsences}w excess</strong>
                           </div>
                         ) : (
                           <div style={{ fontSize: "0.65rem", color: "#10b981", padding: "0.25rem 0.5rem", background: "rgba(16,185,129,0.04)", borderRadius: "6px" }}>
@@ -723,8 +723,8 @@ export default function PayrollCalculationPage() {
                         {/* Row 3: Unused Earned Leave Pay */}
                         {unusedLeaveAmount > 0 ? (
                           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.4rem 0.7rem", background: "rgba(168,85,247,0.08)", border: "1px solid rgba(168,85,247,0.25)", borderRadius: "8px", fontSize: "0.72rem" }}>
-                            <span style={{ color: "var(--text-muted)" }}>🌟 <strong style={{ color: "#c084fc" }}>Unused Earned Leave Pay</strong> — {unusedFreeLeaves}d unused earned leave × ₹{dailyWage}</span>
-                            <span style={{ fontWeight: 900, color: "#c084fc", fontFamily: "monospace" }}>+ ₹{unusedLeaveAmount.toLocaleString("en-IN")}</span>
+                            <span style={{ color: "var(--text-muted)" }}>🌟 <strong style={{ color: "var(--brand-primary-light)" }}>Unused Earned Leave Pay</strong> — {unusedFreeLeaves}d unused earned leave × ₹{dailyWage}</span>
+                            <span style={{ fontWeight: 900, color: "var(--brand-primary-light)", fontFamily: "monospace" }}>+ ₹{unusedLeaveAmount.toLocaleString("en-IN")}</span>
                           </div>
                         ) : null}
 
@@ -752,7 +752,7 @@ export default function PayrollCalculationPage() {
 
                           return (
                             <div style={{ fontSize: "0.66rem", padding: "0.5rem 0.7rem", background: "rgba(168,85,247,0.07)", border: "1px dashed rgba(168,85,247,0.35)", borderRadius: "10px", color: "var(--text-muted)", lineHeight: 1.55 }}>
-                              <div style={{ color: "#c084fc", fontWeight: 800, marginBottom: "0.2rem", fontSize: "0.7rem" }}>
+                              <div style={{ color: "var(--brand-primary-light)", fontWeight: 800, marginBottom: "0.2rem", fontSize: "0.7rem" }}>
                                 ⏳ Today is the last day (Shift: {r.todayShiftStatus.shiftHours}) · {unusedFreeLeaves} earned leaves available
                               </div>
                               <div style={{ marginBottom: "0.15rem" }}>
@@ -761,7 +761,7 @@ export default function PayrollCalculationPage() {
                               <div>
                                 • If staff takes leave on 31st: <strong>₹{leaveShiftPay.toLocaleString("en-IN")}</strong> shift pay ({daysPresent}d) + <strong>₹{leavePaidLeaveAmt.toLocaleString("en-IN")}</strong> paid leave ({totalPaidLeavesCount}d) {remUnusedLeaves > 0 ? `+ <strong>₹${leaveUnusedPay.toLocaleString("en-IN")}</strong> unused leave pay (${remUnusedLeaves}d) ` : ""}= <strong style={{ color: "#38bdf8" }}>₹{leaveGross.toLocaleString("en-IN")} Gross</strong>
                               </div>
-                              <div style={{ color: "rgba(255,255,255,0.5)", fontSize: "0.62rem", marginTop: "0.25rem" }}>
+                              <div style={{ color: "var(--text-muted)", fontSize: "0.62rem", marginTop: "0.25rem" }}>
                                 ℹ️ Unused leave pay activates once the last day shift starts.
                               </div>
                             </div>
@@ -784,17 +784,17 @@ export default function PayrollCalculationPage() {
 
                       {/* Secondary stats row */}
                       <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.4rem", fontSize: "0.72rem" }}>
-                        <div style={{ padding: "0.35rem 0.55rem", background: "rgba(255,255,255,0.02)", borderRadius: "7px", border: "1px solid rgba(255,255,255,0.03)" }}>
+                        <div style={{ padding: "0.35rem 0.55rem", background: "var(--glass-hover)", borderRadius: "7px", border: "1px solid var(--glass-border)" }}>
                           <span style={{ display: "block", fontSize: "0.55rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Daily Wage</span>
-                          <span style={{ fontWeight: 800, color: "#fff" }}>₹{dailyWage}</span>
+                          <span style={{ fontWeight: 800, color: "var(--text-main)" }}>₹{dailyWage}</span>
                         </div>
-                        <div style={{ padding: "0.35rem 0.55rem", background: "rgba(255,255,255,0.02)", borderRadius: "7px", border: "1px solid rgba(255,255,255,0.03)" }}>
+                        <div style={{ padding: "0.35rem 0.55rem", background: "var(--glass-hover)", borderRadius: "7px", border: "1px solid var(--glass-border)" }}>
                           <span style={{ display: "block", fontSize: "0.55rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Days Worked</span>
                           <span style={{ fontWeight: 800, color: "#10b981" }}>{daysPresent} / {totalDays}</span>
                         </div>
-                        <div style={{ padding: "0.35rem 0.55rem", background: "rgba(255,255,255,0.02)", borderRadius: "7px", border: "1px solid rgba(255,255,255,0.03)" }}>
+                        <div style={{ padding: "0.35rem 0.55rem", background: "var(--glass-hover)", borderRadius: "7px", border: "1px solid var(--glass-border)" }}>
                           <span style={{ display: "block", fontSize: "0.55rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Leave Earned</span>
-                          <span style={{ fontWeight: 800, color: "#c084fc" }}>{freeLeaves} / 4 earned</span>
+                          <span style={{ fontWeight: 800, color: "var(--brand-primary-light)" }}>{freeLeaves} / 4 earned</span>
                         </div>
                       </div>
                     </div>
@@ -810,9 +810,9 @@ export default function PayrollCalculationPage() {
                             {r.advanceDetails && r.advanceDetails.length > 0 && (
                               <div style={{ marginTop: "0.2rem", display: "flex", flexDirection: "column", gap: "0.1rem" }}>
                                 {r.advanceDetails.map((adv: any, i: number) => (
-                                  <span key={adv.id || i} style={{ fontSize: "0.62rem", color: "#fdba74", fontWeight: 700 }}>
+                                  <span key={adv.id || i} style={{ fontSize: "0.62rem", color: "var(--status-warning)", fontWeight: 700 }}>
                                     📅 Taken: {adv.formattedDate} {r.advanceDetails.length > 1 ? `(₹${adv.amount.toLocaleString("en-IN")})` : ""}
-                                    {adv.targetMonthYear && <span style={{ color: "#c084fc", marginLeft: "0.35rem" }}>• Cuts: {adv.targetMonthYear}</span>}
+                                    {adv.targetMonthYear && <span style={{ color: "var(--brand-primary-light)", marginLeft: "0.35rem" }}>• Cuts: {adv.targetMonthYear}</span>}
                                   </span>
                                 ))}
                               </div>

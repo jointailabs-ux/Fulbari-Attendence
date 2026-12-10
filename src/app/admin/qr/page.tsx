@@ -149,12 +149,12 @@ export default function SlotManagement() {
                 <button 
                   onClick={() => { setEditingSlot(slot); setIsEditModalOpen(true); }}
                   style={{
-                    background: "rgba(255,255,255,0.03)", border: "1px solid var(--glass-border)",
+                    background: "var(--glass-hover)", border: "1px solid var(--glass-border)",
                     color: "var(--text-muted)", borderRadius: "8px", padding: "0.35rem 0.6rem",
                     cursor: "pointer", fontSize: "0.65rem", fontWeight: "700", transition: "all 0.2s"
                   }}
-                  onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.08)"; e.currentTarget.style.color = "#fff"; }}
-                  onMouseLeave={e => { e.currentTarget.style.background = "rgba(255,255,255,0.03)"; e.currentTarget.style.color = "var(--text-muted)"; }}
+                  onMouseEnter={e => { e.currentTarget.style.background = "var(--bg-elevated)"; e.currentTarget.style.color = "var(--text-main)"; }}
+                  onMouseLeave={e => { e.currentTarget.style.background = "var(--glass-hover)"; e.currentTarget.style.color = "var(--text-muted)"; }}
                 >
                   EDIT
                 </button>

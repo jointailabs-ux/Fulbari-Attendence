@@ -250,9 +250,9 @@ export default function StaffManagement() {
                     </Link>
                     <button
                       onClick={() => { setEditingStaff(staff); setIsEditModalOpen(true); }}
-                      style={{ padding: "0.5rem 0.75rem", borderRadius: "10px", border: "1px solid rgba(255,255,255,0.08)", background: "rgba(255,255,255,0.03)", color: "var(--text-muted)", cursor: "pointer", fontSize: "0.78rem", fontWeight: 700, transition: "all 0.2s" }}
-                      onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.08)"; (e.currentTarget as HTMLButtonElement).style.color = "#fff"; }}
-                      onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.03)"; (e.currentTarget as HTMLButtonElement).style.color = "var(--text-muted)"; }}
+                      style={{ padding: "0.5rem 0.75rem", borderRadius: "10px", border: "1px solid var(--glass-border)", background: "var(--glass-hover)", color: "var(--text-muted)", cursor: "pointer", fontSize: "0.78rem", fontWeight: 700, transition: "all 0.2s" }}
+                      onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = "var(--bg-elevated)"; (e.currentTarget as HTMLButtonElement).style.color = "var(--text-main)"; }}
+                      onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = "var(--glass-hover)"; (e.currentTarget as HTMLButtonElement).style.color = "var(--text-muted)"; }}
                     >
                       Edit
                     </button>

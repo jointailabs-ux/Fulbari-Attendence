@@ -251,7 +251,7 @@ function ActivityModal({ staff, date, onClose }: { staff: RosterItem; date: stri
                       <div style={{ flex: 1, paddingBottom: isLast ? "0" : "0.55rem" }}>
                         <div style={{ background: s.bg, border: `1px solid ${s.border}`, borderRadius: "10px", padding: "0.55rem 0.85rem", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem" }}>
                           <span style={{ fontWeight: 700, fontSize: "0.82rem", color: s.text }}>{ev.label}</span>
-                          <span style={{ fontSize: "0.72rem", color: "rgba(255,255,255,0.4)", fontFamily: "monospace", fontWeight: 600, whiteSpace: "nowrap" }}>{fmtTime(ev.time)}</span>
+                          <span style={{ fontSize: "0.72rem", color: "var(--text-muted)", fontFamily: "monospace", fontWeight: 600, whiteSpace: "nowrap" }}>{fmtTime(ev.time)}</span>
                         </div>
                       </div>
                     </div>
@@ -275,9 +275,9 @@ function ActivityModal({ staff, date, onClose }: { staff: RosterItem; date: stri
         <div style={{ padding: "0.85rem 1.4rem", borderTop: "1px solid rgba(255,255,255,0.05)", display: "flex", gap: "0.6rem", flexShrink: 0 }}>
           <Link
             href={`/admin/staff/${staff.id}`}
-            style={{ flex: 1, textAlign: "center", padding: "0.65rem", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "12px", color: "var(--text-muted)", fontSize: "0.78rem", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem", transition: "all 0.2s" }}
-            onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.09)"; e.currentTarget.style.color = "#fff"; }}
-            onMouseLeave={e => { e.currentTarget.style.background = "rgba(255,255,255,0.04)"; e.currentTarget.style.color = "var(--text-muted)"; }}
+            style={{ flex: 1, textAlign: "center", padding: "0.65rem", background: "var(--glass-hover)", border: "1px solid var(--glass-border)", borderRadius: "12px", color: "var(--text-muted)", fontSize: "0.78rem", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem", transition: "all 0.2s" }}
+            onMouseEnter={e => { e.currentTarget.style.background = "var(--bg-elevated)"; e.currentTarget.style.color = "var(--text-main)"; }}
+            onMouseLeave={e => { e.currentTarget.style.background = "var(--glass-hover)"; e.currentTarget.style.color = "var(--text-muted)"; }}
           >
             Full Profile →
           </Link>

@@ -30,12 +30,12 @@ export default function AdvanceTargetMonthField({
   );
   const previousMonth = monthValue(previousDate);
   const selectedStyle = {
-    background: "rgba(139,92,246,0.2)",
-    borderColor: "rgba(139,92,246,0.7)",
-    color: "#fff",
+    background: "var(--brand-primary)",
+    borderColor: "var(--brand-primary)",
+    color: "var(--text-on-primary)",
   };
   const unselectedStyle = {
-    background: "rgba(255,255,255,0.04)",
+    background: "var(--glass-hover)",
     borderColor: "var(--glass-border)",
     color: "var(--text-muted)",
   };

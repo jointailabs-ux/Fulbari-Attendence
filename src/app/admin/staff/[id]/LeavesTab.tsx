@@ -88,8 +88,8 @@ export default function LeavesTab({ staffId }: { staffId: string }) {
                 key={req.id}
                 style={{
                   borderRadius: "18px", overflow: "hidden",
-                  background: "rgba(12,12,18,0.75)",
-                  border: "1px solid rgba(255,255,255,0.07)",
+                  background: "var(--bg-card)",
+                  border: "1px solid var(--glass-border)",
                   backdropFilter: "blur(20px)",
                   padding: "1.1rem 1.25rem",
                   display: "flex", flexDirection: "column", gap: "0.75rem",
@@ -105,7 +105,7 @@ export default function LeavesTab({ staffId }: { staffId: string }) {
                       {startStr} {startStr !== endStr ? `to ${endStr}` : ""}
                     </h3>
                     <p style={{ fontSize: "0.7rem", color: "var(--text-muted)", marginTop: "0.1rem" }}>
-                      Duration: <strong style={{ color: "#fff" }}>{req.type === "FULL" ? "Full Day" : "Half Day"}</strong>
+                      Duration: <strong style={{ color: "var(--text-main)" }}>{req.type === "FULL" ? "Full Day" : "Half Day"}</strong>
                     </p>
                   </div>
                   <span style={{

@@ -238,7 +238,7 @@ export default function FinancialsManagement() {
                   {/* Deduction Target Month Display */}
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.4rem 0.65rem", background: "rgba(255,255,255,0.02)", borderRadius: "8px", border: "1px solid rgba(255,255,255,0.05)", fontSize: "0.72rem" }}>
                     <span style={{ color: "var(--text-muted)", fontWeight: 700 }}>CUTS FROM PAYSLIP:</span>
-                    <span style={{ fontWeight: 800, color: adv.targetMonthYear ? "#a78bfa" : "#38bdf8", background: adv.targetMonthYear ? "rgba(167,139,250,0.12)" : "rgba(56,189,248,0.12)", padding: "0.2rem 0.5rem", borderRadius: "6px" }}>
+                    <span style={{ fontWeight: 800, color: adv.targetMonthYear ? "var(--brand-primary-light)" : "var(--status-info)", background: adv.targetMonthYear ? "var(--glass-hover)" : "rgba(56,189,248,0.12)", padding: "0.2rem 0.5rem", borderRadius: "6px" }}>
                       {adv.targetMonthYear ? formatYM(adv.targetMonthYear) : `Auto (${new Date(adv.date).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })})`}
                     </span>
                   </div>
@@ -247,8 +247,8 @@ export default function FinancialsManagement() {
                     <button
                       onClick={() => { setEditingAdv(adv); setIsEditModalOpen(true); }}
                       style={{
-                        flex: 1, padding: "0.45rem", borderRadius: "8px", border: "1px solid rgba(139,92,246,0.3)",
-                        background: "rgba(139,92,246,0.1)", color: "#c084fc", cursor: "pointer",
+                        flex: 1, padding: "0.45rem", borderRadius: "8px", border: "1px solid var(--glass-border-hover)",
+                        background: "var(--glass-hover)", color: "var(--brand-primary-light)", cursor: "pointer",
                         fontSize: "0.75rem", fontWeight: 700, transition: "all 0.2s"
                       }}
                       onMouseEnter={e => { e.currentTarget.style.background = "rgba(139,92,246,0.2)"; }}
@@ -316,7 +316,7 @@ export default function FinancialsManagement() {
                     <p style={{ fontWeight: 800, fontSize: "0.95rem" }}>{adv.staff?.name}</p>
                     <p style={{ fontSize: "0.75rem", color: "var(--text-muted)" }}>
                       Disbursed on {new Date(adv.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
-                      <span style={{ marginLeft: "0.5rem", color: adv.targetMonthYear ? "#c084fc" : "#38bdf8", fontWeight: 700 }}>
+                      <span style={{ marginLeft: "0.5rem", color: adv.targetMonthYear ? "var(--brand-primary-light)" : "var(--status-info)", fontWeight: 700 }}>
                         • Cuts from: {adv.targetMonthYear ? formatYM(adv.targetMonthYear) : `Auto (${new Date(adv.date).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })})`}
                       </span>
                     </p>
@@ -324,7 +324,7 @@ export default function FinancialsManagement() {
                   <div style={{ display: "flex", alignItems: "center", gap: "1.5rem" }}>
                     <div style={{ textAlign: "right" }}>
                       <p style={{ fontSize: "0.65rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Amount</p>
-                      <p style={{ fontWeight: 900, fontSize: "1.1rem", color: adv.isActive ? "#ff6b8b" : "var(--text-muted)" }}>
+                      <p style={{ fontWeight: 900, fontSize: "1.1rem", color: adv.isActive ? "var(--status-danger)" : "var(--text-muted)" }}>
                         ₹{adv.amount}
                       </p>
                     </div>
@@ -421,7 +421,7 @@ export default function FinancialsManagement() {
               <div>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "0.4rem" }}>
                   <FormLabel>Deduct From Payslip Month</FormLabel>
-                  <span style={{ fontSize: "0.68rem", color: "#a78bfa", fontWeight: 700 }}>Change Target Month</span>
+                  <span style={{ fontSize: "0.68rem", color: "var(--brand-primary-light)", fontWeight: 700 }}>Change Target Month</span>
                 </div>
 
                 <div style={{ display: "flex", gap: "0.5rem", marginBottom: "0.6rem" }}>
@@ -430,28 +430,28 @@ export default function FinancialsManagement() {
                     onClick={() => setEditingAdv({ ...editingAdv, targetMonthYear: prevMonthStr })}
                     style={{
                       flex: 1, padding: "0.45rem 0.5rem", borderRadius: "10px", fontSize: "0.74rem", fontWeight: 800,
-                      background: editingAdv?.targetMonthYear === prevMonthStr ? "rgba(139,92,246,0.25)" : "rgba(255,255,255,0.04)",
-                      border: `1px solid ${editingAdv?.targetMonthYear === prevMonthStr ? "#a78bfa" : "rgba(255,255,255,0.08)"}`,
-                      color: editingAdv?.targetMonthYear === prevMonthStr ? "#fff" : "var(--text-muted)", cursor: "pointer",
+                      background: editingAdv?.targetMonthYear === prevMonthStr ? "var(--brand-primary)" : "var(--glass-hover)",
+                      border: `1px solid ${editingAdv?.targetMonthYear === prevMonthStr ? "var(--brand-primary)" : "var(--glass-border)"}`,
+                      color: editingAdv?.targetMonthYear === prevMonthStr ? "var(--text-on-primary)" : "var(--text-muted)", cursor: "pointer",
                       display: "flex", flexDirection: "column", alignItems: "center", gap: "0.15rem", transition: "all 0.15s"
                     }}
                   >
                     <span>⬅️ Prev Month</span>
-                    <span style={{ color: "#c084fc", fontSize: "0.68rem" }}>{formatYM(prevMonthStr)}</span>
+                    <span style={{ color: editingAdv?.targetMonthYear === prevMonthStr ? "var(--text-on-primary)" : "var(--brand-primary-light)", fontSize: "0.68rem", opacity: 0.9 }}>{formatYM(prevMonthStr)}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setEditingAdv({ ...editingAdv, targetMonthYear: currentMonthStr })}
                     style={{
                       flex: 1, padding: "0.45rem 0.5rem", borderRadius: "10px", fontSize: "0.74rem", fontWeight: 800,
-                      background: editingAdv?.targetMonthYear === currentMonthStr ? "rgba(16,185,129,0.25)" : "rgba(255,255,255,0.04)",
-                      border: `1px solid ${editingAdv?.targetMonthYear === currentMonthStr ? "#34d399" : "rgba(255,255,255,0.08)"}`,
-                      color: editingAdv?.targetMonthYear === currentMonthStr ? "#fff" : "var(--text-muted)", cursor: "pointer",
+                      background: editingAdv?.targetMonthYear === currentMonthStr ? "var(--status-success)" : "var(--glass-hover)",
+                      border: `1px solid ${editingAdv?.targetMonthYear === currentMonthStr ? "var(--status-success)" : "var(--glass-border)"}`,
+                      color: editingAdv?.targetMonthYear === currentMonthStr ? "var(--text-on-primary)" : "var(--text-muted)", cursor: "pointer",
                       display: "flex", flexDirection: "column", alignItems: "center", gap: "0.15rem", transition: "all 0.15s"
                     }}
                   >
                     <span>📅 Current Month</span>
-                    <span style={{ color: "#34d399", fontSize: "0.68rem" }}>{formatYM(currentMonthStr)}</span>
+                    <span style={{ color: editingAdv?.targetMonthYear === currentMonthStr ? "var(--text-on-primary)" : "var(--status-success)", fontSize: "0.68rem", opacity: 0.9 }}>{formatYM(currentMonthStr)}</span>
                   </button>
                 </div>
 

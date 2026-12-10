@@ -444,7 +444,7 @@ export default function StaffProfilePage() {
           <div className="animate-slide-up" style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
             <div className="glass" style={{ padding: "1rem 1.2rem", borderRadius: "16px", border: "1px solid var(--glass-border)" }}>
               <h2 style={{ fontSize: "1.2rem", fontWeight: 900, color: "var(--text-main)", margin: 0 }}>This month&apos;s pay</h2>
-              <p style={{ fontSize: "0.9rem", color: "#cbd5e1", margin: "0.25rem 0 0" }}>{formatMonth(staff.currentMonth.month)}</p>
+              <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", margin: "0.25rem 0 0" }}>{formatMonth(staff.currentMonth.month)}</p>
             </div>
             <SalaryBreakdown
               viewer="staff"
@@ -490,7 +490,7 @@ export default function StaffProfilePage() {
             <div className="glass" style={{ padding: "1.4rem", borderRadius: "20px", border: "1px solid var(--glass-border)" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.2rem", flexWrap: "wrap", gap: "0.75rem" }}>
                 <div>
-                  <h2 style={{ fontSize: "1.15rem", fontWeight: 900, margin: 0, color: "#fff" }}>Day-by-Day Activity Logs</h2>
+                  <h2 style={{ fontSize: "1.15rem", fontWeight: 900, margin: 0, color: "var(--text-main)" }}>Day-by-Day Activity Logs</h2>
                   <p style={{ fontSize: "0.8rem", color: "var(--text-muted)", margin: "0.15rem 0 0 0" }}>
                     Your punch times, break logs, and shift status for {formatMonth(staff.currentMonth.month)}
                   </p>
@@ -528,7 +528,7 @@ export default function StaffProfilePage() {
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.6rem" }}>
                           <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
                             <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: isManualAbsent ? "#fb7185" : isCompleted ? "#10b981" : isPresent ? "#06b6d4" : "#94a3b8" }} />
-                            <span style={{ fontSize: "0.9rem", fontWeight: 800, color: "#fff" }}>{fmtDate(day.date)}</span>
+                            <span style={{ fontSize: "0.9rem", fontWeight: 800, color: "var(--text-main)" }}>{fmtDate(day.date)}</span>
                             {day.isOccasion && (
                               <span style={{ fontSize: "0.65rem", background: "rgba(251,146,60,0.12)", border: "1px solid rgba(251,146,60,0.3)", color: "#fb923c", padding: "0.15rem 0.45rem", borderRadius: "6px", fontWeight: 800 }}>
                                 🎉 {day.occasionName || "Occasion"}
@@ -538,7 +538,7 @@ export default function StaffProfilePage() {
                           <span style={{
                             fontSize: "0.72rem", fontWeight: 800, padding: "0.2rem 0.6rem", borderRadius: "6px",
                             background: isManualAbsent ? "rgba(244,63,94,0.12)" : isCompleted ? "rgba(16,185,129,0.12)" : isPresent ? "rgba(6,182,212,0.12)" : "rgba(148,163,184,0.1)",
-                            color: isManualAbsent ? "#fb7185" : isCompleted ? "#10b981" : isPresent ? "#06b6d4" : "#94a3b8",
+                            color: isManualAbsent ? "#fb7185" : isCompleted ? "#10b981" : isPresent ? "#06b6d4" : "var(--text-muted)",
                             border: `1px solid ${isManualAbsent ? "rgba(244,63,94,0.25)" : isCompleted ? "rgba(16,185,129,0.25)" : isPresent ? "rgba(6,182,212,0.25)" : "rgba(148,163,184,0.2)"}`
                           }}>
                             {isManualAbsent ? "Absent (manual)" : isManualPresent ? "Present (manual)" : isCompleted ? "✓ Shift Done" : isPresent ? "🟢 On Shift" : "🔘 Marked"}
@@ -627,7 +627,7 @@ export default function StaffProfilePage() {
                           <span style={{ fontSize: "1.2rem" }}>🗓️</span>
                         </div>
                         <div>
-                          <p style={{ fontWeight: 900, fontSize: "1.15rem", color: "#fff", margin: 0 }}>{formatMonth(rec.monthYear)}</p>
+                          <p style={{ fontWeight: 900, fontSize: "1.15rem", color: "var(--text-main)", margin: 0 }}>{formatMonth(rec.monthYear)}</p>
                           <p style={{ fontSize: "0.8rem", color: "var(--text-muted)", margin: "0.15rem 0 0 0" }}>
                             Disbursed on {new Date(rec.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                           </p>
@@ -721,7 +721,7 @@ export default function StaffProfilePage() {
                       
                       <div style={{ background: "rgba(255,255,255,0.03)", padding: "0.75rem 0.9rem", borderRadius: "10px", border: "1px solid var(--glass-border)" }}>
                         <span style={{ display: "block", fontSize: "0.65rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.2rem" }}>Reason</span>
-                        <p style={{ fontSize: "0.9rem", color: "#fff", margin: 0 }}>{req.reason}</p>
+                        <p style={{ fontSize: "0.9rem", color: "var(--text-main)", margin: 0 }}>{req.reason}</p>
                       </div>
                     </div>
                   );
@@ -748,7 +748,7 @@ export default function StaffProfilePage() {
                   <div style={{ fontSize: "1.5rem" }}>{item.icon}</div>
                   <div>
                     <p style={{ fontSize: "0.72rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", margin: 0 }}>{item.label}</p>
-                    <p style={{ fontWeight: 700, fontSize: "0.95rem", marginTop: "0.2rem", color: "#fff", margin: 0 }}>{item.value}</p>
+                    <p style={{ fontWeight: 700, fontSize: "0.95rem", marginTop: "0.2rem", color: "var(--text-main)", margin: 0 }}>{item.value}</p>
                   </div>
                 </div>
               ))}

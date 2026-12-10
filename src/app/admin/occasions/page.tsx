@@ -261,13 +261,13 @@ export default function OccasionsCalendarPage() {
         }
         .occasion-event-tag {
           margin-top: 0.25rem;
-          background: rgba(0,0,0,0.5);
+          background: var(--bg-elevated);
           padding: 0.25rem 0.35rem;
           border-radius: 6px;
-          border: 1px solid rgba(251,191,36,0.3);
+          border: 1px solid rgba(251,191,36,0.35);
           font-size: 0.65rem;
           font-weight: 800;
-          color: #fff;
+          color: var(--text-main);
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -389,7 +389,7 @@ export default function OccasionsCalendarPage() {
               1.5x CUT
             </span>
           </div>
-          <p style={{ fontSize: "1.6rem", fontWeight: 900, color: "#fff", margin: "0.3rem 0 0 0" }}>
+          <p style={{ fontSize: "1.6rem", fontWeight: 900, color: "var(--text-main)", margin: "0.3rem 0 0 0" }}>
             {totalWeekendDaysThisMonth} <span style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: 600 }}>Sat & Sun days</span>
           </p>
           <p style={{ fontSize: "0.7rem", color: "var(--text-muted)", margin: "0.3rem 0 0 0" }}>
@@ -407,7 +407,7 @@ export default function OccasionsCalendarPage() {
               1.5x CUT
             </span>
           </div>
-          <p style={{ fontSize: "1.6rem", fontWeight: 900, color: "#fff", margin: "0.3rem 0 0 0" }}>
+          <p style={{ fontSize: "1.6rem", fontWeight: 900, color: "var(--text-main)", margin: "0.3rem 0 0 0" }}>
             {totalOccasionsThisMonth} <span style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: 600 }}>special events</span>
           </p>
           <p style={{ fontSize: "0.7rem", color: "var(--text-muted)", margin: "0.3rem 0 0 0" }}>
@@ -425,7 +425,7 @@ export default function OccasionsCalendarPage() {
               4.0 FREE
             </span>
           </div>
-          <p style={{ fontSize: "1.6rem", fontWeight: 900, color: "#fff", margin: "0.3rem 0 0 0" }}>
+          <p style={{ fontSize: "1.6rem", fontWeight: 900, color: "var(--text-main)", margin: "0.3rem 0 0 0" }}>
             4.0 <span style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: 600 }}>Paid Leaves / Staff</span>
           </p>
           <p style={{ fontSize: "0.7rem", color: "var(--text-muted)", margin: "0.3rem 0 0 0" }}>
