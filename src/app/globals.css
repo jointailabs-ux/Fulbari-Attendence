@@ -30,6 +30,8 @@
   --status-danger: #df858b;
   --status-warning: #d2a96c;
   --status-info: #9aa8c2;
+  --brand-accent-soft: var(--glass-hover);
+  --brand-accent-border: var(--glass-border);
   --radius-xl: 32px;
   --radius-lg: 24px;
   --radius-md: 16px;
@@ -43,6 +45,8 @@
   --brand-primary-light: #5d427f;
   --brand-secondary: #b84d58;
   --brand-accent: #28796f;
+  --brand-accent-soft: #e8f3f1;
+  --brand-accent-border: #c9e2dc;
   --bg-dark: #f3f5f8;
   --bg-surface: #ffffff;
   --bg-card: #ffffff;

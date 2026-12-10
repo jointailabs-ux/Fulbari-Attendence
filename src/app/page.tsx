@@ -245,10 +245,10 @@ export default function Home() {
           <a href="/staff" style={{
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
             width: '100%', padding: '0.75rem',
-            background: 'var(--glass-hover)',
-            border: '1px solid var(--glass-border)',
+            background: 'var(--brand-accent-soft)',
+            border: '1px solid var(--brand-accent-border)',
             borderRadius: '12px', fontWeight: 700, fontSize: '0.9rem',
-            color: 'var(--brand-primary-light)',
+            color: 'var(--brand-accent)',
             transition: 'all 0.2s ease',
           }}
           onMouseEnter={e => (e.currentTarget.style.background = 'var(--bg-elevated)')}

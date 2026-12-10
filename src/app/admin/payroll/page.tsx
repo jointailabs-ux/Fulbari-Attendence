@@ -364,11 +364,11 @@ export default function PayrollCalculationPage() {
         {/* Summary Cards */}
         <div className="grid-auto">
           {/* Total Released */}
-          <div className="glass" style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "var(--bg-card)", border: "1px solid var(--glass-border)", padding: "1.1rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.4rem" }}>
-            <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "var(--brand-primary)" }} />
+          <div className="glass dashboard-stat" data-tone="green" style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "var(--bg-card)", border: "1px solid var(--glass-border)", padding: "1.1rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.4rem" }}>
+            <div className="dashboard-stat-accent" style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px" }} />
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginTop: "0.25rem" }}>
               <span style={{ color: "var(--text-muted)", fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em" }}>Total Salary Expense</span>
-              <div style={{ width: "32px", height: "32px", borderRadius: "8px", background: "var(--glass-hover)", border: "1px solid var(--glass-border)", color: "var(--brand-primary-light)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <div className="dashboard-stat-icon" style={{ width: "32px", height: "32px", borderRadius: "8px", border: "1px solid", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
               </div>
             </div>
@@ -377,11 +377,11 @@ export default function PayrollCalculationPage() {
           </div>
 
           {/* Pending */}
-          <div className="glass" style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "var(--bg-card)", border: "1px solid var(--glass-border)", padding: "1.1rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.4rem" }}>
-            <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "var(--brand-primary)" }} />
+          <div className="glass dashboard-stat" data-tone="amber" style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "var(--bg-card)", border: "1px solid var(--glass-border)", padding: "1.1rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.4rem" }}>
+            <div className="dashboard-stat-accent" style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px" }} />
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginTop: "0.25rem" }}>
               <span style={{ color: "var(--text-muted)", fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em" }}>Pending Payouts</span>
-              <div style={{ width: "32px", height: "32px", borderRadius: "8px", background: "var(--glass-hover)", border: "1px solid var(--glass-border)", color: "var(--brand-primary-light)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <div className="dashboard-stat-icon" style={{ width: "32px", height: "32px", borderRadius: "8px", border: "1px solid", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
               </div>
             </div>
@@ -390,15 +390,15 @@ export default function PayrollCalculationPage() {
           </div>
 
           {/* Month picker */}
-          <div className="glass" style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "var(--bg-card)", border: "1px solid var(--glass-border)", padding: "1.1rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.4rem", justifyContent: "space-between" }}>
-            <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "var(--brand-primary)" }} />
+          <div className="glass dashboard-stat" data-tone="blue" style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "var(--bg-card)", border: "1px solid var(--glass-border)", padding: "1.1rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.4rem", justifyContent: "space-between" }}>
+            <div className="dashboard-stat-accent" style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px" }} />
             <span style={{ color: "var(--text-muted)", fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", marginTop: "0.25rem" }}>Select Cycle</span>
             <input type="month" className="input-modern" style={{ width: "100%", padding: "0.45rem 0.75rem", fontSize: "0.85rem", background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.08)", marginTop: "0.2rem" }} value={month} onChange={(e) => setMonth(e.target.value)} />
           </div>
 
           {/* PF toggle */}
-          <div className="glass" style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "var(--bg-card)", border: "1px solid var(--glass-border)", padding: "1.1rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.4rem", justifyContent: "space-between" }}>
-            <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "var(--brand-primary)" }} />
+          <div className="glass dashboard-stat" data-tone="violet" style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "var(--bg-card)", border: "1px solid var(--glass-border)", padding: "1.1rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.4rem", justifyContent: "space-between" }}>
+            <div className="dashboard-stat-accent" style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px" }} />
             <span style={{ color: "var(--text-muted)", fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", marginTop: "0.25rem" }}>PF Deduction (12%)</span>
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginTop: "0.4rem" }}>
               <button onClick={() => setPfEnabled(!pfEnabled)} style={{ width: "48px", height: "26px", borderRadius: "13px", background: pfEnabled ? "var(--brand-primary)" : "var(--bg-elevated)", border: "none", cursor: "pointer", position: "relative", transition: "all 0.3s" }}>
