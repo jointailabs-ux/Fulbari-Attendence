@@ -493,11 +493,10 @@ export default function KioskPage() {
     >
       <div className="bg-mesh" />
 
-      {/* ── Top-left Exit to Homepage Button ── */}
-      <div style={{ position: "fixed", top: "1rem", left: "1rem", zIndex: 50 }}>
+      <div className="kiosk-topbar">
         <a
           href={isAdminOrigin ? "/admin" : "/"}
-          className="glass glass-hover"
+          className="kiosk-home-link glass glass-hover"
           style={{
             display: "inline-flex",
             alignItems: "center",
@@ -518,59 +517,58 @@ export default function KioskPage() {
         >
           {isAdminOrigin ? "↩ Back to Admin" : "🏠 Homepage"}
         </a>
-      </div>
 
-      {/* ── Top-right Scanner Status Badge ── */}
-      <div style={{ position: "fixed", top: "1rem", right: "1rem", zIndex: 50 }}>
-        <div
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "0.5rem",
-            padding: "0.4rem 1rem",
-            borderRadius: "100px",
-            background: "rgba(255,255,255,0.03)",
-            border: "1px solid var(--glass-border)",
-            backdropFilter: "blur(12px)",
-            fontSize: "0.75rem",
-            fontWeight: 700,
-            letterSpacing: "0.03em",
-            color: "var(--text-muted)",
-          }}
-        >
-          <span
+        <div className="kiosk-status">
+          <div
             style={{
-              width: "8px",
-              height: "8px",
-              borderRadius: "50%",
-              background: statusDotColor,
-              boxShadow: `0 0 10px ${statusDotColor}`,
-              animation: isDeviceInit
-                ? "pulse 1s ease-in-out infinite"
-                : deviceStatus.connected
-                ? "pulse 2.5s ease-in-out infinite"
-                : "none",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "0.5rem",
+              padding: "0.4rem 1rem",
+              borderRadius: "100px",
+              background: "rgba(255,255,255,0.03)",
+              border: "1px solid var(--glass-border)",
+              backdropFilter: "blur(12px)",
+              fontSize: "0.75rem",
+              fontWeight: 700,
+              letterSpacing: "0.03em",
+              color: "var(--text-muted)",
             }}
-          />
-          <span>{statusLabel}</span>
-          {!deviceStatus.connected && !isDeviceInit && (
-            <button
-              type="button"
-              onClick={initDevice}
+          >
+            <span
               style={{
-                background: "none",
-                border: "none",
-                color: "var(--brand-primary-light)",
-                cursor: "pointer",
-                fontSize: "0.7rem",
-                fontWeight: 800,
-                padding: 0,
-                marginLeft: "0.25rem",
+                width: "8px",
+                height: "8px",
+                borderRadius: "50%",
+                background: statusDotColor,
+                boxShadow: `0 0 10px ${statusDotColor}`,
+                animation: isDeviceInit
+                  ? "pulse 1s ease-in-out infinite"
+                  : deviceStatus.connected
+                  ? "pulse 2.5s ease-in-out infinite"
+                  : "none",
               }}
-            >
-              Retry
-            </button>
-          )}
+            />
+            <span>{statusLabel}</span>
+            {!deviceStatus.connected && !isDeviceInit && (
+              <button
+                type="button"
+                onClick={initDevice}
+                style={{
+                  background: "none",
+                  border: "none",
+                  color: "var(--brand-primary-light)",
+                  cursor: "pointer",
+                  fontSize: "0.7rem",
+                  fontWeight: 800,
+                  padding: 0,
+                  marginLeft: "0.25rem",
+                }}
+              >
+                Retry
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -586,7 +584,7 @@ export default function KioskPage() {
           border: "1px solid var(--glass-border)",
           background: "rgba(255,255,255,0.01)",
         }}
-        className="glass"
+        className="kiosk-brand-banner glass"
       >
         <span
           style={{
@@ -601,7 +599,7 @@ export default function KioskPage() {
       </div>
 
       <div
-        className="glass animate-slide-up"
+        className="kiosk-main-card glass animate-slide-up"
         style={{
           width: "100%",
           maxWidth: "520px",
@@ -693,6 +691,7 @@ export default function KioskPage() {
               <button
                 type="button"
                 id="kiosk-scan-button"
+                aria-label="Scan fingerprint"
                 onClick={triggerBiometricScan}
                 disabled={loading}
                 style={{
@@ -735,20 +734,35 @@ export default function KioskPage() {
                     }}
                   />
                 )}
-                <span
+                <svg
+                  aria-hidden="true"
+                  width="76"
+                  height="76"
+                  viewBox="0 0 64 64"
+                  fill="none"
+                  stroke="var(--brand-primary-light)"
+                  strokeWidth="2"
+                  strokeLinecap="round"
                   style={{
-                    fontSize: "4rem",
                     filter: deviceStatus.connected
-                      ? "drop-shadow(0 0 20px rgba(99, 102, 241, 0.5))"
+                      ? "drop-shadow(0 0 12px var(--focus-ring))"
                       : "none",
                     animation: deviceStatus.connected
                       ? "pulse 2.5s ease-in-out infinite"
                       : "none",
-                    opacity: deviceStatus.connected ? 1 : 0.35,
+                    opacity: deviceStatus.connected ? 1 : 0.4,
                   }}
                 >
-                  🧬
-                </span>
+                  <path d="M32 9a23 23 0 0 0-23 23" />
+                  <path d="M32 16a16 16 0 0 0-16 16" />
+                  <path d="M32 23a9 9 0 0 0-9 9" />
+                  <path d="M32 9a23 23 0 0 1 23 23" />
+                  <path d="M32 16a16 16 0 0 1 16 16" />
+                  <path d="M32 23v12c0 8-1 14-5 20" />
+                  <path d="M39 32v7c0 6-1 11-3 15" />
+                  <path d="M16 37c0 6-1 11-3 15" />
+                  <path d="M48 37c0 5 1 9 3 12" />
+                </svg>
               </button>
 
               <button
@@ -764,7 +778,7 @@ export default function KioskPage() {
                   borderRadius: "12px",
                 }}
               >
-                {loading ? "⏳ Scanning..." : "⚡ Tap to Scan"}
+                {loading ? "Scanning..." : "Tap to Scan"}
               </button>
 
               {!deviceStatus.connected && !isDeviceInit && (
@@ -780,7 +794,7 @@ export default function KioskPage() {
                     fontSize: "0.85rem",
                   }}
                 >
-                  🔄 Connect Scanner
+                  Connect Scanner
                 </button>
               )}
 
@@ -795,7 +809,7 @@ export default function KioskPage() {
                   fontWeight: 600,
                 }}
               >
-                🔑 Use PIN Instead
+                Use PIN Instead
               </button>
             </div>
           </div>

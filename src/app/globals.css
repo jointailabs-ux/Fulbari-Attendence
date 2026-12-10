@@ -139,10 +139,55 @@ body {
   line-height: 1;
 }
 
+.kiosk-topbar {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
 @media (max-width: 768px) {
   .theme-toggle {
     right: 0.8rem;
+    bottom: 1rem;
+  }
+
+  body:has(.bottom-nav-modern) .theme-toggle {
     bottom: 6rem;
+  }
+
+  .kiosk-wrapper {
+    justify-content: flex-start !important;
+    padding: 1rem !important;
+  }
+
+  .kiosk-topbar {
+    position: static;
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+
+  .kiosk-brand-banner {
+    margin-bottom: 1rem !important;
+  }
+
+  .kiosk-main-card {
+    padding: 2rem 1.25rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .kiosk-topbar {
+    flex-wrap: wrap;
+  }
+
+  .kiosk-status {
+    margin-left: auto;
   }
 }
 
