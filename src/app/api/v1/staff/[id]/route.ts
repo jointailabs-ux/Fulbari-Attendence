@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 
-
 import prisma from '../../../../../lib/prisma';
+import { getAdjustedAttendanceDates } from '../../../../../lib/attendance-adjustments';
 
 export async function GET(
   req: Request,
@@ -23,6 +23,14 @@ export async function GET(
           orderBy: { enrolledAt: 'desc' }
         },
         attendances: {
+          where: {
+            shiftDate: {
+              gte: startDate,
+              lte: endDate,
+            },
+          },
+        },
+        attendanceAdjustments: {
           where: {
             shiftDate: {
               gte: startDate,
@@ -58,7 +66,8 @@ export async function GET(
     // Assuming working days are all days for simplicity, or we could filter by active days
     const workingDays = totalDaysInMonth; 
 
-    const presentDays = staff.attendances.filter(a => a.state === 'SHIFT_ENDED').length;
+    const attendanceByDate = getAdjustedAttendanceDates(staff.attendances, staff.attendanceAdjustments);
+    const presentDays = attendanceByDate.size;
     const fullLeaves = staff.leaves.filter(l => l.type === 'FULL').length;
     const halfLeaves = staff.leaves.filter(l => l.type === 'HALF').length;
     
@@ -86,6 +95,8 @@ export async function GET(
         const istTime = new Date(now.getTime() + 5.5 * 60 * 60 * 1000);
         const todayStr = istTime.toISOString().slice(0, 10);
         const todayRecord = staff.attendances.find(a => a.shiftDate.toISOString().slice(0, 10) === todayStr);
+        const todayAdjustment = staff.attendanceAdjustments.find(a => a.shiftDate.toISOString().slice(0, 10) === todayStr);
+        if (todayAdjustment) return `MANUAL_${todayAdjustment.status}`;
         return todayRecord ? todayRecord.state : 'NOT_STARTED';
       })()
     });

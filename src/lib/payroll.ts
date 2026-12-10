@@ -1,6 +1,7 @@
 // src/lib/payroll.ts
 
 import prisma from './prisma';
+import { getAdjustedAttendanceDates } from './attendance-adjustments';
 
 export interface AbsentDayDetail {
   date: string; // "YYYY-MM-DD"
@@ -46,6 +47,8 @@ export interface PayrollDetails {
   daysElapsed: number;
   isMonthCompleted: boolean;
   daysPresent: number;
+  automaticFreeLeaves: number;
+  leaveBalanceAdjustment: { earnedLeaves: number; reason: string | null; updatedAt: string } | null;
   workedGross: number; // D_present * R_day
   freeLeaves: number;  // earned via weekly rule
   freeLeavesUsed: number;
@@ -269,6 +272,8 @@ export async function calculateStaffPayroll(
     include: {
       slot: { include: { outlet: true } },
       attendances: { where: { shiftDate: { gte: startDate, lte: endDate } } },
+      attendanceAdjustments: { where: { shiftDate: { gte: startDate, lte: endDate } } },
+      leaveBalanceAdjustments: { where: { monthYear } },
       leaves: { where: { date: { gte: startDate, lte: endDate } } },
       advances: { 
         where: { 
@@ -295,7 +300,14 @@ export async function calculateStaffPayroll(
   const S_base = staff.monthlySalary;
   const R_day = S_base / D_total;
   const A_pending = staff.advances.reduce((acc, curr) => acc + curr.amount, 0);
-  const D_present = Math.min(staff.attendances.length, D_total);
+  const adjustmentsByDate = new Map(
+    staff.attendanceAdjustments.map(adjustment => [
+      adjustment.shiftDate.toISOString().split('T')[0],
+      adjustment
+    ])
+  );
+  const attendedDates = getAdjustedAttendanceDates(staff.attendances, staff.attendanceAdjustments);
+  const D_present = Math.min(attendedDates.size, D_total);
 
   const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const advanceDetails: AdvanceDetail[] = staff.advances.map(adv => {
@@ -336,6 +348,7 @@ export async function calculateStaffPayroll(
   staff.attendances.forEach(att => {
     if (!att.startTime) return;
     const dateLabel = att.shiftDate.toISOString().split('T')[0];
+    if (adjustmentsByDate.get(dateLabel)?.status === 'ABSENT') return;
 
     if (!att.endTime) {
       penaltyEarly += 0.50 * R_day;
@@ -381,9 +394,6 @@ export async function calculateStaffPayroll(
   const isPastMonth = (year < curYear || (year === curYear && month < curMonth));
   const isLastDay = isCurrentMonth && (curDate === D_total);
 
-  const attendedDates = new Set(
-    staff.attendances.map(a => a.shiftDate.toISOString().split('T')[0])
-  );
   const todayStr = istTime.toISOString().split('T')[0];
   const hasAttendedToday = attendedDates.has(todayStr);
 
@@ -434,8 +444,10 @@ export async function calculateStaffPayroll(
   }
 
   // ─── Weekly Free Leave Rule ───────────────────────────────────────────────
-  const { freeLeaves: earnedFreeLeaves, weeklyBreakdown: weeklyFreeLeaveBreakdown } =
+  const { freeLeaves: automaticFreeLeaves, weeklyBreakdown: weeklyFreeLeaveBreakdown } =
     calculateWeeklyFreeLeaves(year, month, daysElapsed, attendedDates);
+  const leaveBalanceAdjustment = staff.leaveBalanceAdjustments[0] || null;
+  const earnedFreeLeaves = leaveBalanceAdjustment?.earnedLeaves ?? automaticFreeLeaves;
 
   // ─── Day-by-Day Absence & 1.5x Weight Analysis ───────────────────────────
   let rawAbsentDays = 0;
@@ -499,6 +511,12 @@ export async function calculateStaffPayroll(
     daysElapsed,
     isMonthCompleted: metrics.isMonthCompleted,
     daysPresent: D_present,
+    automaticFreeLeaves,
+    leaveBalanceAdjustment: leaveBalanceAdjustment ? {
+      earnedLeaves: leaveBalanceAdjustment.earnedLeaves,
+      reason: leaveBalanceAdjustment.reason,
+      updatedAt: leaveBalanceAdjustment.updatedAt.toISOString()
+    } : null,
     workedGross: metrics.workedGross,
     freeLeaves: metrics.freeLeaves,
     freeLeavesUsed: metrics.freeLeavesUsed,

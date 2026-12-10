@@ -35,6 +35,8 @@ interface StaffData {
     presentDays: number;
     paidDays: number;
     freeLeaves: number;
+    automaticFreeLeaves?: number;
+    leaveBalanceAdjustment?: { earnedLeaves: number; reason: string | null; updatedAt: string } | null;
     freeLeavesUsed?: number;
     unusedFreeLeaves?: number;
     unusedLeaveAmount?: number;
@@ -454,6 +456,8 @@ export default function StaffProfilePage() {
               dailyWage={dailyWage}
               workedGross={workedGross}
               freeLeaves={freeLeaves}
+              automaticFreeLeaves={staff.currentMonth.automaticFreeLeaves}
+              leaveBalanceAdjustment={staff.currentMonth.leaveBalanceAdjustment}
               weeklyFreeLeaveBreakdown={weeklyBreakdown}
               rawAbsentDays={rawAbsentDays}
               normalAbsences={normalAbsences}
@@ -493,7 +497,7 @@ export default function StaffProfilePage() {
                 </div>
                 <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
                   <span style={{ fontSize: "0.75rem", color: "#10b981", background: "rgba(16,185,129,0.12)", border: "1px solid rgba(16,185,129,0.25)", padding: "0.3rem 0.7rem", borderRadius: "8px", fontWeight: 800 }}>
-                    {daysPresent} Completed Shifts
+                    {daysPresent} Present Days
                   </span>
                 </div>
               </div>
@@ -511,8 +515,10 @@ export default function StaffProfilePage() {
               ) : (
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
                   {activityDays.map((day: any, i: number) => {
-                    const isCompleted = !!day.endTime || day.state === "SHIFT_ENDED";
-                    const isPresent = !!day.startTime;
+                    const isManualAbsent = day.isManualAdjustment && day.status === "ABSENT";
+                    const isManualPresent = day.isManualAdjustment && day.status === "PRESENT";
+                    const isCompleted = !isManualAbsent && (isManualPresent || !!day.endTime || day.state === "SHIFT_ENDED");
+                    const isPresent = !isManualAbsent && (isManualPresent || !!day.startTime);
                     const breakList: any[] = day.breaks || [];
                     const hasBreaks = breakList.length > 0;
 
@@ -521,7 +527,7 @@ export default function StaffProfilePage() {
                         {/* Day Header */}
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.6rem" }}>
                           <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
-                            <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: isCompleted ? "#10b981" : isPresent ? "#06b6d4" : "#94a3b8" }} />
+                            <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: isManualAbsent ? "#fb7185" : isCompleted ? "#10b981" : isPresent ? "#06b6d4" : "#94a3b8" }} />
                             <span style={{ fontSize: "0.9rem", fontWeight: 800, color: "#fff" }}>{fmtDate(day.date)}</span>
                             {day.isOccasion && (
                               <span style={{ fontSize: "0.65rem", background: "rgba(251,146,60,0.12)", border: "1px solid rgba(251,146,60,0.3)", color: "#fb923c", padding: "0.15rem 0.45rem", borderRadius: "6px", fontWeight: 800 }}>
@@ -531,13 +537,19 @@ export default function StaffProfilePage() {
                           </div>
                           <span style={{
                             fontSize: "0.72rem", fontWeight: 800, padding: "0.2rem 0.6rem", borderRadius: "6px",
-                            background: isCompleted ? "rgba(16,185,129,0.12)" : isPresent ? "rgba(6,182,212,0.12)" : "rgba(148,163,184,0.1)",
-                            color: isCompleted ? "#10b981" : isPresent ? "#06b6d4" : "#94a3b8",
-                            border: `1px solid ${isCompleted ? "rgba(16,185,129,0.25)" : isPresent ? "rgba(6,182,212,0.25)" : "rgba(148,163,184,0.2)"}`
+                            background: isManualAbsent ? "rgba(244,63,94,0.12)" : isCompleted ? "rgba(16,185,129,0.12)" : isPresent ? "rgba(6,182,212,0.12)" : "rgba(148,163,184,0.1)",
+                            color: isManualAbsent ? "#fb7185" : isCompleted ? "#10b981" : isPresent ? "#06b6d4" : "#94a3b8",
+                            border: `1px solid ${isManualAbsent ? "rgba(244,63,94,0.25)" : isCompleted ? "rgba(16,185,129,0.25)" : isPresent ? "rgba(6,182,212,0.25)" : "rgba(148,163,184,0.2)"}`
                           }}>
-                            {isCompleted ? "✓ Shift Done" : isPresent ? "🟢 On Shift" : "🔘 Marked"}
+                            {isManualAbsent ? "Absent (manual)" : isManualPresent ? "Present (manual)" : isCompleted ? "✓ Shift Done" : isPresent ? "🟢 On Shift" : "🔘 Marked"}
                           </span>
                         </div>
+
+                        {day.isManualAdjustment && day.adjustmentReason && (
+                          <p style={{ margin: "0 0 0.6rem", color: "var(--text-muted)", fontSize: "0.75rem" }}>
+                            Note: {day.adjustmentReason}
+                          </p>
+                        )}
 
                         {/* Punch In & Punch Out details */}
                         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(130px, 1fr))", gap: "0.5rem", fontSize: "0.75rem", background: "rgba(0,0,0,0.2)", padding: "0.6rem 0.8rem", borderRadius: "10px" }}>

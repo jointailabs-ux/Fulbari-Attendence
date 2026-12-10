@@ -9,6 +9,11 @@ datasource db {
   url       = env("DATABASE_URL")
 }
 
+enum AttendanceAdjustmentStatus {
+  PRESENT
+  ABSENT
+}
+
 model Outlet {
   id                  String   @id @default(uuid())
   name                String
@@ -50,6 +55,8 @@ model StaffProfile {
 
   slot                StaffSlot @relation(fields: [slotId], references: [id], onDelete: Cascade)
   attendances         AttendanceRecord[]
+  attendanceAdjustments AttendanceAdjustment[]
+  leaveBalanceAdjustments LeaveBalanceAdjustment[]
   advances            Advance[]
   payrolls            PayrollRecord[]
   documents           EmployeeDocument[]
@@ -102,6 +109,38 @@ model AttendanceRecord {
 
   staff               StaffProfile @relation(fields: [staffId], references: [id], onDelete: Cascade)
   breaks              BreakLog[]
+}
+
+model AttendanceAdjustment {
+  id                  String                      @id @default(uuid())
+  staffId             String
+  shiftDate           DateTime
+  status              AttendanceAdjustmentStatus
+  reason              String?
+  performedBy         String?                     @default("Admin")
+  createdAt           DateTime                    @default(now())
+  updatedAt           DateTime                    @updatedAt
+
+  staff               StaffProfile                @relation(fields: [staffId], references: [id], onDelete: Cascade)
+
+  @@unique([staffId, shiftDate])
+  @@index([shiftDate])
+}
+
+model LeaveBalanceAdjustment {
+  id            String   @id @default(uuid())
+  staffId       String
+  monthYear     String
+  earnedLeaves  Int
+  reason        String?
+  performedBy   String?  @default("Admin")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  staff         StaffProfile @relation(fields: [staffId], references: [id], onDelete: Cascade)
+
+  @@unique([staffId, monthYear])
+  @@index([monthYear])
 }
 
 model BreakLog {

@@ -105,13 +105,18 @@ export async function POST(req: Request) {
       }
 
       // Clock IN — create new attendance record
-      await prisma.attendanceRecord.create({
-        data: {
-          staffId,
-          shiftDate: today,
-          state: "SHIFT_STARTED",
-          startTime: new Date(),
-        },
+      await prisma.$transaction(async tx => {
+        await tx.attendanceRecord.create({
+          data: {
+            staffId,
+            shiftDate: today,
+            state: "SHIFT_STARTED",
+            startTime: new Date(),
+          },
+        });
+        await tx.attendanceAdjustment.deleteMany({
+          where: { staffId, shiftDate: today }
+        });
       });
 
       return NextResponse.json({
@@ -149,9 +154,14 @@ export async function POST(req: Request) {
         }
       }
 
-      await prisma.attendanceRecord.update({
-        where: { id: existing!.id },
-        data: { state: "SHIFT_ENDED", endTime: new Date() },
+      await prisma.$transaction(async tx => {
+        await tx.attendanceRecord.update({
+          where: { id: existing!.id },
+          data: { state: "SHIFT_ENDED", endTime: new Date() },
+        });
+        await tx.attendanceAdjustment.deleteMany({
+          where: { staffId, shiftDate: today }
+        });
       });
 
       return NextResponse.json({

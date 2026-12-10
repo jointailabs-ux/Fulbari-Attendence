@@ -24,7 +24,7 @@ export async function GET(
       occasions = [];
     }
 
-    const [attendances, leaves] = await Promise.all([
+    const [attendances, leaves, adjustments] = await Promise.all([
       prisma.attendanceRecord.findMany({
         where: {
           staffId: id,
@@ -36,6 +36,12 @@ export async function GET(
         where: {
           staffId: id,
           date: { gte: startDate, lte: endDate }
+        }
+      }),
+      prisma.attendanceAdjustment.findMany({
+        where: {
+          staffId: id,
+          shiftDate: { gte: startDate, lte: endDate }
         }
       })
     ]);
@@ -88,6 +94,16 @@ export async function GET(
         ...calendarData[dateStr],
         status: l.type === 'FULL' ? 'FULL_LEAVE' : 'HALF_LEAVE',
         leaveType: l.type
+      };
+    });
+
+    adjustments.forEach(adjustment => {
+      const dateStr = adjustment.shiftDate.toISOString().split('T')[0];
+      calendarData[dateStr] = {
+        ...calendarData[dateStr],
+        status: adjustment.status,
+        isManualAdjustment: true,
+        adjustmentReason: adjustment.reason
       };
     });
 

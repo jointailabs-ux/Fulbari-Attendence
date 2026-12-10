@@ -18,6 +18,156 @@ function Avatar({ name, index }: { name: string; index: number }) {
   );
 }
 
+interface LeaveBalanceTarget {
+    staffId: string;
+    name: string;
+    currentFreeLeaves: number;
+    automaticFreeLeaves: number;
+    adjustment: { earnedLeaves: number; reason: string | null } | null;
+}
+
+function LeaveBalanceModal({
+    staff,
+    month,
+    onClose,
+    onSaved,
+}: {
+    staff: LeaveBalanceTarget;
+    month: string;
+    onClose: () => void;
+    onSaved: () => Promise<boolean>;
+}) {
+    const [earnedLeaves, setEarnedLeaves] = useState(String(staff.currentFreeLeaves));
+    const [reason, setReason] = useState(staff.adjustment?.reason || "");
+    const [adminPin, setAdminPin] = useState("");
+    const [submitting, setSubmitting] = useState(false);
+    const [error, setError] = useState("");
+
+    const save = async (value: number | null) => {
+      if (value !== null && (!Number.isInteger(value) || value < 0 || value > 4)) {
+        setError("Enter a whole number from 0 to 4.");
+        return;
+      }
+      if (!/^\d{6}$/.test(adminPin)) {
+        setError("Enter the 6-digit Admin PIN.");
+        return;
+      }
+
+      setSubmitting(true);
+      setError("");
+      try {
+        const res = await fetch("/api/v1/admin/leave-balance", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            staffId: staff.staffId,
+            monthYear: month,
+            earnedLeaves: value,
+            reason: value === null ? null : reason,
+            adminPin,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          setError(data.error || "Failed to update leave earned.");
+          return;
+        }
+        const refreshed = await onSaved();
+        if (!refreshed) {
+          setError("Saved, but payroll could not refresh. Close this window and tap Recalculate.");
+          return;
+        }
+        onClose();
+      } catch (requestError) {
+        console.error("Leave balance update failed:", requestError);
+        setError("Network error. Please try again.");
+      } finally {
+        setSubmitting(false);
+      }
+    };
+
+    return (
+      <div className="modal-overlay" onClick={onClose}>
+        <div className="glass modal-content animate-slide-up" onClick={event => event.stopPropagation()} style={{ maxWidth: "430px" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+            <h2 className="text-gradient" style={{ fontSize: "1.4rem", margin: 0 }}>Edit Leave Earned</h2>
+            <button type="button" onClick={onClose} className="modal-close" aria-label="Close">&times;</button>
+          </div>
+          <p style={{ color: "var(--text-main)", fontWeight: 700, margin: "0 0 0.3rem" }}>{staff.name} · {month}</p>
+          <p style={{ color: "var(--text-muted)", fontSize: "0.8rem", margin: "0 0 1rem" }}>
+            Automatic balance: {staff.automaticFreeLeaves} of 4 days
+          </p>
+
+          <label style={{ display: "block", marginBottom: "0.35rem", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-muted)" }}>
+            Leave earned (0–4 days)
+          </label>
+          <input
+            type="number"
+            className="input-modern"
+            min={0}
+            max={4}
+            step={1}
+            value={earnedLeaves}
+            onChange={event => setEarnedLeaves(event.target.value)}
+            style={{ width: "100%", marginBottom: "0.75rem" }}
+          />
+          <label style={{ display: "block", marginBottom: "0.35rem", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-muted)" }}>
+            Note (optional)
+          </label>
+          <textarea
+            className="input-modern"
+            maxLength={250}
+            rows={2}
+            value={reason}
+            onChange={event => setReason(event.target.value)}
+            placeholder="Reason for this adjustment"
+            style={{ width: "100%", resize: "vertical", marginBottom: "0.75rem" }}
+          />
+          <label style={{ display: "block", marginBottom: "0.35rem", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-muted)" }}>
+            Admin PIN
+          </label>
+          <input
+            type="password"
+            className="input-modern"
+            inputMode="numeric"
+            maxLength={6}
+            autoComplete="current-password"
+            value={adminPin}
+            onChange={event => setAdminPin(event.target.value.replace(/\D/g, "").slice(0, 6))}
+            placeholder="Enter your 6-digit PIN"
+            style={{ width: "100%", marginBottom: "0.75rem" }}
+          />
+          <p style={{ color: "var(--text-muted)", fontSize: "0.72rem", margin: "0 0 0.9rem" }}>
+            New payroll calculations use this balance. Released payroll stays unchanged.
+          </p>
+          {error && <p role="alert" style={{ color: "#fb7185", fontSize: "0.8rem", margin: "0 0 0.75rem" }}>{error}</p>}
+          <div style={{ display: "flex", gap: "0.6rem" }}>
+            <button
+              type="button"
+              className="btn-modern btn-primary"
+              style={{ flex: 1 }}
+              disabled={submitting}
+              onClick={() => save(earnedLeaves.trim() === "" ? Number.NaN : Number(earnedLeaves))}
+            >
+              {submitting ? "Saving..." : "Save & Recalculate"}
+            </button>
+            {staff.adjustment && (
+              <button
+                type="button"
+                className="btn-modern"
+                style={{ flex: 1 }}
+                disabled={submitting}
+                onClick={() => save(null)}
+              >
+                Restore Automatic
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+}
+
 // ─── Audit Trail Modal ────────────────────────────────────────────────────────
 function AuditModal({ r, pfEnabled, onClose }: { r: any; pfEnabled: boolean; onClose: () => void }) {
   const totalDays = r.metrics.totalDaysInMonth;
@@ -109,6 +259,8 @@ function AuditModal({ r, pfEnabled, onClose }: { r: any; pfEnabled: boolean; onC
             dailyWage={dailyWage}
             workedGross={workedGross}
             freeLeaves={freeLeaves}
+            automaticFreeLeaves={r.automaticFreeLeaves ?? r.metrics.automaticFreeLeaves}
+            leaveBalanceAdjustment={r.leaveBalanceAdjustment ?? r.metrics.leaveBalanceAdjustment}
             weeklyFreeLeaveBreakdown={weeklyBreakdown}
             rawAbsentDays={rawAbsentDays}
             normalAbsences={normalAbsences}
@@ -307,22 +459,31 @@ export default function PayrollCalculationPage() {
   const [pfEnabled, setPfEnabled] = useState(false);
   const [auditModal, setAuditModal] = useState<any | null>(null);
   const [activityModal, setActivityModal] = useState<{ id: string; name: string } | null>(null);
+  const [leaveBalanceTarget, setLeaveBalanceTarget] = useState<LeaveBalanceTarget | null>(null);
 
-  const fetchData = async () => {
+  const fetchData = async (): Promise<boolean> => {
     setLoading(true);
     try {
       const [calcRes, releaseRes] = await Promise.all([
         fetch(`/api/v1/payroll/calculate?month=${month}&pf=${pfEnabled}`),
         fetch(`/api/v1/payroll/release?month=${month}`),
       ]);
+      if (!calcRes.ok || !releaseRes.ok) throw new Error("Failed to load payroll data.");
       const calcData = await calcRes.json();
       const releaseData = await releaseRes.json();
+      if (!Array.isArray(calcData) || !Array.isArray(releaseData)) {
+        throw new Error("Payroll returned an invalid response.");
+      }
       setResults(calcData);
       setReleasedRecords(releaseData);
       const init: Record<string, "strict" | "simple"> = {};
       calcData.forEach((r: any) => { init[r.staffId] = "simple"; });
       setSelections(init);
-    } catch (e) { console.error(e); }
+      return true;
+    } catch (e) {
+      console.error("Payroll refresh failed:", e);
+      return false;
+    }
     finally { setLoading(false); }
   };
 
@@ -424,7 +585,7 @@ export default function PayrollCalculationPage() {
               <h2 style={{ fontSize: "1.35rem", fontWeight: 800 }}>Draft Payroll Matrix</h2>
               <p style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>Review calculations and release payouts.</p>
             </div>
-            <button className="btn-modern btn-secondary" onClick={fetchData} disabled={loading} style={{ padding: "0.5rem 1rem", fontSize: "0.85rem" }}>
+            <button className="btn-modern btn-secondary" onClick={() => fetchData()} disabled={loading} style={{ padding: "0.5rem 1rem", fontSize: "0.85rem" }}>
               {loading ? "Processing..." : "Recalculate"}
             </button>
           </div>
@@ -493,9 +654,20 @@ export default function PayrollCalculationPage() {
                       </div>
                       <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", alignItems: "center" }}>
                         {/* Earned leave count */}
-                        <span style={{ fontSize: "0.68rem", color: "#c084fc", background: "rgba(168,85,247,0.12)", border: "1px solid rgba(168,85,247,0.28)", padding: "0.25rem 0.6rem", borderRadius: "8px", fontWeight: 800 }}>
-                          🎁 Leave Earned: {freeLeaves} of 4
-                        </span>
+                        <button
+                          type="button"
+                          title="Adjust this month's leave earned"
+                          onClick={() => setLeaveBalanceTarget({
+                            staffId: r.staffId,
+                            name: r.name,
+                            currentFreeLeaves: freeLeaves,
+                            automaticFreeLeaves: r.automaticFreeLeaves ?? r.metrics.automaticFreeLeaves ?? freeLeaves,
+                            adjustment: r.leaveBalanceAdjustment ?? null,
+                          })}
+                          style={{ fontSize: "0.68rem", color: "#c084fc", background: "rgba(168,85,247,0.12)", border: "1px solid rgba(168,85,247,0.28)", padding: "0.25rem 0.6rem", borderRadius: "8px", fontWeight: 800, cursor: "pointer" }}
+                        >
+                          🎁 Leave Earned: {freeLeaves} of 4 · {r.leaveBalanceAdjustment ? "Adjusted" : "Edit"}
+                        </button>
                         {r.todayShiftStatus?.isLastDay && (
                           !r.todayShiftStatus.shiftStarted ? (
                             <span style={{ fontSize: "0.68rem", color: "#38bdf8", background: "rgba(56,189,248,0.12)", border: "1px solid rgba(56,189,248,0.3)", padding: "0.25rem 0.6rem", borderRadius: "8px", fontWeight: 800 }}>
@@ -773,6 +945,14 @@ export default function PayrollCalculationPage() {
       {/* Modals */}
       {auditModal && <AuditModal r={auditModal} pfEnabled={pfEnabled} onClose={() => setAuditModal(null)} />}
       {activityModal && <ActivityModal staffId={activityModal.id} staffName={activityModal.name} month={month} onClose={() => setActivityModal(null)} />}
+      {leaveBalanceTarget && (
+        <LeaveBalanceModal
+          staff={leaveBalanceTarget}
+          month={month}
+          onClose={() => setLeaveBalanceTarget(null)}
+          onSaved={fetchData}
+        />
+      )}
     </>
   );
 }

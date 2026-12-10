@@ -14,6 +14,7 @@ export default async function ManagerDashboard() {
     const [
       activeStaffProfiles,
       todayRecords,
+      attendanceAdjustments,
     ] = await Promise.all([
       prisma.staffProfile.findMany({
         where: { isActive: true },
@@ -23,10 +24,14 @@ export default async function ManagerDashboard() {
         where: { shiftDate: { gte: today } },
         include: { breaks: true }
       }),
+      prisma.attendanceAdjustment.findMany({
+        where: { shiftDate: today }
+      }),
     ]);
 
     const dailyRoster = activeStaffProfiles.map(staff => {
       const record = todayRecords.find(r => r.staffId === staff.id);
+      const adjustment = attendanceAdjustments.find(item => item.staffId === staff.id);
       
       let totalBreakMs = 0;
       let netWorkMs = 0;
@@ -68,6 +73,12 @@ export default async function ManagerDashboard() {
         slotName: staff.slot?.name || 'Standard Slot',
         location: staff.slot?.outlet?.name || 'Unknown',
         state: (record?.state || 'NOT_STARTED') as any,
+        presenceStatus: adjustment?.status || (record && record.state !== 'NOT_STARTED' ? 'PRESENT' : 'ABSENT'),
+        adjustment: adjustment ? {
+          status: adjustment.status,
+          reason: adjustment.reason,
+          updatedAt: adjustment.updatedAt.toISOString()
+        } : null,
         startTime: record?.startTime ? new Date(record.startTime).toISOString() : null,
         endTime: record?.endTime ? new Date(record.endTime).toISOString() : null,
         breakTimeStr: formatBreakTime(totalBreakMs),

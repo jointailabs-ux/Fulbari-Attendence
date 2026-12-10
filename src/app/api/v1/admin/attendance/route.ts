@@ -100,6 +100,10 @@ export async function GET(req: Request) {
         }
       }
     });
+    const adjustments = await prisma.attendanceAdjustment.findMany({
+      where: { shiftDate: queryDate }
+    });
+    const adjustmentByStaffId = new Map(adjustments.map(adjustment => [adjustment.staffId, adjustment]));
 
     // Combine active staff and any inactive staff who have records on this date
     const staffMap = new Map<string, any>();
@@ -118,6 +122,7 @@ export async function GET(req: Request) {
     // Map to Roster Items
     const roster = combinedStaff.map(staff => {
       const record = records.find(r => r.staffId === staff.id);
+      const adjustment = adjustmentByStaffId.get(staff.id);
       
       let totalBreakMs = 0;
       let netWorkMs = 0;
@@ -167,6 +172,12 @@ export async function GET(req: Request) {
         slotName: staff.slot?.name || "Standard Slot",
         location: staff.slot?.outlet?.name || "Unknown",
         state: record?.state || "NOT_STARTED",
+        presenceStatus: adjustment?.status || (record && record.state !== "NOT_STARTED" ? "PRESENT" : "ABSENT"),
+        adjustment: adjustment ? {
+          status: adjustment.status,
+          reason: adjustment.reason,
+          updatedAt: adjustment.updatedAt.toISOString()
+        } : null,
         startTime: record?.startTime ? new Date(record.startTime).toISOString() : null,
         endTime: record?.endTime ? new Date(record.endTime).toISOString() : null,
         breakTimeStr: formatBreakTime(totalBreakMs),
@@ -219,47 +230,156 @@ export async function POST(req: Request) {
       endUTC.setTime(endUTC.getTime() - 5.5 * 60 * 60 * 1000);
     }
 
-    // Upsert the attendance record
-    const existing = await prisma.attendanceRecord.findFirst({
-      where: { staffId, shiftDate: queryDate }
-    });
+    const record = await prisma.$transaction(async tx => {
+      const existing = await tx.attendanceRecord.findFirst({
+        where: { staffId, shiftDate: queryDate }
+      });
 
-    let record;
-    if (existing) {
-      record = await prisma.attendanceRecord.update({
-        where: { id: existing.id },
+      const savedRecord = existing
+        ? await tx.attendanceRecord.update({
+          where: { id: existing.id },
+          data: {
+            state: endTime ? "SHIFT_ENDED" : "SHIFT_STARTED",
+            startTime: startUTC,
+            endTime: endUTC
+          }
+        })
+        : await tx.attendanceRecord.create({
+          data: {
+            staffId,
+            shiftDate: queryDate,
+            state: endTime ? "SHIFT_ENDED" : "SHIFT_STARTED",
+            startTime: startUTC,
+            endTime: endUTC
+          }
+        });
+
+      await tx.attendanceAdjustment.deleteMany({
+        where: { staffId, shiftDate: queryDate }
+      });
+      await tx.auditLog.create({
         data: {
-          state: endTime ? "SHIFT_ENDED" : "SHIFT_STARTED",
-          startTime: startUTC,
-          endTime: endUTC
+          action: existing ? "MANUAL_ATTENDANCE_UPDATED" : "MANUAL_ATTENDANCE_CREATED",
+          entityType: "AttendanceRecord",
+          entityId: savedRecord.id,
+          newValue: JSON.stringify(savedRecord),
+          performedBy: "Admin"
         }
       });
-    } else {
-      record = await prisma.attendanceRecord.create({
-        data: {
-          staffId,
-          shiftDate: queryDate,
-          state: endTime ? "SHIFT_ENDED" : "SHIFT_STARTED",
-          startTime: startUTC,
-          endTime: endUTC
-        }
-      });
-    }
 
-    // Log the action
-    await prisma.auditLog.create({
-      data: {
-        action: existing ? "MANUAL_ATTENDANCE_UPDATED" : "MANUAL_ATTENDANCE_CREATED",
-        entityType: "AttendanceRecord",
-        entityId: record.id,
-        newValue: JSON.stringify(record),
-        performedBy: "Admin"
-      }
+      return savedRecord;
     });
 
     return NextResponse.json(record);
   } catch (error: any) {
     console.error("Manual attendance error:", error);
     return NextResponse.json({ error: "Failed to log attendance", details: error.message }, { status: 500 });
+  }
+}
+
+export async function PATCH(req: Request) {
+  try {
+    const body = await req.json();
+    if (!body || typeof body !== "object" || Array.isArray(body)) {
+      return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+    }
+
+    const { staffId, date, status } = body;
+
+    if (typeof staffId !== "string" || !staffId || typeof date !== "string" || !date) {
+      return NextResponse.json({ error: "staffId and date are required" }, { status: 400 });
+    }
+
+    if (status !== "PRESENT" && status !== "ABSENT" && status !== "AUTO") {
+      return NextResponse.json({ error: "Choose Present, Absent, or restore automatic attendance" }, { status: 400 });
+    }
+
+    const dateMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);
+    if (!dateMatch) {
+      return NextResponse.json({ error: "Date must use YYYY-MM-DD format" }, { status: 400 });
+    }
+
+    const shiftDate = new Date(Date.UTC(Number(dateMatch[1]), Number(dateMatch[2]) - 1, Number(dateMatch[3])));
+    if (shiftDate.toISOString().slice(0, 10) !== date) {
+      return NextResponse.json({ error: "Choose a valid attendance date" }, { status: 400 });
+    }
+
+    const istNow = new Date(Date.now() + 5.5 * 60 * 60 * 1000);
+    if (date > istNow.toISOString().slice(0, 10)) {
+      return NextResponse.json({ error: "Future attendance cannot be corrected" }, { status: 400 });
+    }
+
+    if (body.reason !== undefined && body.reason !== null && typeof body.reason !== "string") {
+      return NextResponse.json({ error: "Reason must be text" }, { status: 400 });
+    }
+    const reason = typeof body.reason === "string" ? body.reason.trim() || null : null;
+    if (reason && reason.length > 250) {
+      return NextResponse.json({ error: "Reason must be 250 characters or fewer" }, { status: 400 });
+    }
+
+    const config = await prisma.systemConfig.findUnique({
+      where: { id: "default" },
+      select: { adminPin: true }
+    });
+    const expectedAdminPin = config?.adminPin || process.env.ADMIN_PIN || "999999";
+    if (typeof body.adminPin !== "string" || body.adminPin !== expectedAdminPin) {
+      return NextResponse.json({ error: "Incorrect Admin PIN" }, { status: 401 });
+    }
+
+    const staff = await prisma.staffProfile.findUnique({
+      where: { id: staffId },
+      select: { id: true }
+    });
+    if (!staff) {
+      return NextResponse.json({ error: "Staff member not found" }, { status: 404 });
+    }
+
+    const result = await prisma.$transaction(async tx => {
+      const uniqueKey = { staffId_shiftDate: { staffId, shiftDate } };
+      const existing = await tx.attendanceAdjustment.findUnique({ where: uniqueKey });
+
+      if (status === "AUTO") {
+        if (!existing) return { adjustment: null };
+
+        await tx.attendanceAdjustment.delete({ where: uniqueKey });
+        await tx.auditLog.create({
+          data: {
+            action: "ATTENDANCE_OVERRIDE_CLEARED",
+            entityType: "AttendanceAdjustment",
+            entityId: existing.id,
+            oldValue: JSON.stringify(existing),
+            performedBy: "Admin"
+          }
+        });
+        return { adjustment: null };
+      }
+
+      if (existing && existing.status === status && existing.reason === reason) {
+        return { adjustment: existing };
+      }
+
+      const adjustment = await tx.attendanceAdjustment.upsert({
+        where: uniqueKey,
+        create: { staffId, shiftDate, status, reason, performedBy: "Admin" },
+        update: { status, reason, performedBy: "Admin" }
+      });
+      await tx.auditLog.create({
+        data: {
+          action: existing ? "ATTENDANCE_OVERRIDE_UPDATED" : "ATTENDANCE_OVERRIDE_CREATED",
+          entityType: "AttendanceAdjustment",
+          entityId: adjustment.id,
+          oldValue: existing ? JSON.stringify(existing) : null,
+          newValue: JSON.stringify(adjustment),
+          performedBy: "Admin"
+        }
+      });
+
+      return { adjustment };
+    });
+
+    return NextResponse.json({ success: true, adjustment: result.adjustment });
+  } catch (error) {
+    console.error("Attendance correction error:", error);
+    return NextResponse.json({ error: "Failed to correct attendance" }, { status: 500 });
   }
 }

@@ -15,6 +15,8 @@ interface RosterItem {
   slotName: string;
   location: string;
   state: "NOT_STARTED" | "SHIFT_STARTED" | "ON_BREAK" | "SHIFT_ENDED";
+  presenceStatus: "PRESENT" | "ABSENT";
+  adjustment: { status: "PRESENT" | "ABSENT"; reason: string | null; updatedAt: string } | null;
   startTime: string | null;
   endTime: string | null;
   breakTimeStr?: string;
@@ -43,6 +45,13 @@ const STATUS_MAP = {
   SHIFT_ENDED:   { label: "Shift Ended",       color: "#f43f5e", bg: "rgba(244,63,94,0.1)",  icon: "🔴" },
   NOT_STARTED:   { label: "Not Started / Absent", color: "#94a3b8", bg: "rgba(148,163,184,0.08)", icon: "⚪" },
 };
+
+function getStatusCategory(item: RosterItem) {
+  if (item.presenceStatus === "ABSENT") return "ABSENT";
+  if (item.state === "ON_BREAK") return "BREAK";
+  if (item.state === "SHIFT_ENDED") return "ENDED";
+  return "PRESENT";
+}
 
 // Event colours for timeline
 const EV_STYLE: Record<string, { dot: string; bg: string; text: string; border: string }> = {
@@ -323,10 +332,10 @@ export default function DailyRosterMonitor({ roster }: { roster: RosterItem[] })
 
   const counts = {
     ALL:     currentRoster.length,
-    PRESENT: currentRoster.filter(r => r.state === "SHIFT_STARTED").length,
-    BREAK:   currentRoster.filter(r => r.state === "ON_BREAK").length,
-    ENDED:   currentRoster.filter(r => r.state === "SHIFT_ENDED").length,
-    ABSENT:  currentRoster.filter(r => r.state === "NOT_STARTED").length,
+    PRESENT: currentRoster.filter(r => getStatusCategory(r) === "PRESENT").length,
+    BREAK:   currentRoster.filter(r => getStatusCategory(r) === "BREAK").length,
+    ENDED:   currentRoster.filter(r => getStatusCategory(r) === "ENDED").length,
+    ABSENT:  currentRoster.filter(r => getStatusCategory(r) === "ABSENT").length,
   };
 
   const uniqueOutlets = useMemo(() => Array.from(new Set(currentRoster.map(r => r.location).filter(Boolean))), [currentRoster]);
@@ -338,10 +347,7 @@ export default function DailyRosterMonitor({ roster }: { roster: RosterItem[] })
       item.slotName.toLowerCase().includes(searchQuery.toLowerCase());
     if (!matchesSearch) return false;
     if (filter !== "ALL") {
-      if (filter === "PRESENT" && item.state !== "SHIFT_STARTED") return false;
-      if (filter === "BREAK"   && item.state !== "ON_BREAK")      return false;
-      if (filter === "ENDED"   && item.state !== "SHIFT_ENDED")   return false;
-      if (filter === "ABSENT"  && item.state !== "NOT_STARTED")   return false;
+      if (filter !== getStatusCategory(item)) return false;
     }
     if (selectedOutlet !== "ALL" && item.location !== selectedOutlet) return false;
     if (selectedSlot   !== "ALL" && item.slotName !== selectedSlot)   return false;
@@ -387,7 +393,7 @@ export default function DailyRosterMonitor({ roster }: { roster: RosterItem[] })
           <div style={{ display: "flex", gap: "0.3rem", background: "rgba(255,255,255,0.02)", padding: "0.2rem", borderRadius: "10px", border: "1px solid var(--glass-border)", flexWrap: "wrap" }}>
             {([
               { id: "ALL",     label: "All",     activeColor: "var(--brand-primary-light)" },
-              { id: "PRESENT", label: "Working", activeColor: "#10b981" },
+              { id: "PRESENT", label: "Present", activeColor: "#10b981" },
               { id: "BREAK",   label: "Break",   activeColor: "#f59e0b" },
               { id: "ENDED",   label: "Ended",   activeColor: "#f43f5e" },
               { id: "ABSENT",  label: "Absent",  activeColor: "#94a3b8" },
@@ -416,7 +422,11 @@ export default function DailyRosterMonitor({ roster }: { roster: RosterItem[] })
         ) : (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))", gap: "1rem" }}>
             {filteredRoster.map((item) => {
-              const badge = STATUS_MAP[item.state] || STATUS_MAP.NOT_STARTED;
+              const badge = item.adjustment
+                ? item.adjustment.status === "PRESENT"
+                  ? { label: "Present (manual)", color: "#10b981", bg: "rgba(16,185,129,0.1)", icon: "✓" }
+                  : { label: "Absent (manual)", color: "#94a3b8", bg: "rgba(148,163,184,0.08)", icon: "✕" }
+                : STATUS_MAP[item.state] || STATUS_MAP.NOT_STARTED;
               const hasActivity = item.state !== "NOT_STARTED" && !!item.startTime;
 
               return (
@@ -444,6 +454,11 @@ export default function DailyRosterMonitor({ roster }: { roster: RosterItem[] })
                       <span>{badge.icon}</span> {badge.label}
                     </span>
                   </div>
+                  {item.adjustment?.reason && (
+                    <p style={{ margin: "-0.35rem 0 0", fontSize: "0.7rem", color: "var(--text-muted)" }}>
+                      Correction note: {item.adjustment.reason}
+                    </p>
+                  )}
 
                   {/* Stats grid */}
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.5rem", background: "rgba(0,0,0,0.2)", padding: "0.65rem 0.85rem", borderRadius: "12px", border: "1px solid rgba(255,255,255,0.03)" }}>

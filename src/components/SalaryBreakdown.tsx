@@ -43,6 +43,8 @@ export interface SalaryBreakdownProps {
   dailyWage: number;
   workedGross: number;
   freeLeaves: number;
+  automaticFreeLeaves?: number;
+  leaveBalanceAdjustment?: { reason: string | null } | null;
   weeklyFreeLeaveBreakdown: WeeklyLeaveRow[];
   rawAbsentDays: number;
   normalAbsences: number;
@@ -135,6 +137,8 @@ export default function SalaryBreakdown({
   dailyWage,
   workedGross,
   freeLeaves,
+  automaticFreeLeaves = freeLeaves,
+  leaveBalanceAdjustment = null,
   weeklyFreeLeaveBreakdown,
   rawAbsentDays,
   countedAbsenceDays,
@@ -246,7 +250,12 @@ export default function SalaryBreakdown({
 
         {rawAbsentDays === 0 && <p className={styles.note}>No absent days counted.</p>}
 
-        {weekRows.length > 0 && (
+        {leaveBalanceAdjustment ? (
+          <p className={styles.note}>
+            Set manually to {count(freeLeaves)} days (automatic: {count(automaticFreeLeaves)}).
+            {leaveBalanceAdjustment.reason ? ` Note: ${leaveBalanceAdjustment.reason}` : ""}
+          </p>
+        ) : weekRows.length > 0 && (
           <details className={styles.details}>
             <summary>How leave was earned</summary>
             <p className={styles.note}>

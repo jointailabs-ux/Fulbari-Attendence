@@ -9,6 +9,8 @@ interface RosterItem {
   slotName: string;
   location: string;
   state: "NOT_STARTED" | "SHIFT_STARTED" | "ON_BREAK" | "SHIFT_ENDED";
+  presenceStatus: "PRESENT" | "ABSENT";
+  adjustment: { status: "PRESENT" | "ABSENT"; reason: string | null; updatedAt: string } | null;
   startTime: string | null;
   endTime: string | null;
   breakTimeStr?: string;
@@ -42,6 +44,13 @@ const STATUS_MAP = {
   NOT_STARTED: { label: "Not Started / Absent", color: "#94a3b8", bg: "rgba(148, 163, 184, 0.08)", icon: "⚪" },
 };
 
+function getStatusCategory(item: RosterItem) {
+  if (item.presenceStatus === "ABSENT") return "ABSENT";
+  if (item.state === "ON_BREAK") return "BREAK";
+  if (item.state === "SHIFT_ENDED") return "ENDED";
+  return "PRESENT";
+}
+
 export default function AttendanceHistoryPage() {
   const [selectedDate, setSelectedDate] = useState("");
   const [roster, setRoster] = useState<RosterItem[]>([]);
@@ -59,6 +68,12 @@ export default function AttendanceHistoryPage() {
     startTime: "08:00",
     endTime: "17:00",
   });
+  const [correctionTarget, setCorrectionTarget] = useState<RosterItem | null>(null);
+  const [correctionStatus, setCorrectionStatus] = useState<"PRESENT" | "ABSENT">("PRESENT");
+  const [correctionReason, setCorrectionReason] = useState("");
+  const [correctionAdminPin, setCorrectionAdminPin] = useState("");
+  const [correctionSubmitting, setCorrectionSubmitting] = useState(false);
+  const [correctionError, setCorrectionError] = useState("");
 
   const handleManualSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -121,6 +136,55 @@ export default function AttendanceHistoryPage() {
     }
   }, [selectedDate]);
 
+  const openCorrection = (item: RosterItem) => {
+    setCorrectionTarget(item);
+    setCorrectionStatus(item.adjustment?.status || item.presenceStatus);
+    setCorrectionReason(item.adjustment?.reason || "");
+    setCorrectionAdminPin("");
+    setCorrectionError("");
+  };
+
+  const closeCorrection = () => {
+    setCorrectionTarget(null);
+    setCorrectionAdminPin("");
+    setCorrectionError("");
+  };
+
+  const saveCorrection = async (status: "PRESENT" | "ABSENT" | "AUTO") => {
+    if (!correctionTarget) return;
+    if (!/^\d{6}$/.test(correctionAdminPin)) {
+      setCorrectionError("Enter the 6-digit Admin PIN to confirm this change.");
+      return;
+    }
+    setCorrectionSubmitting(true);
+    setCorrectionError("");
+    try {
+      const res = await fetch("/api/v1/admin/attendance", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          staffId: correctionTarget.id,
+          date: selectedDate,
+          status,
+          reason: status === "AUTO" ? null : correctionReason,
+          adminPin: correctionAdminPin,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setCorrectionError(data.error || "Failed to update attendance.");
+        return;
+      }
+      closeCorrection();
+      await fetchAttendance(selectedDate);
+    } catch (error) {
+      console.error("Error correcting attendance:", error);
+      setCorrectionError("Network error. Please try again.");
+    } finally {
+      setCorrectionSubmitting(false);
+    }
+  };
+
   // Extract unique locations and slots from the full roster for options
   const uniqueOutlets = useMemo(() => {
     const outlets = roster.map((r) => r.location).filter(Boolean);
@@ -151,20 +215,17 @@ export default function AttendanceHistoryPage() {
 
       // 4. Status Filter
       if (statusFilter === "ALL") return true;
-      if (statusFilter === "PRESENT") return item.state === "SHIFT_STARTED";
-      if (statusFilter === "BREAK") return item.state === "ON_BREAK";
-      if (statusFilter === "ENDED") return item.state === "SHIFT_ENDED";
-      if (statusFilter === "ABSENT") return item.state === "NOT_STARTED";
+      if (statusFilter !== getStatusCategory(item)) return false;
       return true;
     });
   }, [roster, searchQuery, selectedOutlet, selectedSlot, statusFilter]);
 
   const counts = {
     ALL: roster.length,
-    PRESENT: roster.filter((r) => r.state === "SHIFT_STARTED").length,
-    BREAK: roster.filter((r) => r.state === "ON_BREAK").length,
-    ENDED: roster.filter((r) => r.state === "SHIFT_ENDED").length,
-    ABSENT: roster.filter((r) => r.state === "NOT_STARTED").length,
+    PRESENT: roster.filter((r) => getStatusCategory(r) === "PRESENT").length,
+    BREAK: roster.filter((r) => getStatusCategory(r) === "BREAK").length,
+    ENDED: roster.filter((r) => getStatusCategory(r) === "ENDED").length,
+    ABSENT: roster.filter((r) => getStatusCategory(r) === "ABSENT").length,
   };
 
   const formatTime = (isoString: string | null) => {
@@ -265,7 +326,7 @@ export default function AttendanceHistoryPage() {
         <div style={{ display: "flex", gap: "0.3rem", background: "rgba(255,255,255,0.02)", padding: "0.2rem", borderRadius: "10px", border: "1px solid var(--glass-border)", flexWrap: "wrap" }}>
           {[
             { id: "ALL", label: "All", color: "var(--text-main)" },
-            { id: "PRESENT", label: "Working", color: "var(--brand-accent)" },
+            { id: "PRESENT", label: "Present", color: "var(--brand-accent)" },
             { id: "BREAK", label: "Break", color: "#f59e0b" },
             { id: "ENDED", label: "Ended", color: "var(--brand-secondary)" },
             { id: "ABSENT", label: "Absent", color: "var(--text-muted)" },
@@ -316,7 +377,11 @@ export default function AttendanceHistoryPage() {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))", gap: "1rem" }}>
           {filteredRoster.map((item, idx) => {
             const [c1, c2] = GRAD_PALETTES[idx % GRAD_PALETTES.length];
-            const badge = STATUS_MAP[item.state] || STATUS_MAP.NOT_STARTED;
+            const badge = item.adjustment
+              ? item.adjustment.status === "PRESENT"
+                ? { label: "Present (manual)", color: "#10b981", bg: "rgba(16, 185, 129, 0.1)", icon: "✓" }
+                : { label: "Absent (manual)", color: "#94a3b8", bg: "rgba(148, 163, 184, 0.08)", icon: "✕" }
+              : STATUS_MAP[item.state] || STATUS_MAP.NOT_STARTED;
 
             return (
               <div
@@ -373,6 +438,11 @@ export default function AttendanceHistoryPage() {
                     <span>{badge.icon}</span> {badge.label}
                   </span>
                 </div>
+                {item.adjustment?.reason && (
+                  <p style={{ margin: "-0.35rem 0 0", fontSize: "0.7rem", color: "var(--text-muted)" }}>
+                    Correction note: {item.adjustment.reason}
+                  </p>
+                )}
 
                 {/* Grid stats: Check-in, Out, Break & Work Duration */}
                 <div style={{
@@ -403,7 +473,7 @@ export default function AttendanceHistoryPage() {
                 </div>
 
                 {/* Footer Actions Row */}
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.5rem" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.5rem" }}>
                   <Link href={`/admin/staff/${item.id}`} style={{
                     textAlign: "center", padding: "0.45rem",
                     background: "rgba(255,255,255,0.03)",
@@ -416,6 +486,19 @@ export default function AttendanceHistoryPage() {
                   >
                     Profile 👤
                   </Link>
+                  <button
+                    type="button"
+                    onClick={() => openCorrection(item)}
+                    style={{
+                      textAlign: "center", padding: "0.45rem",
+                      background: "rgba(124, 58, 237, 0.12)",
+                      border: "1px solid rgba(124, 58, 237, 0.25)", borderRadius: "10px",
+                      fontSize: "0.72rem", fontWeight: 700, color: "var(--brand-primary-light)",
+                      cursor: "pointer", transition: "all 0.2s"
+                    }}
+                  >
+                    Correct
+                  </button>
                   <button
                     type="button"
                     onClick={() => {
@@ -451,7 +534,7 @@ export default function AttendanceHistoryPage() {
                     onMouseEnter={e => { e.currentTarget.style.background = `linear-gradient(135deg, ${c1}25, ${c2}25)`; }}
                     onMouseLeave={e => { e.currentTarget.style.background = `linear-gradient(135deg, ${c1}15, ${c2}15)`; }}
                   >
-                    Manual Log 📝
+                    Manual Log
                   </button>
                 </div>
 
@@ -530,6 +613,99 @@ export default function AttendanceHistoryPage() {
                 {submitting ? "Logging Shift..." : "Save Shift Record"}
               </button>
             </form>
+          </div>
+        </div>
+      )}
+
+      {correctionTarget && (
+        <div className="modal-overlay" onClick={closeCorrection}>
+          <div className="glass modal-content animate-slide-up" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "430px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+              <h2 className="text-gradient" style={{ fontSize: "1.4rem", margin: 0 }}>Correct Attendance</h2>
+              <button onClick={closeCorrection} className="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <p style={{ color: "var(--text-main)", fontWeight: 700, margin: "0 0 0.35rem" }}>
+              {correctionTarget.name} · {selectedDate}
+            </p>
+            <p style={{ color: "var(--text-muted)", fontSize: "0.8rem", margin: "0 0 1rem" }}>
+              Current status: {correctionTarget.presenceStatus === "PRESENT" ? "Present" : "Absent"}
+              {correctionTarget.adjustment ? " (corrected manually)" : ""}
+            </p>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem", marginBottom: "1rem" }}>
+              {(["PRESENT", "ABSENT"] as const).map(status => (
+                <button
+                  key={status}
+                  type="button"
+                  aria-pressed={correctionStatus === status}
+                  onClick={() => setCorrectionStatus(status)}
+                  style={{
+                    padding: "0.75rem",
+                    borderRadius: "10px",
+                    border: `1px solid ${correctionStatus === status ? (status === "PRESENT" ? "#10b981" : "#f43f5e") : "var(--glass-border)"}`,
+                    background: correctionStatus === status ? (status === "PRESENT" ? "rgba(16,185,129,0.12)" : "rgba(244,63,94,0.12)") : "transparent",
+                    color: correctionStatus === status ? (status === "PRESENT" ? "#10b981" : "#fb7185") : "var(--text-muted)",
+                    fontWeight: 800,
+                    cursor: "pointer",
+                  }}
+                >
+                  Mark {status === "PRESENT" ? "Present" : "Absent"}
+                </button>
+              ))}
+            </div>
+            <label style={{ display: "block", marginBottom: "0.35rem", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-muted)" }}>
+              Note (optional)
+            </label>
+            <textarea
+              className="input-modern"
+              maxLength={250}
+              rows={2}
+              value={correctionReason}
+              onChange={(e) => setCorrectionReason(e.target.value)}
+              placeholder="Why is this attendance being corrected?"
+              style={{ width: "100%", resize: "vertical", marginBottom: "0.75rem" }}
+            />
+            <label style={{ display: "block", marginBottom: "0.35rem", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-muted)" }}>
+              Admin PIN
+            </label>
+            <input
+              type="password"
+              className="input-modern"
+              inputMode="numeric"
+              maxLength={6}
+              autoComplete="current-password"
+              value={correctionAdminPin}
+              onChange={(e) => setCorrectionAdminPin(e.target.value.replace(/\D/g, "").slice(0, 6))}
+              placeholder="Enter your 6-digit PIN"
+              style={{ width: "100%", marginBottom: "0.75rem" }}
+            />
+            <p style={{ color: "var(--text-muted)", fontSize: "0.72rem", margin: "0 0 0.9rem" }}>
+              Payroll will use this status next time it is calculated. Released payroll will not change.
+            </p>
+            {correctionError && (
+              <p role="alert" style={{ color: "#fb7185", fontSize: "0.8rem", margin: "0 0 0.75rem" }}>{correctionError}</p>
+            )}
+            <div style={{ display: "flex", gap: "0.6rem" }}>
+              <button
+                type="button"
+                className="btn-modern btn-primary"
+                style={{ flex: 1 }}
+                disabled={correctionSubmitting}
+                onClick={() => saveCorrection(correctionStatus)}
+              >
+                {correctionSubmitting ? "Saving..." : "Save Correction"}
+              </button>
+              {correctionTarget.adjustment && (
+                <button
+                  type="button"
+                  className="btn-modern"
+                  style={{ flex: 1 }}
+                  disabled={correctionSubmitting}
+                  onClick={() => saveCorrection("AUTO")}
+                >
+                  Restore Automatic
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}
