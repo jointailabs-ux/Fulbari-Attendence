@@ -372,7 +372,7 @@ export default function DailyRosterMonitor({ roster }: { roster: RosterItem[] })
     <>
       <section style={{ display: "flex", flexDirection: "column", gap: "1.15rem" }}>
         {/* Deep Violet Header Banner */}
-        <div style={{
+        <div className="violet-banner" style={{
           borderRadius: "22px",
           background: "linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%)",
           padding: "1.2rem 1.4rem",

@@ -916,14 +916,14 @@ tr:last-child td {
   border-color: var(--glass-border) !important;
 }
 
-:root[data-theme="light"] [style*="color:#fff" i]:not(button):not([style*="linear-gradient"]):not([style*="var(--brand-primary)"]),
-:root[data-theme="light"] [style*="color: #fff" i]:not(button):not([style*="linear-gradient"]):not([style*="var(--brand-primary)"]),
-:root[data-theme="light"] [style*="color:#ffffff" i]:not(button):not([style*="linear-gradient"]):not([style*="var(--brand-primary)"]),
-:root[data-theme="light"] [style*="color: #ffffff" i]:not(button):not([style*="linear-gradient"]):not([style*="var(--brand-primary)"]),
-:root[data-theme="light"] [style*="color:white" i]:not(button):not([style*="linear-gradient"]):not([style*="var(--brand-primary)"]),
-:root[data-theme="light"] [style*="color: white" i]:not(button):not([style*="linear-gradient"]):not([style*="var(--brand-primary)"]),
-:root[data-theme="light"] [style*="color: rgb(255, 255, 255)"]:not(button):not([style*="linear-gradient"]):not([style*="var(--brand-primary)"]),
-:root[data-theme="light"] [style*="color:rgb(255,255,255)"]:not(button):not([style*="linear-gradient"]):not([style*="var(--brand-primary)"]) {
+:root[data-theme="light"] [style*="color:#fff" i]:not(button):not([style*="linear-gradient"]):not([style*="var(--brand-primary)"]):not(.violet-banner):not(.violet-banner *),
+:root[data-theme="light"] [style*="color: #fff" i]:not(button):not([style*="linear-gradient"]):not([style*="var(--brand-primary)"]):not(.violet-banner):not(.violet-banner *),
+:root[data-theme="light"] [style*="color:#ffffff" i]:not(button):not([style*="linear-gradient"]):not([style*="var(--brand-primary)"]):not(.violet-banner):not(.violet-banner *),
+:root[data-theme="light"] [style*="color: #ffffff" i]:not(button):not([style*="linear-gradient"]):not([style*="var(--brand-primary)"]):not(.violet-banner):not(.violet-banner *),
+:root[data-theme="light"] [style*="color:white" i]:not(button):not([style*="linear-gradient"]):not([style*="var(--brand-primary)"]):not(.violet-banner):not(.violet-banner *),
+:root[data-theme="light"] [style*="color: white" i]:not(button):not([style*="linear-gradient"]):not([style*="var(--brand-primary)"]):not(.violet-banner):not(.violet-banner *),
+:root[data-theme="light"] [style*="color: rgb(255, 255, 255)"]:not(button):not([style*="linear-gradient"]):not([style*="var(--brand-primary)"]):not(.violet-banner):not(.violet-banner *),
+:root[data-theme="light"] [style*="color:rgb(255,255,255)"]:not(button):not([style*="linear-gradient"]):not([style*="var(--brand-primary)"]):not(.violet-banner):not(.violet-banner *) {
   color: var(--text-main) !important;
 }
 

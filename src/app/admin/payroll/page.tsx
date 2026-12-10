@@ -663,7 +663,7 @@ export default function PayrollCalculationPage() {
                     }}
                   >
                     {/* Deep Violet Gradient Header Banner */}
-                    <div style={{
+                    <div className="violet-banner" style={{
                       background: "linear-gradient(135deg, #4c1d95 0%, #6d28d9 52%, #7c3aed 100%)",
                       padding: "1.15rem 1.35rem",
                       position: "relative",
@@ -851,26 +851,26 @@ export default function PayrollCalculationPage() {
                       </div>
 
                       {/* 3-Column KPI Pills */}
-                      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.6rem" }}>
-                        <div style={{ padding: "0.65rem 0.75rem", background: "var(--bg-elevated)", borderRadius: "14px", border: "1px solid var(--glass-border)", display: "flex", alignItems: "center", gap: "0.55rem" }}>
-                          <div style={{ width: "30px", height: "30px", borderRadius: "9px", background: "rgba(37, 99, 235, 0.14)", color: "var(--status-info)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.85rem", flexShrink: 0 }}>📅</div>
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.45rem" }}>
+                        <div style={{ padding: "0.55rem 0.55rem", background: "var(--bg-elevated)", borderRadius: "13px", border: "1px solid var(--glass-border)", display: "flex", alignItems: "center", gap: "0.45rem", minWidth: 0 }}>
+                          <div style={{ width: "26px", height: "26px", borderRadius: "8px", background: "rgba(37, 99, 235, 0.14)", color: "var(--status-info)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.78rem", flexShrink: 0 }}>📅</div>
                           <div style={{ minWidth: 0 }}>
-                            <span style={{ display: "block", fontSize: "0.58rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em" }}>Daily Wage</span>
-                            <span style={{ fontWeight: 900, fontSize: "0.88rem", color: "var(--text-main)" }}>₹{dailyWage}</span>
+                            <span style={{ display: "block", fontSize: "0.52rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.02em", whiteSpace: "nowrap" }}>Daily Wage</span>
+                            <span style={{ fontWeight: 900, fontSize: "0.82rem", color: "var(--text-main)", whiteSpace: "nowrap" }}>₹{dailyWage}</span>
                           </div>
                         </div>
-                        <div style={{ padding: "0.65rem 0.75rem", background: "var(--bg-elevated)", borderRadius: "14px", border: "1px solid var(--glass-border)", display: "flex", alignItems: "center", gap: "0.55rem" }}>
-                          <div style={{ width: "30px", height: "30px", borderRadius: "9px", background: "rgba(16, 185, 129, 0.14)", color: "var(--status-success)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.85rem", flexShrink: 0 }}>💼</div>
+                        <div style={{ padding: "0.55rem 0.55rem", background: "var(--bg-elevated)", borderRadius: "13px", border: "1px solid var(--glass-border)", display: "flex", alignItems: "center", gap: "0.45rem", minWidth: 0 }}>
+                          <div style={{ width: "26px", height: "26px", borderRadius: "8px", background: "rgba(16, 185, 129, 0.14)", color: "var(--status-success)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.78rem", flexShrink: 0 }}>💼</div>
                           <div style={{ minWidth: 0 }}>
-                            <span style={{ display: "block", fontSize: "0.58rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em" }}>Days Worked</span>
-                            <span style={{ fontWeight: 900, fontSize: "0.88rem", color: "var(--status-success)" }}>{daysPresent} / {totalDays}</span>
+                            <span style={{ display: "block", fontSize: "0.52rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.02em", whiteSpace: "nowrap" }}>Days Worked</span>
+                            <span style={{ fontWeight: 900, fontSize: "0.82rem", color: "var(--status-success)", whiteSpace: "nowrap" }}>{daysPresent} / {totalDays}</span>
                           </div>
                         </div>
-                        <div style={{ padding: "0.65rem 0.75rem", background: "var(--bg-elevated)", borderRadius: "14px", border: "1px solid var(--glass-border)", display: "flex", alignItems: "center", gap: "0.55rem" }}>
-                          <div style={{ width: "30px", height: "30px", borderRadius: "9px", background: "rgba(124, 58, 237, 0.14)", color: "var(--brand-primary-light)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.85rem", flexShrink: 0 }}>☂️</div>
+                        <div style={{ padding: "0.55rem 0.55rem", background: "var(--bg-elevated)", borderRadius: "13px", border: "1px solid var(--glass-border)", display: "flex", alignItems: "center", gap: "0.45rem", minWidth: 0 }}>
+                          <div style={{ width: "26px", height: "26px", borderRadius: "8px", background: "rgba(124, 58, 237, 0.14)", color: "var(--brand-primary-light)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.78rem", flexShrink: 0 }}>☂️</div>
                           <div style={{ minWidth: 0 }}>
-                            <span style={{ display: "block", fontSize: "0.58rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em" }}>Leave Earned</span>
-                            <span style={{ fontWeight: 900, fontSize: "0.88rem", color: "var(--brand-primary-light)" }}>{freeLeaves} / 4</span>
+                            <span style={{ display: "block", fontSize: "0.52rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.02em", whiteSpace: "nowrap" }}>Leave Earned</span>
+                            <span style={{ fontWeight: 900, fontSize: "0.82rem", color: "var(--brand-primary-light)", whiteSpace: "nowrap" }}>{freeLeaves} / 4</span>
                           </div>
                         </div>
                       </div>
@@ -921,7 +921,7 @@ export default function PayrollCalculationPage() {
                       )}
 
                       {/* OWNER HAS TO PAY Deep Violet Hero Banner */}
-                      <div style={{
+                      <div className="violet-banner" style={{
                         display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.85rem", flexWrap: "wrap",
                         padding: "0.95rem 1.15rem",
                         background: "linear-gradient(135deg, #5b21b6 0%, #6d28d9 52%, #7c3aed 100%)",
