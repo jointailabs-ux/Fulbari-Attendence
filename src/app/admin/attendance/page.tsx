@@ -69,11 +69,17 @@ export default function AttendanceHistoryPage() {
     endTime: "17:00",
   });
   const [correctionTarget, setCorrectionTarget] = useState<RosterItem | null>(null);
+  const [correctionDate, setCorrectionDate] = useState("");
+  const [correctionDayItem, setCorrectionDayItem] = useState<RosterItem | null>(null);
+  const [correctionDateLoading, setCorrectionDateLoading] = useState(false);
   const [correctionStatus, setCorrectionStatus] = useState<"PRESENT" | "ABSENT">("PRESENT");
   const [correctionReason, setCorrectionReason] = useState("");
   const [correctionAdminPin, setCorrectionAdminPin] = useState("");
   const [correctionSubmitting, setCorrectionSubmitting] = useState(false);
   const [correctionError, setCorrectionError] = useState("");
+  const [correctionToast, setCorrectionToast] = useState<{ message: string; date: string } | null>(null);
+  const [todayStr, setTodayStr] = useState("");
+  const correctionFetchSeq = React.useRef(0);
 
   const handleManualSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -111,6 +117,7 @@ export default function AttendanceHistoryPage() {
     const localNow = new Date();
     const tzOffset = localNow.getTimezoneOffset() * 60000;
     const localDateStr = new Date(localNow.getTime() - tzOffset).toISOString().split("T")[0];
+    setTodayStr(localDateStr);
     setSelectedDate(localDateStr);
   }, []);
 
@@ -137,7 +144,11 @@ export default function AttendanceHistoryPage() {
   }, [selectedDate]);
 
   const openCorrection = (item: RosterItem) => {
+    correctionFetchSeq.current += 1;
     setCorrectionTarget(item);
+    setCorrectionDate(selectedDate);
+    setCorrectionDayItem(item);
+    setCorrectionDateLoading(false);
     setCorrectionStatus(item.adjustment?.status || item.presenceStatus);
     setCorrectionReason(item.adjustment?.reason || "");
     setCorrectionAdminPin("");
@@ -145,17 +156,71 @@ export default function AttendanceHistoryPage() {
   };
 
   const closeCorrection = () => {
+    correctionFetchSeq.current += 1;
     setCorrectionTarget(null);
+    setCorrectionDayItem(null);
+    setCorrectionDateLoading(false);
     setCorrectionAdminPin("");
     setCorrectionError("");
   };
 
+  const handleCorrectionDateChange = async (nextDate: string) => {
+    setCorrectionDate(nextDate);
+    setCorrectionError("");
+    if (!correctionTarget || !/^\d{4}-\d{2}-\d{2}$/.test(nextDate)) return;
+
+    if (nextDate === selectedDate) {
+      correctionFetchSeq.current += 1;
+      setCorrectionDateLoading(false);
+      setCorrectionDayItem(correctionTarget);
+      setCorrectionStatus(correctionTarget.adjustment?.status || correctionTarget.presenceStatus);
+      setCorrectionReason(correctionTarget.adjustment?.reason || "");
+      return;
+    }
+
+    const seq = ++correctionFetchSeq.current;
+    setCorrectionDateLoading(true);
+    try {
+      const res = await fetch(`/api/v1/admin/attendance?date=${nextDate}`);
+      if (!res.ok || seq !== correctionFetchSeq.current) return;
+      const data = await res.json();
+      if (seq !== correctionFetchSeq.current) return;
+      const match = (data.roster || []).find((r: RosterItem) => r.id === correctionTarget.id) || null;
+      setCorrectionDayItem(match);
+      if (match) {
+        setCorrectionStatus(match.adjustment?.status || match.presenceStatus);
+        setCorrectionReason(match.adjustment?.reason || "");
+      } else {
+        setCorrectionStatus("ABSENT");
+        setCorrectionReason("");
+      }
+    } catch (error) {
+      if (seq === correctionFetchSeq.current) {
+        console.error("Error loading attendance for chosen date:", error);
+      }
+    } finally {
+      if (seq === correctionFetchSeq.current) {
+        setCorrectionDateLoading(false);
+      }
+    }
+  };
+
   const saveCorrection = async (status: "PRESENT" | "ABSENT" | "AUTO") => {
     if (!correctionTarget) return;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(correctionDate)) {
+      setCorrectionError("Choose a valid attendance date.");
+      return;
+    }
+    if (todayStr && correctionDate > todayStr) {
+      setCorrectionError("Future attendance cannot be corrected.");
+      return;
+    }
     if (!/^\d{6}$/.test(correctionAdminPin)) {
       setCorrectionError("Enter the 6-digit Admin PIN to confirm this change.");
       return;
     }
+    const targetName = correctionTarget.name;
+    const savedDate = correctionDate;
     setCorrectionSubmitting(true);
     setCorrectionError("");
     try {
@@ -164,7 +229,7 @@ export default function AttendanceHistoryPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           staffId: correctionTarget.id,
-          date: selectedDate,
+          date: savedDate,
           status,
           reason: status === "AUTO" ? null : correctionReason,
           adminPin: correctionAdminPin,
@@ -176,6 +241,15 @@ export default function AttendanceHistoryPage() {
         return;
       }
       closeCorrection();
+      const statusLabel =
+        status === "PRESENT" ? "Present" : status === "ABSENT" ? "Absent" : "Automatic";
+      const payrollNote = data.payroll
+        ? ` · ${data.payroll.monthYear} recalculated: ${data.payroll.daysPresent} present days, ${data.payroll.freeLeaves} earned leaves, Net ₹${Number(data.payroll.netPayable).toLocaleString("en-IN")}`
+        : "";
+      setCorrectionToast({
+        date: savedDate,
+        message: `Saved ${targetName} on ${savedDate} as ${statusLabel}${payrollNote}`,
+      });
       await fetchAttendance(selectedDate);
     } catch (error) {
       console.error("Error correcting attendance:", error);
@@ -359,6 +433,64 @@ export default function AttendanceHistoryPage() {
           })}
         </div>
       </div>
+
+      {/* ── Correction Saved Confirmation Banner ── */}
+      {correctionToast && (
+        <div
+          role="status"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "0.75rem",
+            flexWrap: "wrap",
+            padding: "0.85rem 1rem",
+            borderRadius: "14px",
+            background: "rgba(16, 185, 129, 0.1)",
+            border: "1px solid rgba(16, 185, 129, 0.28)",
+            color: "var(--text-main)",
+            fontSize: "0.82rem",
+            fontWeight: 700,
+          }}
+        >
+          <span>✓ {correctionToast.message}</span>
+          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            {correctionToast.date !== selectedDate && (
+              <button
+                type="button"
+                onClick={() => setSelectedDate(correctionToast.date)}
+                style={{
+                  padding: "0.3rem 0.65rem",
+                  borderRadius: "8px",
+                  border: "1px solid rgba(16, 185, 129, 0.35)",
+                  background: "var(--bg-surface)",
+                  color: "var(--status-success)",
+                  fontSize: "0.75rem",
+                  fontWeight: 800,
+                  cursor: "pointer",
+                }}
+              >
+                View {correctionToast.date}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setCorrectionToast(null)}
+              aria-label="Dismiss notification"
+              style={{
+                background: "transparent",
+                border: "none",
+                color: "var(--text-muted)",
+                cursor: "pointer",
+                fontSize: "0.95rem",
+                padding: "0.15rem 0.35rem",
+              }}
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* ── Cards Grid ── */}
       {loading ? (
@@ -624,12 +756,30 @@ export default function AttendanceHistoryPage() {
               <h2 className="text-gradient" style={{ fontSize: "1.4rem", margin: 0 }}>Correct Attendance</h2>
               <button onClick={closeCorrection} className="modal-close" aria-label="Close">&times;</button>
             </div>
-            <p style={{ color: "var(--text-main)", fontWeight: 700, margin: "0 0 0.35rem" }}>
-              {correctionTarget.name} · {selectedDate}
+            <p style={{ color: "var(--text-main)", fontWeight: 700, margin: "0 0 0.75rem" }}>
+              {correctionTarget.name}
             </p>
+            <label
+              htmlFor="correction-date"
+              style={{ display: "block", marginBottom: "0.35rem", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-muted)" }}
+            >
+              Attendance Date
+            </label>
+            <input
+              id="correction-date"
+              type="date"
+              className="input-modern"
+              max={todayStr || undefined}
+              value={correctionDate}
+              onChange={(e) => handleCorrectionDateChange(e.target.value)}
+              style={{ width: "100%", marginBottom: "0.6rem" }}
+            />
             <p style={{ color: "var(--text-muted)", fontSize: "0.8rem", margin: "0 0 1rem" }}>
-              Current status: {correctionTarget.presenceStatus === "PRESENT" ? "Present" : "Absent"}
-              {correctionTarget.adjustment ? " (corrected manually)" : ""}
+              {correctionDateLoading
+                ? `Checking ${correctionDate} status...`
+                : `Status on ${correctionDate}: ${
+                    (correctionDayItem?.presenceStatus ?? "ABSENT") === "PRESENT" ? "Present" : "Absent"
+                  }${correctionDayItem?.adjustment ? " (corrected manually)" : ""}`}
             </p>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem", marginBottom: "1rem" }}>
               {(["PRESENT", "ABSENT"] as const).map(status => (
@@ -689,17 +839,17 @@ export default function AttendanceHistoryPage() {
                 type="button"
                 className="btn-modern btn-primary"
                 style={{ flex: 1 }}
-                disabled={correctionSubmitting}
+                disabled={correctionSubmitting || correctionDateLoading}
                 onClick={() => saveCorrection(correctionStatus)}
               >
                 {correctionSubmitting ? "Saving..." : "Save Correction"}
               </button>
-              {correctionTarget.adjustment && (
+              {correctionDayItem?.adjustment && (
                 <button
                   type="button"
-                  className="btn-modern"
+                  className="btn-modern btn-secondary"
                   style={{ flex: 1 }}
-                  disabled={correctionSubmitting}
+                  disabled={correctionSubmitting || correctionDateLoading}
                   onClick={() => saveCorrection("AUTO")}
                 >
                   Restore Automatic

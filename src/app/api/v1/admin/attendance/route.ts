@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import prisma from "../../../../../lib/prisma";
+import { calculateStaffPayroll } from "../../../../../lib/payroll";
 
 export async function GET(req: Request) {
   try {
@@ -377,7 +378,27 @@ export async function PATCH(req: Request) {
       return { adjustment };
     });
 
-    return NextResponse.json({ success: true, adjustment: result.adjustment });
+    let payroll: {
+      monthYear: string;
+      daysPresent: number;
+      freeLeaves: number;
+      earnedTillNow: number;
+      netPayable: number;
+    } | null = null;
+    try {
+      const calculated = await calculateStaffPayroll(staffId, date.slice(0, 7));
+      payroll = {
+        monthYear: calculated.monthYear,
+        daysPresent: calculated.daysPresent,
+        freeLeaves: calculated.freeLeaves,
+        earnedTillNow: calculated.earnedTillNow,
+        netPayable: calculated.simple.netPayable,
+      };
+    } catch (payrollError) {
+      console.error("Post-correction payroll calculation warning:", payrollError);
+    }
+
+    return NextResponse.json({ success: true, adjustment: result.adjustment, payroll });
   } catch (error) {
     console.error("Attendance correction error:", error);
     return NextResponse.json({ error: "Failed to correct attendance" }, { status: 500 });
