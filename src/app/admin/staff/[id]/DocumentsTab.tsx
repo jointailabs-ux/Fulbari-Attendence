@@ -148,9 +148,9 @@ export default function DocumentsTab({ staffId }: { staffId: string }) {
                 onClick={() => handleDelete(confirmDelete.id)}
                 style={{
                   flex: 1, padding: '0.75rem', borderRadius: '12px', border: 'none',
-                  background: 'linear-gradient(135deg, #ef4444, #dc2626)',
-                  color: 'white', fontWeight: 700, cursor: 'pointer',
-                  boxShadow: '0 4px 15px rgba(239,68,68,0.4)', fontSize: '0.9rem'
+                  background: 'var(--status-danger)',
+                  color: 'var(--text-on-primary)', fontWeight: 700, cursor: 'pointer',
+                  fontSize: '0.9rem'
                 }}
               >
                 Delete

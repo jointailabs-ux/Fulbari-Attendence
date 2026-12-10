@@ -66,7 +66,7 @@ export default function SettingsPage() {
       </div>
 
       <div className="glass" style={{ padding: '2rem', borderRadius: '18px', maxWidth: '600px', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "3.5px", background: "linear-gradient(90deg, #8b5cf6, #d946ef)" }} />
+        <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "var(--brand-primary)" }} />
         <h2 style={{ fontSize: '1.25rem', marginBottom: '1.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.25rem' }}>
           <span>🔒</span> PIN Management
         </h2>

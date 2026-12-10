@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useMemo, useEffect, useRef } from "react";
 import Link from "next/link";
+import AdvanceTargetMonthField from "../../components/AdvanceTargetMonthField";
 
 interface BreakLog {
   id: string;
@@ -21,25 +22,15 @@ interface RosterItem {
   breaks: BreakLog[];
 }
 
-const GRAD_PALETTES = [
-  ["#8b5cf6", "#d946ef"],
-  ["#06b6d4", "#3b82f6"],
-  ["#fb923c", "#fcd34d"],
-  ["#10b981", "#06b6d4"],
-  ["#f43f5e", "#fb7185"],
-  ["#a855f7", "#6366f1"],
-];
-
-function Avatar({ name, index }: { name: string; index: number }) {
-  const [c1, c2] = GRAD_PALETTES[index % GRAD_PALETTES.length];
+function Avatar({ name }: { name: string }) {
   const initials = name.split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase();
   return (
     <div style={{
       width: "44px", height: "44px", borderRadius: "12px", flexShrink: 0,
-      background: `linear-gradient(135deg, ${c1}, ${c2})`,
+      background: "var(--glass-hover)",
       display: "flex", alignItems: "center", justifyContent: "center",
-      fontWeight: 900, fontSize: "0.95rem", color: "white",
-      boxShadow: `0 4px 10px ${c1}40`,
+      fontWeight: 900, fontSize: "0.95rem", color: "var(--brand-primary-light)",
+      border: "1px solid var(--glass-border)",
     }}>
       {initials}
     </div>
@@ -64,6 +55,7 @@ const EV_STYLE: Record<string, { dot: string; bg: string; text: string; border: 
 // ─── Advance Modal ────────────────────────────────────────────────────────────
 function AdvanceModal({ staff, onClose }: { staff: RosterItem; onClose: () => void }) {
   const [amount, setAmount] = useState("");
+  const [targetMonthYear, setTargetMonthYear] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
@@ -79,7 +71,7 @@ function AdvanceModal({ staff, onClose }: { staff: RosterItem; onClose: () => vo
       const res = await fetch("/api/v1/advance", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ staffId: staff.id, amount }),
+        body: JSON.stringify({ staffId: staff.id, amount, targetMonthYear: targetMonthYear || null }),
       });
       if (res.ok) { setSuccess(true); setAmount(""); }
       else { const d = await res.json(); setError(d.error || "Failed to issue advance."); }
@@ -94,14 +86,14 @@ function AdvanceModal({ staff, onClose }: { staff: RosterItem; onClose: () => vo
     >
       <div style={{
         background: "rgba(9,9,16,0.98)", border: "1px solid rgba(139,92,246,0.28)", borderRadius: "24px",
-        width: "100%", maxWidth: "380px", padding: "2rem",
+        width: "100%", maxWidth: "460px", maxHeight: "92vh", overflowY: "auto", padding: "1.5rem",
         boxShadow: "0 32px 80px rgba(139,92,246,0.18), 0 8px 32px rgba(0,0,0,0.6)",
         position: "relative", animation: "popIn 0.25s cubic-bezier(0.34,1.56,0.64,1)",
       }}>
         <button onClick={onClose} style={{ position: "absolute", top: "1rem", right: "1rem", background: "rgba(255,255,255,0.06)", border: "none", color: "var(--text-muted)", cursor: "pointer", width: "30px", height: "30px", borderRadius: "8px", fontSize: "0.9rem", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
 
         <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1.5rem" }}>
-          <div style={{ width: "46px", height: "46px", borderRadius: "12px", background: "linear-gradient(135deg, #8b5cf6, #d946ef)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.3rem" }}>💳</div>
+          <div style={{ width: "46px", height: "46px", borderRadius: "12px", background: "var(--glass-hover)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.3rem" }}>💳</div>
           <div>
             <p style={{ fontSize: "0.65rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em", margin: 0 }}>Issue Advance</p>
             <h3 style={{ fontSize: "1.1rem", fontWeight: 800, margin: 0 }}>{staff.name}</h3>
@@ -124,10 +116,16 @@ function AdvanceModal({ staff, onClose }: { staff: RosterItem; onClose: () => vo
                 <input type="number" className="input-modern" placeholder="e.g. 500" value={amount} onChange={(e) => { setAmount(e.target.value); setError(""); }} min="1" style={{ paddingLeft: "2.2rem", fontSize: "1.1rem", fontWeight: 700, width: "100%" }} autoFocus onKeyDown={(e) => e.key === "Enter" && handleSubmit()} />
               </div>
             </div>
+            <div style={{ marginBottom: "1.25rem" }}>
+              <AdvanceTargetMonthField
+                targetMonthYear={targetMonthYear}
+                onChange={setTargetMonthYear}
+              />
+            </div>
             {error && <p style={{ color: "#f43f5e", fontSize: "0.8rem", marginBottom: "1rem", padding: "0.5rem 0.75rem", background: "rgba(244,63,94,0.08)", borderRadius: "8px" }}>{error}</p>}
             <div style={{ display: "flex", gap: "0.75rem" }}>
               <button onClick={onClose} style={{ flex: 1, padding: "0.7rem", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "12px", color: "var(--text-muted)", cursor: "pointer", fontWeight: 700, fontSize: "0.85rem" }}>Cancel</button>
-              <button onClick={handleSubmit} disabled={submitting || !amount} style={{ flex: 2, padding: "0.7rem", background: "linear-gradient(135deg, #8b5cf6, #d946ef)", border: "none", borderRadius: "12px", color: "white", cursor: submitting || !amount ? "not-allowed" : "pointer", fontWeight: 800, fontSize: "0.9rem", opacity: submitting || !amount ? 0.6 : 1, transition: "opacity 0.2s" }}>
+              <button onClick={handleSubmit} disabled={submitting || !amount} style={{ flex: 2, padding: "0.7rem", background: "var(--brand-primary)", border: "none", borderRadius: "12px", color: "var(--text-on-primary)", cursor: submitting || !amount ? "not-allowed" : "pointer", fontWeight: 800, fontSize: "0.9rem", opacity: submitting || !amount ? 0.6 : 1, transition: "opacity 0.2s" }}>
                 {submitting ? "⏳ Issuing..." : "Issue Advance"}
               </button>
             </div>
@@ -186,7 +184,7 @@ function ActivityModal({ staff, date, onClose }: { staff: RosterItem; date: stri
         <div style={{ padding: "1.3rem 1.4rem 0.9rem", flexShrink: 0 }}>
           <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-              <div style={{ width: "44px", height: "44px", borderRadius: "12px", flexShrink: 0, background: "linear-gradient(135deg, #06b6d4, #3b82f6)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.3rem" }}>📋</div>
+              <div style={{ width: "44px", height: "44px", borderRadius: "12px", flexShrink: 0, background: "var(--glass-hover)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.3rem" }}>📋</div>
               <div>
                 <p style={{ fontSize: "0.62rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", margin: "0 0 0.1rem 0" }}>Daily Activity</p>
                 <h3 style={{ fontSize: "1rem", fontWeight: 900, margin: 0, lineHeight: 1.2 }}>{staff.name}</h3>
@@ -214,9 +212,9 @@ function ActivityModal({ staff, date, onClose }: { staff: RosterItem; date: stri
               {/* Stats Row */}
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "0.45rem", marginBottom: "1.3rem" }}>
                 {[
-                  { value: `${workHoursDisplay} hrs`, label: "WORK HOURS",   color: "#06b6d4" },
-                  { value: staff.breakTimeStr || "--", label: "BREAK TIME",   color: "#f59e0b" },
-                  { value: String(staff.breaks.length), label: "BREAKS TAKEN", color: "#ffffff" },
+                  { value: `${workHoursDisplay} hrs`, label: "WORK HOURS",   color: "var(--brand-primary-light)" },
+                  { value: staff.breakTimeStr || "--", label: "BREAK TIME",   color: "var(--text-main)" },
+                  { value: String(staff.breaks.length), label: "BREAKS TAKEN", color: "var(--text-main)" },
                 ].map(s => (
                   <div key={s.label} style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "14px", padding: "0.8rem 0.3rem", textAlign: "center" }}>
                     <p style={{ fontSize: "0.95rem", fontWeight: 900, color: s.color, margin: "0 0 0.18rem 0", fontFamily: "monospace", lineHeight: 1 }}>{s.value}</p>
@@ -276,7 +274,7 @@ function ActivityModal({ staff, date, onClose }: { staff: RosterItem; date: stri
           </Link>
           <button
             onClick={onClose}
-            style={{ flex: 1, padding: "0.65rem", background: "linear-gradient(135deg, #06b6d4, #3b82f6)", border: "none", borderRadius: "12px", color: "white", cursor: "pointer", fontWeight: 700, fontSize: "0.78rem", transition: "opacity 0.2s" }}
+            style={{ flex: 1, padding: "0.65rem", background: "var(--brand-primary)", border: "none", borderRadius: "12px", color: "var(--text-on-primary)", cursor: "pointer", fontWeight: 700, fontSize: "0.78rem", transition: "opacity 0.2s" }}
             onMouseEnter={e => { e.currentTarget.style.opacity = "0.85"; }}
             onMouseLeave={e => { e.currentTarget.style.opacity = "1"; }}
           >
@@ -417,23 +415,22 @@ export default function DailyRosterMonitor({ roster }: { roster: RosterItem[] })
           </div>
         ) : (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))", gap: "1rem" }}>
-            {filteredRoster.map((item, idx) => {
-              const [c1, c2] = GRAD_PALETTES[idx % GRAD_PALETTES.length];
+            {filteredRoster.map((item) => {
               const badge = STATUS_MAP[item.state] || STATUS_MAP.NOT_STARTED;
               const hasActivity = item.state !== "NOT_STARTED" && !!item.startTime;
 
               return (
                 <div key={item.id}
                   style={{ borderRadius: "18px", overflow: "hidden", background: "rgba(12,12,18,0.7)", border: "1px solid rgba(255,255,255,0.07)", backdropFilter: "blur(20px)", padding: "1.1rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.75rem", position: "relative", transition: "transform 0.2s, box-shadow 0.2s" }}
-                  onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-3px)"; e.currentTarget.style.boxShadow = `0 12px 30px ${c1}18, 0 4px 20px rgba(0,0,0,0.5)`; }}
+                  onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-3px)"; e.currentTarget.style.boxShadow = "0 8px 24px rgba(0,0,0,0.12)"; }}
                   onMouseLeave={e => { e.currentTarget.style.transform = ""; e.currentTarget.style.boxShadow = ""; }}
                 >
                   {/* Top accent */}
-                  <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "3px", background: `linear-gradient(90deg, ${c1}, ${c2})` }} />
+                  <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "3px", background: "var(--brand-primary)" }} />
 
                   {/* Avatar + Name */}
                   <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-                    <Avatar name={item.name} index={idx} />
+                    <Avatar name={item.name} />
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <p style={{ fontWeight: 800, fontSize: "0.95rem", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{item.name}</p>
                       <p style={{ fontSize: "0.72rem", color: "var(--text-muted)" }}>🏷️ {item.slotName}</p>
@@ -472,24 +469,18 @@ export default function DailyRosterMonitor({ roster }: { roster: RosterItem[] })
                   <div style={{ display: "flex", gap: "0.5rem" }}>
                     {/* Advance */}
                     <button type="button" onClick={() => setAdvanceModal(item)}
-                      style={{ flex: 1, padding: "0.5rem 0.4rem", background: "linear-gradient(135deg, rgba(139,92,246,0.15), rgba(217,70,239,0.15))", border: "1px solid rgba(139,92,246,0.25)", borderRadius: "10px", cursor: "pointer", fontSize: "0.72rem", fontWeight: 700, color: "#a78bfa", transition: "all 0.2s", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem" }}
-                      onMouseEnter={e => { e.currentTarget.style.background = "linear-gradient(135deg, rgba(139,92,246,0.3), rgba(217,70,239,0.3))"; e.currentTarget.style.borderColor = "rgba(139,92,246,0.5)"; }}
-                      onMouseLeave={e => { e.currentTarget.style.background = "linear-gradient(135deg, rgba(139,92,246,0.15), rgba(217,70,239,0.15))"; e.currentTarget.style.borderColor = "rgba(139,92,246,0.25)"; }}
+                      style={{ flex: 1, padding: "0.5rem 0.4rem", background: "var(--glass-hover)", border: "1px solid var(--glass-border)", borderRadius: "10px", cursor: "pointer", fontSize: "0.72rem", fontWeight: 700, color: "var(--brand-primary-light)", transition: "all 0.2s", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem" }}
                     >💳 Advance</button>
 
                     {/* Activity */}
                     <button type="button" onClick={() => hasActivity && setActivityModal(item)} disabled={!hasActivity}
                       title={hasActivity ? "View today's activity" : "No activity recorded"}
-                      style={{ flex: 1, padding: "0.5rem 0.4rem", background: hasActivity ? "linear-gradient(135deg, rgba(6,182,212,0.15), rgba(59,130,246,0.15))" : "rgba(255,255,255,0.02)", border: hasActivity ? "1px solid rgba(6,182,212,0.25)" : "1px solid rgba(255,255,255,0.06)", borderRadius: "10px", cursor: hasActivity ? "pointer" : "not-allowed", fontSize: "0.72rem", fontWeight: 700, color: hasActivity ? "#67e8f9" : "var(--text-muted)", transition: "all 0.2s", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem", opacity: hasActivity ? 1 : 0.5 }}
-                      onMouseEnter={e => { if (!hasActivity) return; e.currentTarget.style.background = "linear-gradient(135deg, rgba(6,182,212,0.28), rgba(59,130,246,0.28))"; e.currentTarget.style.borderColor = "rgba(6,182,212,0.5)"; }}
-                      onMouseLeave={e => { if (!hasActivity) return; e.currentTarget.style.background = "linear-gradient(135deg, rgba(6,182,212,0.15), rgba(59,130,246,0.15))"; e.currentTarget.style.borderColor = "rgba(6,182,212,0.25)"; }}
+                      style={{ flex: 1, padding: "0.5rem 0.4rem", background: hasActivity ? "var(--glass-hover)" : "transparent", border: "1px solid var(--glass-border)", borderRadius: "10px", cursor: hasActivity ? "pointer" : "not-allowed", fontSize: "0.72rem", fontWeight: 700, color: hasActivity ? "var(--brand-primary-light)" : "var(--text-muted)", transition: "all 0.2s", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem", opacity: hasActivity ? 1 : 0.5 }}
                     >📋 Activity</button>
 
                     {/* Profile */}
                     <Link href={`/admin/staff/${item.id}`}
-                      style={{ flex: 1.2, textAlign: "center", padding: "0.5rem 0.4rem", background: `linear-gradient(135deg, ${c1}15, ${c2}15)`, border: `1px solid ${c1}20`, borderRadius: "10px", fontSize: "0.72rem", fontWeight: 700, color: c1, display: "flex", alignItems: "center", justifyContent: "center", transition: "all 0.2s", gap: "0.25rem" }}
-                      onMouseEnter={e => { e.currentTarget.style.background = `linear-gradient(135deg, ${c1}25, ${c2}25)`; }}
-                      onMouseLeave={e => { e.currentTarget.style.background = `linear-gradient(135deg, ${c1}15, ${c2}15)`; }}
+                      style={{ flex: 1.2, textAlign: "center", padding: "0.5rem 0.4rem", background: "var(--glass-hover)", border: "1px solid var(--glass-border)", borderRadius: "10px", fontSize: "0.72rem", fontWeight: 700, color: "var(--brand-primary-light)", display: "flex", alignItems: "center", justifyContent: "center", transition: "all 0.2s", gap: "0.25rem" }}
                     >👤 Profile</Link>
                   </div>
                 </div>

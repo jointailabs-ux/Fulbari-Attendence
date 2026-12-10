@@ -333,7 +333,7 @@ export default function OccasionsCalendarPage() {
         <div>
           <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.25rem" }}>
             <span style={{ fontSize: "1.3rem" }}>🌟</span>
-            <span style={{ fontSize: "0.72rem", fontWeight: 800, color: "#fbbf24", letterSpacing: "0.08em", textTransform: "uppercase" }}>
+            <span style={{ fontSize: "0.72rem", fontWeight: 800, color: "var(--brand-primary-light)", letterSpacing: "0.08em", textTransform: "uppercase" }}>
               Peak Attendance Policy
             </span>
           </div>
@@ -341,7 +341,7 @@ export default function OccasionsCalendarPage() {
             Occasions & Weekend Rules
           </h1>
           <p style={{ color: "var(--text-muted)", fontSize: "0.82rem", marginTop: "0.3rem", maxWidth: "650px", lineHeight: 1.45 }}>
-            Absences on <strong style={{ color: "#fb7185" }}>Saturdays, Sundays</strong>, and marked <strong style={{ color: "#fbbf24" }}>Occasion Days</strong> cut <strong style={{ color: "#fff" }}>1.5 days</strong> of leave instead of 1 day.
+            Absences on <strong style={{ color: "var(--text-main)" }}>Saturdays, Sundays</strong>, and marked <strong style={{ color: "var(--text-main)" }}>Occasion Days</strong> cut <strong style={{ color: "var(--brand-primary-light)" }}>1.5 days</strong> of leave instead of 1 day.
           </p>
         </div>
 
@@ -380,12 +380,12 @@ export default function OccasionsCalendarPage() {
       {/* ── Policy Summary Cards ── */}
       <div className="occasion-stats-grid">
         {/* Card 1: Saturday & Sunday Rule */}
-        <div className="glass" style={{ padding: "1.2rem", borderRadius: "16px", border: "1px solid rgba(244,63,94,0.25)", background: "rgba(244,63,94,0.04)" }}>
+        <div className="glass" style={{ padding: "1.2rem", borderRadius: "16px", border: "1px solid var(--glass-border)", background: "var(--bg-card)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span style={{ fontSize: "0.72rem", fontWeight: 800, color: "#fb7185", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+            <span style={{ fontSize: "0.72rem", fontWeight: 800, color: "var(--brand-primary-light)", textTransform: "uppercase", letterSpacing: "0.06em" }}>
               🏖️ Weekend Rule (Sat & Sun)
             </span>
-            <span style={{ padding: "0.15rem 0.4rem", borderRadius: "6px", background: "rgba(244,63,94,0.15)", color: "#fb7185", fontWeight: 900, fontSize: "0.68rem" }}>
+            <span style={{ padding: "0.15rem 0.4rem", borderRadius: "6px", background: "var(--glass-hover)", color: "var(--brand-primary-light)", fontWeight: 800, fontSize: "0.68rem" }}>
               1.5x CUT
             </span>
           </div>
@@ -393,17 +393,17 @@ export default function OccasionsCalendarPage() {
             {totalWeekendDaysThisMonth} <span style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: 600 }}>Sat & Sun days</span>
           </p>
           <p style={{ fontSize: "0.7rem", color: "var(--text-muted)", margin: "0.3rem 0 0 0" }}>
-            Absence on any <strong style={{ color: "#fb7185" }}>Saturday or Sunday</strong> cuts <strong>1.5 days leave</strong>.
+            Absence on any <strong>Saturday or Sunday</strong> cuts <strong>1.5 days leave</strong>.
           </p>
         </div>
 
         {/* Card 2: Custom Occasions */}
-        <div className="glass" style={{ padding: "1.2rem", borderRadius: "16px", border: "1px solid rgba(251,191,36,0.25)", background: "rgba(251,191,36,0.04)" }}>
+        <div className="glass" style={{ padding: "1.2rem", borderRadius: "16px", border: "1px solid var(--glass-border)", background: "var(--bg-card)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span style={{ fontSize: "0.72rem", fontWeight: 800, color: "#fbbf24", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+            <span style={{ fontSize: "0.72rem", fontWeight: 800, color: "var(--brand-primary-light)", textTransform: "uppercase", letterSpacing: "0.06em" }}>
               ⭐ Marked Occasion Days
             </span>
-            <span style={{ padding: "0.15rem 0.4rem", borderRadius: "6px", background: "rgba(251,191,36,0.15)", color: "#fbbf24", fontWeight: 900, fontSize: "0.68rem" }}>
+            <span style={{ padding: "0.15rem 0.4rem", borderRadius: "6px", background: "var(--glass-hover)", color: "var(--brand-primary-light)", fontWeight: 800, fontSize: "0.68rem" }}>
               1.5x CUT
             </span>
           </div>
@@ -416,12 +416,12 @@ export default function OccasionsCalendarPage() {
         </div>
 
         {/* Card 3: Free Leave Allowance */}
-        <div className="glass" style={{ padding: "1.2rem", borderRadius: "16px", border: "1px solid rgba(16,185,129,0.25)", background: "rgba(16,185,129,0.04)" }}>
+        <div className="glass" style={{ padding: "1.2rem", borderRadius: "16px", border: "1px solid var(--glass-border)", background: "var(--bg-card)" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span style={{ fontSize: "0.72rem", fontWeight: 800, color: "#10b981", textTransform: "uppercase", letterSpacing: "0.06em" }}>
+            <span style={{ fontSize: "0.72rem", fontWeight: 800, color: "var(--brand-primary-light)", textTransform: "uppercase", letterSpacing: "0.06em" }}>
               🎁 Monthly Leave Allowance
             </span>
-            <span style={{ padding: "0.15rem 0.4rem", borderRadius: "6px", background: "rgba(16,185,129,0.15)", color: "#10b981", fontWeight: 900, fontSize: "0.68rem" }}>
+            <span style={{ padding: "0.15rem 0.4rem", borderRadius: "6px", background: "var(--glass-hover)", color: "var(--brand-primary-light)", fontWeight: 800, fontSize: "0.68rem" }}>
               4.0 FREE
             </span>
           </div>
@@ -449,12 +449,12 @@ export default function OccasionsCalendarPage() {
 
           <div style={{ display: "flex", gap: "0.75rem", alignItems: "center", flexWrap: "wrap", fontSize: "0.7rem", fontWeight: 700 }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.3rem" }}>
-              <div style={{ width: "10px", height: "10px", borderRadius: "3px", background: "rgba(244,63,94,0.25)", border: "1px solid #fb7185" }} />
-              <span style={{ color: "#fb7185" }}>Sat & Sun (1.5x)</span>
+              <div style={{ width: "10px", height: "10px", borderRadius: "3px", background: "var(--bg-elevated)", border: "1px solid var(--glass-border)" }} />
+              <span style={{ color: "var(--text-muted)" }}>Sat & Sun (1.5x)</span>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "0.3rem" }}>
-              <div style={{ width: "10px", height: "10px", borderRadius: "3px", background: "rgba(251,191,36,0.3)", border: "1px solid #fbbf24" }} />
-              <span style={{ color: "#fbbf24" }}>⭐ Occasion (1.5x)</span>
+              <div style={{ width: "10px", height: "10px", borderRadius: "3px", background: "var(--glass-hover)", border: "1px solid var(--brand-primary)" }} />
+              <span style={{ color: "var(--brand-primary-light)" }}>⭐ Occasion (1.5x)</span>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "0.3rem" }}>
               <div style={{ width: "10px", height: "10px", borderRadius: "3px", background: "rgba(255,255,255,0.03)", border: "1px solid var(--glass-border)" }} />
@@ -472,8 +472,8 @@ export default function OccasionsCalendarPage() {
                 key={d}
                 className="occasion-weekday-header"
                 style={{
-                  color: isWeekendHeader ? "#fb7185" : "var(--text-muted)",
-                  background: isWeekendHeader ? "rgba(244,63,94,0.06)" : "transparent",
+                  color: "var(--text-muted)",
+                  background: isWeekendHeader ? "var(--glass-hover)" : "transparent",
                   borderRadius: "6px",
                 }}
               >
@@ -498,21 +498,9 @@ export default function OccasionsCalendarPage() {
                 onClick={() => handleOpenDate(dateStr)}
                 className="occasion-cell glass-hover"
                 style={{
-                  background: occasion
-                    ? "linear-gradient(135deg, rgba(251,191,36,0.18), rgba(245,158,11,0.06))"
-                    : isWeekend
-                    ? "rgba(244,63,94,0.06)"
-                    : "rgba(255,255,255,0.015)",
-                  border: occasion
-                    ? "1.5px solid #fbbf24"
-                    : isWeekend
-                    ? "1px solid rgba(244,63,94,0.35)"
-                    : "1px solid var(--glass-border)",
-                  boxShadow: occasion
-                    ? "0 4px 12px rgba(251,191,36,0.15)"
-                    : isWeekend
-                    ? "0 2px 8px rgba(244,63,94,0.08)"
-                    : "none",
+                  background: occasion ? "var(--glass-hover)" : isWeekend ? "var(--bg-elevated)" : "var(--bg-card)",
+                  border: occasion ? "1.5px solid var(--brand-primary)" : "1px solid var(--glass-border)",
+                  boxShadow: "none",
                 }}
               >
                 {/* Header row in cell: Day number + Badge */}
@@ -520,7 +508,7 @@ export default function OccasionsCalendarPage() {
                   <span
                     className="occasion-cell-day"
                     style={{
-                      color: occasion ? "#fbbf24" : isWeekend ? "#fb7185" : "var(--text-main)",
+                      color: occasion ? "var(--brand-primary-light)" : "var(--text-main)",
                     }}
                   >
                     {day}
@@ -530,9 +518,9 @@ export default function OccasionsCalendarPage() {
                     <span
                       className="occasion-cell-badge"
                       style={{
-                        background: "rgba(251,191,36,0.25)",
-                        border: "1px solid rgba(251,191,36,0.45)",
-                        color: "#fbbf24",
+                        background: "var(--glass-hover)",
+                        border: "1px solid var(--brand-primary)",
+                        color: "var(--brand-primary-light)",
                       }}
                     >
                       ⭐ 1.5x
@@ -541,9 +529,9 @@ export default function OccasionsCalendarPage() {
                     <span
                       className="occasion-cell-badge"
                       style={{
-                        background: "rgba(244,63,94,0.18)",
-                        border: "1px solid rgba(244,63,94,0.4)",
-                        color: "#fb7185",
+                        background: "var(--bg-elevated)",
+                        border: "1px solid var(--glass-border)",
+                        color: "var(--text-muted)",
                       }}
                     >
                       Sat 1.5x
@@ -552,9 +540,9 @@ export default function OccasionsCalendarPage() {
                     <span
                       className="occasion-cell-badge"
                       style={{
-                        background: "rgba(244,63,94,0.18)",
-                        border: "1px solid rgba(244,63,94,0.4)",
-                        color: "#fb7185",
+                        background: "var(--bg-elevated)",
+                        border: "1px solid var(--glass-border)",
+                        color: "var(--text-muted)",
                       }}
                     >
                       Sun 1.5x
@@ -622,8 +610,8 @@ export default function OccasionsCalendarPage() {
                   style={{
                     padding: "1rem 1.15rem",
                     borderRadius: "14px",
-                    background: "rgba(251,191,36,0.03)",
-                    border: "1px solid rgba(251,191,36,0.25)",
+                    background: "var(--bg-card)",
+                    border: "1px solid var(--glass-border)",
                     display: "flex",
                     flexDirection: "column",
                     gap: "0.4rem",
@@ -631,10 +619,10 @@ export default function OccasionsCalendarPage() {
                 >
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                     <div>
-                      <span style={{ fontSize: "0.7rem", color: "#fbbf24", fontWeight: 800, textTransform: "uppercase" }}>
+                      <span style={{ fontSize: "0.7rem", color: "var(--brand-primary-light)", fontWeight: 800, textTransform: "uppercase" }}>
                         📅 {formattedDate}
                       </span>
-                      <h3 style={{ fontSize: "1rem", fontWeight: 900, color: "#fff", margin: "0.15rem 0 0 0" }}>
+                      <h3 style={{ fontSize: "1rem", fontWeight: 900, color: "var(--text-main)", margin: "0.15rem 0 0 0" }}>
                         {occ.name}
                       </h3>
                     </div>
@@ -642,11 +630,11 @@ export default function OccasionsCalendarPage() {
                       style={{
                         padding: "0.15rem 0.45rem",
                         borderRadius: "6px",
-                        background: "rgba(251,191,36,0.15)",
-                        border: "1px solid rgba(251,191,36,0.3)",
+                        background: "var(--glass-hover)",
+                        border: "1px solid var(--glass-border-hover)",
                         fontSize: "0.68rem",
                         fontWeight: 900,
-                        color: "#fbbf24",
+                        color: "var(--brand-primary-light)",
                       }}
                     >
                       {occ.multiplier || 1.5}x Cut
@@ -714,15 +702,15 @@ export default function OccasionsCalendarPage() {
               maxWidth: "440px",
               padding: "1.75rem",
               borderRadius: "22px",
-              border: "1px solid rgba(251,191,36,0.3)",
-              background: "rgba(12,12,18,0.98)",
-              boxShadow: "0 25px 60px rgba(0,0,0,0.8)",
+              border: "1px solid var(--glass-border)",
+              background: "var(--surface-overlay)",
+              boxShadow: "var(--glass-shadow)",
             }}
           >
             {/* Header */}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1.25rem" }}>
               <div>
-                <span style={{ fontSize: "0.7rem", color: "#fbbf24", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em" }}>
+                <span style={{ fontSize: "0.7rem", color: "var(--brand-primary-light)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em" }}>
                   🌟 Occasion Day Setting
                 </span>
                 <h2 style={{ fontSize: "1.3rem", fontWeight: 900, margin: "0.2rem 0 0 0" }}>
@@ -882,12 +870,12 @@ export default function OccasionsCalendarPage() {
                     padding: "0.7rem",
                     borderRadius: "10px",
                     border: "none",
-                    background: "linear-gradient(135deg, #fbbf24, #f59e0b)",
-                    color: "#000",
+                    background: "var(--brand-primary)",
+                    color: "var(--text-on-primary)",
                     fontWeight: 900,
                     fontSize: "0.82rem",
                     cursor: "pointer",
-                    boxShadow: "0 4px 15px rgba(251,191,36,0.3)",
+                    boxShadow: "0 3px 10px rgba(35, 28, 44, 0.18)",
                   }}
                 >
                   {saving ? "Saving..." : existingOccasionId ? "Update Occasion" : "Mark as Occasion"}

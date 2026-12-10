@@ -245,14 +245,14 @@ export default function Home() {
           <a href="/staff" style={{
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
             width: '100%', padding: '0.75rem',
-            background: 'linear-gradient(135deg, rgba(139,92,246,0.08), rgba(6,182,212,0.08))',
-            border: '1px solid rgba(139,92,246,0.2)',
+            background: 'var(--glass-hover)',
+            border: '1px solid var(--glass-border)',
             borderRadius: '12px', fontWeight: 700, fontSize: '0.9rem',
             color: 'var(--brand-primary-light)',
             transition: 'all 0.2s ease',
           }}
-          onMouseEnter={e => (e.currentTarget.style.background = 'linear-gradient(135deg, rgba(139,92,246,0.15), rgba(6,182,212,0.15))')}
-          onMouseLeave={e => (e.currentTarget.style.background = 'linear-gradient(135deg, rgba(139,92,246,0.08), rgba(6,182,212,0.08))')}
+          onMouseEnter={e => (e.currentTarget.style.background = 'var(--bg-elevated)')}
+          onMouseLeave={e => (e.currentTarget.style.background = 'var(--glass-hover)')}
           >
             👤 My Employee Portal
           </a>

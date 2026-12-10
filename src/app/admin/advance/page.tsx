@@ -2,14 +2,10 @@
 
 import React, { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
+import AdvanceTargetMonthField from "../../../components/AdvanceTargetMonthField";
 
 const GRAD_PALETTES = [
-  ["#8b5cf6", "#d946ef"],
-  ["#06b6d4", "#3b82f6"],
-  ["#fb923c", "#fcd34d"],
-  ["#10b981", "#06b6d4"],
-  ["#f43f5e", "#fb7185"],
-  ["#a855f7", "#6366f1"],
+  ["#685d76", "#51485c"],
 ];
 
 function Avatar({ name, index }: { name: string; index: number }) {
@@ -379,53 +375,10 @@ export default function FinancialsManagement() {
                 </div>
               </div>
 
-              <div>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "0.4rem" }}>
-                  <FormLabel>Deduct From Payslip Month</FormLabel>
-                  <span style={{ fontSize: "0.68rem", color: "#a78bfa", fontWeight: 700 }}>Owner Choice</span>
-                </div>
-
-                <div style={{ display: "flex", gap: "0.5rem", marginBottom: "0.6rem" }}>
-                  <button
-                    type="button"
-                    onClick={() => setFormData({ ...formData, targetMonthYear: prevMonthStr })}
-                    style={{
-                      flex: 1, padding: "0.45rem 0.5rem", borderRadius: "10px", fontSize: "0.74rem", fontWeight: 800,
-                      background: formData.targetMonthYear === prevMonthStr ? "rgba(139,92,246,0.25)" : "rgba(255,255,255,0.04)",
-                      border: `1px solid ${formData.targetMonthYear === prevMonthStr ? "#a78bfa" : "rgba(255,255,255,0.08)"}`,
-                      color: formData.targetMonthYear === prevMonthStr ? "#fff" : "var(--text-muted)", cursor: "pointer",
-                      display: "flex", flexDirection: "column", alignItems: "center", gap: "0.15rem", transition: "all 0.15s"
-                    }}
-                  >
-                    <span>⬅️ Prev Month</span>
-                    <span style={{ color: "#c084fc", fontSize: "0.68rem" }}>{formatYM(prevMonthStr)}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setFormData({ ...formData, targetMonthYear: currentMonthStr })}
-                    style={{
-                      flex: 1, padding: "0.45rem 0.5rem", borderRadius: "10px", fontSize: "0.74rem", fontWeight: 800,
-                      background: formData.targetMonthYear === currentMonthStr ? "rgba(16,185,129,0.25)" : "rgba(255,255,255,0.04)",
-                      border: `1px solid ${formData.targetMonthYear === currentMonthStr ? "#34d399" : "rgba(255,255,255,0.08)"}`,
-                      color: formData.targetMonthYear === currentMonthStr ? "#fff" : "var(--text-muted)", cursor: "pointer",
-                      display: "flex", flexDirection: "column", alignItems: "center", gap: "0.15rem", transition: "all 0.15s"
-                    }}
-                  >
-                    <span>📅 Current Month</span>
-                    <span style={{ color: "#34d399", fontSize: "0.68rem" }}>{formatYM(currentMonthStr)}</span>
-                  </button>
-                </div>
-
-                <input 
-                  type="month" 
-                  className="input-modern"
-                  value={formData.targetMonthYear} 
-                  onChange={(e) => setFormData({ ...formData, targetMonthYear: e.target.value })} 
-                />
-                <p style={{ fontSize: "0.68rem", color: "var(--text-muted)", marginTop: "0.4rem", lineHeight: 1.4 }}>
-                  💡 If salary is disbursed on the 10th and advance is taken on the 2nd, select <strong>Prev Month</strong> so this advance only cuts from that month!
-                </p>
-              </div>
+              <AdvanceTargetMonthField
+                targetMonthYear={formData.targetMonthYear}
+                onChange={(targetMonthYear) => setFormData({ ...formData, targetMonthYear })}
+              />
 
               <button type="submit" className="btn-modern btn-primary" style={{ width: '100%', marginTop: '0.5rem' }}>
                 Authorize Disbursement

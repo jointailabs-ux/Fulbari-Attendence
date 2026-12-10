@@ -3,10 +3,7 @@
 import React, { useEffect, useState } from "react";
 
 const GRAD_PALETTES = [
-  ["#8b5cf6", "#d946ef"],
-  ["#06b6d4", "#3b82f6"],
-  ["#fb923c", "#fcd34d"],
-  ["#10b981", "#06b6d4"],
+  ["#685d76", "#51485c"],
 ];
 
 const TerminalIcon = () => (
@@ -142,7 +139,7 @@ export default function SlotManagement() {
                 <div style={{
                   width: "42px", height: "42px", borderRadius: "12px",
                   background: `linear-gradient(135deg, ${c1}15, ${c2}15)`,
-                  border: `1px solid ${c1}25`, color: c1,
+                  border: `1px solid ${c1}25`, color: "var(--brand-primary-light)",
                   display: "flex", alignItems: "center", justifyContent: "center",
                   boxShadow: `0 4px 10px ${c1}10`
                 }}>

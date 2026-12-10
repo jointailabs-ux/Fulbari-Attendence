@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  color: #f8fafc;
+  color: var(--text-main);
   font-size: 15px;
   line-height: 1.5;
 }
@@ -11,9 +11,9 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border: 1px solid var(--glass-border);
   border-radius: 14px;
-  background: rgba(0, 0, 0, 0.28);
+  background: var(--bg-elevated);
 }
 
 .summaryItem {
@@ -26,18 +26,18 @@
 }
 
 .summaryItem + .summaryItem {
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 1px solid var(--glass-border);
 }
 
 .summaryItem span,
 .eyebrow {
-  color: #cbd5e1;
+  color: var(--text-muted);
   font-size: 13px;
   font-weight: 700;
 }
 
 .summaryItem strong {
-  color: #fff;
+  color: var(--text-main);
   font-size: 19px;
   font-weight: 800;
 }
@@ -45,9 +45,9 @@
 .rate,
 .section {
   padding: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--glass-border);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.035);
+  background: var(--bg-card);
 }
 
 .rate {
@@ -55,8 +55,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background: rgba(139, 92, 246, 0.08);
-  border-color: rgba(167, 139, 250, 0.28);
+  background: var(--glass-hover);
+  border-color: var(--glass-border-hover);
 }
 
 .rate > div {
@@ -66,14 +66,14 @@
 }
 
 .rateValue {
-  color: #c4b5fd;
+  color: var(--brand-primary-light);
   font-size: 21px;
   font-weight: 800;
 }
 
 .rate p {
   margin: 0;
-  color: #e2e8f0;
+  color: var(--text-muted);
   font-size: 14px;
   text-align: right;
 }
@@ -86,7 +86,7 @@
 
 .sectionTitle {
   margin: 0 0 2px;
-  color: #fff;
+  color: var(--text-main);
   font-size: 17px;
   font-weight: 800;
 }
@@ -97,7 +97,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 8px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid var(--glass-border);
 }
 
 .lineText {
@@ -107,31 +107,31 @@
 }
 
 .lineLabel {
-  color: #f1f5f9;
+  color: var(--text-main);
   font-size: 15px;
   font-weight: 650;
 }
 
 .detail,
 .note {
-  color: #cbd5e1;
+  color: var(--text-muted);
   font-size: 14px;
 }
 
 .lineValue {
   flex: 0 0 auto;
-  color: #f8fafc;
+  color: var(--text-main);
   font-size: 16px;
   font-weight: 800;
   text-align: right;
 }
 
 .positive {
-  color: #6ee7b7;
+  color: var(--status-success);
 }
 
 .negative {
-  color: #fda4af;
+  color: var(--status-danger);
 }
 
 .gross,
@@ -142,15 +142,15 @@
   gap: 12px;
   margin-top: 4px;
   padding: 12px 14px;
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  border: 1px solid var(--glass-border-hover);
   border-radius: 10px;
-  background: rgba(56, 189, 248, 0.09);
+  background: var(--glass-hover);
   font-size: 16px;
   font-weight: 800;
 }
 
 .gross strong {
-  color: #7dd3fc;
+  color: var(--brand-primary-light);
   font-size: 19px;
 }
 
@@ -159,11 +159,11 @@
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  color: #e2e8f0;
+  color: var(--text-muted);
 }
 
 .leaveSummary strong {
-  color: #d8b4fe;
+  color: var(--brand-primary-light);
   font-size: 16px;
 }
 
@@ -173,12 +173,12 @@
 }
 
 .pending {
-  color: #fcd34d;
+  color: var(--status-warning);
   font-size: 14px;
 }
 
 .details {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--glass-border);
   padding-top: 8px;
 }
 
@@ -186,7 +186,7 @@
   min-height: 42px;
   display: flex;
   align-items: center;
-  color: #93c5fd;
+  color: var(--brand-primary-light);
   font-size: 15px;
   font-weight: 750;
   cursor: pointer;
@@ -203,26 +203,26 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  color: #e2e8f0;
+  color: var(--text-muted);
   font-size: 14px;
 }
 
 .detailLine strong {
   flex: 0 0 auto;
-  color: #fff;
+  color: var(--text-main);
   text-align: right;
 }
 
 .final {
   margin-top: 6px;
   padding: 14px;
-  border-color: rgba(16, 185, 129, 0.45);
-  background: rgba(16, 185, 129, 0.13);
+  border-color: color-mix(in srgb, var(--status-success) 45%, transparent);
+  background: color-mix(in srgb, var(--status-success) 10%, transparent);
   font-size: 17px;
 }
 
 .final strong {
-  color: #6ee7b7;
+  color: var(--status-success);
   font-size: 24px;
 }
 

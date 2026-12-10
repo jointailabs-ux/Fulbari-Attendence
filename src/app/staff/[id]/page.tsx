@@ -323,14 +323,14 @@ export default function StaffProfilePage() {
       <header style={{
         display: "flex", justifyContent: "space-between", alignItems: "center",
         padding: "1rem 1.5rem", borderBottom: "1px solid var(--glass-border)",
-        backdropFilter: "blur(20px)", background: "rgba(3,0,10,0.6)",
+        backdropFilter: "blur(20px)",         background: "var(--bg-surface)",
         position: "sticky", top: 0, zIndex: 10
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
           <div style={{
             width: "38px", height: "38px", borderRadius: "10px",
-            background: "linear-gradient(135deg, rgba(139,92,246,0.25), rgba(6,182,212,0.25))",
-            border: "1px solid rgba(139,92,246,0.3)",
+            background: "var(--glass-hover)",
+            border: "1px solid var(--glass-border)",
             display: "flex", alignItems: "center", justifyContent: "center",
             fontWeight: 800, fontSize: "0.9rem", color: "var(--brand-primary-light)"
           }}>
@@ -358,25 +358,25 @@ export default function StaffProfilePage() {
         {/* Hero Banner (Synced with Owner View) */}
         <div className="glass animate-slide-up" style={{
           padding: "2rem", borderRadius: "24px", marginBottom: "1.5rem",
-          background: "linear-gradient(135deg, rgba(139,92,246,0.15), rgba(6,182,212,0.1))",
-          border: "1px solid rgba(139,92,246,0.3)",
-          boxShadow: "0 10px 40px -10px rgba(139,92,246,0.2)"
+          background: "var(--bg-card)",
+          border: "1px solid var(--glass-border)",
+          boxShadow: "var(--glass-shadow)"
         }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "1.25rem", flexWrap: "wrap" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "1.25rem" }}>
               <div style={{
                 width: "74px", height: "74px", borderRadius: "20px", flexShrink: 0,
-                background: "linear-gradient(135deg, rgba(139,92,246,0.3), rgba(6,182,212,0.3))",
-                border: "2px solid rgba(139,92,246,0.4)",
+                background: "var(--glass-hover)",
+                border: "2px solid var(--glass-border-hover)",
                 display: "flex", alignItems: "center", justifyContent: "center",
                 fontWeight: 900, fontSize: "1.8rem", color: "var(--brand-primary-light)",
-                boxShadow: "0 0 30px rgba(139,92,246,0.2)"
+                boxShadow: "none"
               }}>
                 {initials(staff.name)}
               </div>
               
               <div>
-                <h1 style={{ fontSize: "1.85rem", fontWeight: 900, margin: "0 0 0.2rem 0", color: "#fff" }}>{staff.name}</h1>
+                <h1 style={{ fontSize: "1.85rem", fontWeight: 900, margin: "0 0 0.2rem 0", color: "var(--text-main)" }}>{staff.name}</h1>
                 <p style={{ color: "var(--text-muted)", fontSize: "0.85rem", margin: "0 0 0.6rem 0" }}>
                   📍 {staff.slot?.outlet?.name} &nbsp;|&nbsp; 🏷️ {staff.slot?.name}
                 </p>
@@ -395,14 +395,14 @@ export default function StaffProfilePage() {
             <div style={{ textAlign: "right", display: "flex", flexDirection: "column", gap: "0.35rem", minWidth: "190px" }}>
               <div>
                 <p style={{ fontSize: "0.72rem", color: "var(--text-muted)", fontWeight: 700, margin: 0, textTransform: "uppercase" }}>MONTHLY BASE SALARY</p>
-                <p style={{ fontSize: "1.45rem", fontWeight: 900, color: "#fff", margin: "0.1rem 0" }}>₹{staff.monthlySalary.toLocaleString("en-IN")}</p>
+                <p style={{ fontSize: "1.45rem", fontWeight: 900, color: "var(--text-main)", margin: "0.1rem 0" }}>₹{staff.monthlySalary.toLocaleString("en-IN")}</p>
               </div>
-              <div style={{ background: "linear-gradient(135deg, rgba(16,185,129,0.18), rgba(6,182,212,0.12))", border: "1px solid rgba(16,185,129,0.4)", padding: "0.75rem 1rem", borderRadius: "14px", boxShadow: "0 0 20px rgba(16,185,129,0.15)" }}>
-                <p style={{ fontSize: "0.8rem", color: "#34d399", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.04em", margin: 0 }}>Estimated pay this month</p>
-                <p style={{ fontSize: "1.9rem", fontWeight: 900, color: "#10b981", margin: "0.1rem 0", fontFamily: "monospace" }}>
+              <div style={{ background: "var(--glass-hover)", border: "1px solid var(--glass-border)", padding: "0.75rem 1rem", borderRadius: "14px" }}>
+                <p style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.04em", margin: 0 }}>Estimated pay this month</p>
+                <p style={{ fontSize: "1.9rem", fontWeight: 900, color: "var(--status-success)", margin: "0.1rem 0", fontFamily: "monospace" }}>
                   ₹{netPayable.toLocaleString("en-IN")}
                 </p>
-                <p style={{ fontSize: "0.82rem", color: "#cbd5e1", margin: 0 }}>
+                <p style={{ fontSize: "0.82rem", color: "var(--text-muted)", margin: 0 }}>
                   Gross earned (₹{earnedGross.toLocaleString("en-IN")}) − advance repayment (₹{advanceDeducted.toLocaleString("en-IN")})
                 </p>
               </div>
@@ -426,9 +426,9 @@ export default function StaffProfilePage() {
               style={{
                 padding: "0.7rem 1.3rem", borderRadius: "12px",
                 fontWeight: 800, fontSize: "0.9rem", cursor: "pointer",
-                background: tab === t.id ? "linear-gradient(135deg, rgba(139,92,246,0.25), rgba(6,182,212,0.25))" : "rgba(255,255,255,0.04)",
-                color: tab === t.id ? "white" : "var(--text-muted)",
-                border: tab === t.id ? "1px solid rgba(139,92,246,0.35)" : "1px solid transparent",
+                background: tab === t.id ? "var(--glass-hover)" : "transparent",
+                color: tab === t.id ? "var(--brand-primary-light)" : "var(--text-muted)",
+                border: tab === t.id ? "1px solid var(--glass-border-hover)" : "1px solid transparent",
                 transition: "all 0.2s ease",
               }}
             >
@@ -441,7 +441,7 @@ export default function StaffProfilePage() {
         {tab === "audit" && (
           <div className="animate-slide-up" style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
             <div className="glass" style={{ padding: "1rem 1.2rem", borderRadius: "16px", border: "1px solid var(--glass-border)" }}>
-              <h2 style={{ fontSize: "1.2rem", fontWeight: 900, color: "#fff", margin: 0 }}>This month&apos;s pay</h2>
+              <h2 style={{ fontSize: "1.2rem", fontWeight: 900, color: "var(--text-main)", margin: 0 }}>This month&apos;s pay</h2>
               <p style={{ fontSize: "0.9rem", color: "#cbd5e1", margin: "0.25rem 0 0" }}>{formatMonth(staff.currentMonth.month)}</p>
             </div>
             <SalaryBreakdown
@@ -608,7 +608,8 @@ export default function StaffProfilePage() {
                       <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
                         <div style={{
                           width: "50px", height: "50px", borderRadius: "14px",
-                          background: "linear-gradient(135deg, rgba(16,185,129,0.2), rgba(6,182,212,0.2))",
+                          background: "var(--glass-hover)",
+                          border: "1px solid var(--glass-border)",
                           display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center"
                         }}>
                           <span style={{ fontSize: "1.2rem" }}>🗓️</span>

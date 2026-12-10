@@ -16,12 +16,7 @@ interface RosterItem {
 }
 
 const GRAD_PALETTES = [
-  ["#8b5cf6", "#d946ef"],
-  ["#06b6d4", "#3b82f6"],
-  ["#fb923c", "#fcd34d"],
-  ["#10b981", "#06b6d4"],
-  ["#f43f5e", "#fb7185"],
-  ["#a855f7", "#6366f1"],
+  ["#685d76", "#51485c"],
 ];
 
 function Avatar({ name, index }: { name: string; index: number }) {
@@ -450,7 +445,7 @@ export default function AttendanceHistoryPage() {
                       textAlign: "center", padding: "0.45rem",
                       background: `linear-gradient(135deg, ${c1}15, ${c2}15)`,
                       border: `1px solid ${c1}20`, borderRadius: "10px",
-                      fontSize: "0.75rem", fontWeight: 700, color: c1,
+                      fontSize: "0.75rem", fontWeight: 700, color: "var(--brand-primary-light)",
                       cursor: "pointer", transition: "all 0.2s"
                     }}
                     onMouseEnter={e => { e.currentTarget.style.background = `linear-gradient(135deg, ${c1}25, ${c2}25)`; }}

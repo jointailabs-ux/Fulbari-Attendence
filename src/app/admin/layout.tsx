@@ -88,31 +88,28 @@ const Icons = {
 };
 
 const navLinks = [
-  { name: "Dashboard", short: "HUB", href: "/admin", icon: Icons.Dashboard, color: "#a78bfa", bg: "rgba(139,92,246,0.16)", activeGradient: "linear-gradient(135deg, #8b5cf6, #6366f1)", shadow: "rgba(139,92,246,0.5)" },
-  { name: "Staff", short: "STAFF", href: "/admin/staff", icon: Icons.Staff, color: "#22d3ee", bg: "rgba(6,182,212,0.16)", activeGradient: "linear-gradient(135deg, #06b6d4, #0284c7)", shadow: "rgba(6,182,212,0.5)" },
-  { name: "Attendance", short: "ATTEND", href: "/admin/attendance", icon: Icons.Attendance, color: "#34d399", bg: "rgba(16,185,129,0.16)", activeGradient: "linear-gradient(135deg, #10b981, #059669)", shadow: "rgba(16,185,129,0.5)" },
-  { name: "Payroll", short: "PAYROLL", href: "/admin/payroll", icon: Icons.Payroll, color: "#fbbf24", bg: "rgba(245,158,11,0.18)", activeGradient: "linear-gradient(135deg, #f59e0b, #ea580c)", shadow: "rgba(245,158,11,0.55)" },
-  { name: "Occasions", short: "OCCASIONS", href: "/admin/occasions", icon: Icons.Occasions, color: "#f472b6", bg: "rgba(236,72,153,0.16)", activeGradient: "linear-gradient(135deg, #ec4899, #e11d48)", shadow: "rgba(236,72,153,0.5)" },
-  { name: "Slots", short: "SLOTS", href: "/admin/qr", icon: Icons.Slots, color: "#c084fc", bg: "rgba(168,85,247,0.16)", activeGradient: "linear-gradient(135deg, #a855f7, #7c3aed)", shadow: "rgba(168,85,247,0.5)" },
-  { name: "Advance", short: "ADVANCE", href: "/admin/advance", icon: Icons.Finance, color: "#4ade80", bg: "rgba(34,197,94,0.16)", activeGradient: "linear-gradient(135deg, #22c55e, #16a34a)", shadow: "rgba(34,197,94,0.5)" },
-  { name: "Leaves", short: "LEAVES", href: "/admin/leaves", icon: Icons.Leaves, color: "#60a5fa", bg: "rgba(59,130,246,0.16)", activeGradient: "linear-gradient(135deg, #3b82f6, #1d4ed8)", shadow: "rgba(59,130,246,0.5)" },
-  { name: "Settings", short: "SETTINGS", href: "/admin/settings", icon: Icons.Settings, color: "#94a3b8", bg: "rgba(148,163,184,0.16)", activeGradient: "linear-gradient(135deg, #64748b, #334155)", shadow: "rgba(100,116,139,0.5)" },
-  { name: "Kiosk", short: "KIOSK", href: "/kiosk?from=admin", icon: Icons.Kiosk, color: "#818cf8", bg: "rgba(99,102,241,0.16)", activeGradient: "linear-gradient(135deg, #6366f1, #10b981)", shadow: "rgba(99,102,241,0.5)" },
+  { name: "Dashboard", short: "HUB", href: "/admin", icon: Icons.Dashboard, color: "var(--brand-primary-light)", bg: "var(--glass-hover)", shadow: "transparent" },
+  { name: "Staff", short: "STAFF", href: "/admin/staff", icon: Icons.Staff, color: "var(--brand-primary-light)", bg: "var(--glass-hover)", shadow: "transparent" },
+  { name: "Attendance", short: "ATTEND", href: "/admin/attendance", icon: Icons.Attendance, color: "var(--brand-primary-light)", bg: "var(--glass-hover)", shadow: "transparent" },
+  { name: "Payroll", short: "PAYROLL", href: "/admin/payroll", icon: Icons.Payroll, color: "var(--brand-primary-light)", bg: "var(--glass-hover)", shadow: "transparent" },
+  { name: "Occasions", short: "OCCASIONS", href: "/admin/occasions", icon: Icons.Occasions, color: "var(--brand-primary-light)", bg: "var(--glass-hover)", shadow: "transparent" },
+  { name: "Slots", short: "SLOTS", href: "/admin/qr", icon: Icons.Slots, color: "var(--brand-primary-light)", bg: "var(--glass-hover)", shadow: "transparent" },
+  { name: "Advance", short: "ADVANCE", href: "/admin/advance", icon: Icons.Finance, color: "var(--brand-primary-light)", bg: "var(--glass-hover)", shadow: "transparent" },
+  { name: "Leaves", short: "LEAVES", href: "/admin/leaves", icon: Icons.Leaves, color: "var(--brand-primary-light)", bg: "var(--glass-hover)", shadow: "transparent" },
+  { name: "Settings", short: "SETTINGS", href: "/admin/settings", icon: Icons.Settings, color: "var(--brand-primary-light)", bg: "var(--glass-hover)", shadow: "transparent" },
+  { name: "Kiosk", short: "KIOSK", href: "/kiosk?from=admin", icon: Icons.Kiosk, color: "var(--brand-primary-light)", bg: "var(--glass-hover)", shadow: "transparent" },
 ];
 
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [isLightTheme, setIsLightTheme] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [pinEntry, setPinEntry] = useState("");
   const [error, setError] = useState("");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme === "light") setIsLightTheme(true);
     const auth = sessionStorage.getItem("admin_auth");
     if (auth === "true") setIsAuthenticated(true);
   }, []);
@@ -168,15 +165,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     router.push("/");
   };
 
-  const toggleTheme = () => {
-    const newTheme = !isLightTheme;
-    setIsLightTheme(newTheme);
-    localStorage.setItem("theme", newTheme ? "light" : "dark");
-  };
-
   if (!isAuthenticated) {
     return (
-      <div className={`admin-shell ${isLightTheme ? "light-theme" : ""}`} style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "100vh" }}>
+      <div className="admin-shell" style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "100vh" }}>
         <div className="bg-mesh" />
         <div className="glass animate-slide-up" style={{ padding: "3rem 2.5rem", borderRadius: "24px", textAlign: "center", maxWidth: "400px", width: "90%", zIndex: 10 }}>
           <div style={{ marginBottom: "1.5rem" }}>
@@ -222,7 +213,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const bottomBarLinks = navLinks.slice(0, 4);
 
   return (
-    <div className={`admin-shell ${isLightTheme ? "light-theme" : ""}`}>
+    <div className="admin-shell">
       <div className="bg-mesh" />
 
       {/* ── Desktop Sidebar ── */}
@@ -239,7 +230,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             return (
               <Link key={link.href} href={link.href}
                 className={`sidebar-link ${isActive ? "active" : ""}`}
-                style={isKiosk ? { background: "linear-gradient(135deg, rgba(99,102,241,0.08), rgba(16,185,129,0.08))", border: "1px solid rgba(99,102,241,0.2)", borderRadius: "12px", marginTop: "1rem" } : undefined}
+                style={isKiosk ? { background: "rgba(139,92,246,0.1)", border: "1px solid rgba(139,92,246,0.25)", borderRadius: "12px", marginTop: "1rem" } : undefined}
               >
                 <span style={{ opacity: isActive ? 1 : 0.6, transition: "opacity 0.2s", color: isActive ? "var(--brand-primary-light)" : "inherit" }}>
                   <link.icon />
@@ -251,13 +242,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </nav>
 
         <div style={{ marginTop: "auto" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "1rem", marginBottom: "1rem", borderTop: "1px solid var(--glass-border)", paddingTop: "1.5rem" }}>
-            <span style={{ fontSize: "0.8rem", color: "var(--text-muted)" }}>{isLightTheme ? "Light" : "Dark"} Mode</span>
-            <div onClick={toggleTheme} style={{ width: "44px", height: "24px", background: "rgba(255,255,255,0.05)", borderRadius: "20px", position: "relative", cursor: "pointer", border: "1px solid var(--glass-border)" }}>
-              <div style={{ width: "18px", height: "18px", background: "var(--brand-primary)", borderRadius: "50%", position: "absolute", top: "2px", left: isLightTheme ? "22px" : "2px", transition: "all 0.3s cubic-bezier(0.4,0,0.2,1)", boxShadow: "0 0 10px rgba(99,102,241,0.5)" }} />
-            </div>
-          </div>
-
           <button
             onClick={handleLogout}
             style={{
@@ -287,7 +271,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <div 
                 className="mobile-nav-icon-box"
                 style={{
-                  background: isActive ? link.activeGradient : link.bg,
+                  background: isActive ? "var(--brand-primary)" : link.bg,
                   border: `1px solid ${isActive ? "rgba(255,255,255,0.4)" : `${link.color}33`}`,
                   color: isActive ? "#ffffff" : link.color,
                   boxShadow: isActive ? `0 4px 16px ${link.shadow}` : "none",
@@ -325,10 +309,10 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <div 
             className="mobile-nav-icon-box"
             style={{
-              background: isMobileMenuOpen ? "linear-gradient(135deg, #f43f5e, #be123c)" : "rgba(244,63,94,0.16)",
-              border: `1px solid ${isMobileMenuOpen ? "rgba(255,255,255,0.4)" : "rgba(244,63,94,0.3)"}`,
-              color: isMobileMenuOpen ? "#ffffff" : "#fb7185",
-              boxShadow: isMobileMenuOpen ? "0 4px 16px rgba(244,63,94,0.5)" : "none",
+              background: isMobileMenuOpen ? "var(--brand-primary)" : "var(--glass-hover)",
+              border: "1px solid var(--glass-border)",
+              color: isMobileMenuOpen ? "#ffffff" : "var(--brand-primary-light)",
+              boxShadow: "none",
             }}
           >
             <Icons.Menu />
@@ -336,7 +320,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <span 
             className="mobile-nav-label" 
             style={{ 
-              color: isMobileMenuOpen ? "#ffffff" : "#fb7185",
+              color: isMobileMenuOpen ? "#ffffff" : "var(--brand-primary-light)",
               fontWeight: isMobileMenuOpen ? 900 : 700,
               opacity: isMobileMenuOpen ? 1 : 0.8
             }}
@@ -346,7 +330,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           {isMobileMenuOpen && (
             <div 
               className="active-dot" 
-              style={{ background: "#fb7185", boxShadow: "0 0 8px #fb7185" }} 
+              style={{ background: "var(--brand-primary)", boxShadow: "none" }}
             />
           )}
         </button>
@@ -379,7 +363,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             {/* Header */}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
-                <div style={{ width: "38px", height: "38px", borderRadius: "12px", background: "linear-gradient(135deg, #8b5cf6, #06b6d4)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.1rem" }}>
+                <div style={{ width: "38px", height: "38px", borderRadius: "12px", background: "var(--brand-primary)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.1rem" }}>
                   ⚡
                 </div>
                 <div>
@@ -426,7 +410,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     <div style={{
                       width: "64px", height: "64px", borderRadius: "20px",
                       display: "flex", alignItems: "center", justifyContent: "center",
-                      background: isActive ? link.activeGradient : link.bg,
+                      background: isActive ? "var(--brand-primary)" : link.bg,
                       border: `1px solid ${isActive ? "rgba(255,255,255,0.4)" : `${link.color}40`}`,
                       color: isActive ? "#fff" : link.color,
                       boxShadow: isActive ? `0 8px 24px ${link.shadow}` : `0 4px 12px rgba(0,0,0,0.3)`,

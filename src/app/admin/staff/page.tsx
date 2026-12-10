@@ -4,12 +4,7 @@ import React, { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 
 const GRAD_PALETTES = [
-  ["#8b5cf6", "#d946ef"],
-  ["#06b6d4", "#3b82f6"],
-  ["#f43f5e", "#fb923c"],
-  ["#10b981", "#06b6d4"],
-  ["#f59e0b", "#ef4444"],
-  ["#a855f7", "#6366f1"],
+  ["#685d76", "#51485c"],
 ];
 
 function Avatar({ name, index }: { name: string; index: number }) {
@@ -231,13 +226,13 @@ export default function StaffManagement() {
 
                   {/* Info chips row */}
                   <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginBottom: "0.9rem" }}>
-                    <span style={{ padding: "0.2rem 0.55rem", background: `${c1}18`, border: `1px solid ${c1}30`, borderRadius: "6px", fontSize: "0.7rem", fontWeight: 700, color: c1, whiteSpace: "nowrap" }}>
+                    <span style={{ padding: "0.2rem 0.55rem", background: `${c1}18`, border: `1px solid ${c1}30`, borderRadius: "6px", fontSize: "0.7rem", fontWeight: 700, color: "var(--brand-primary-light)", whiteSpace: "nowrap" }}>
                       {staff.slot?.name || "No Slot"}
                     </span>
                     <span style={{ padding: "0.2rem 0.55rem", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "6px", fontSize: "0.7rem", color: "var(--text-muted)", whiteSpace: "nowrap" }}>
                       {staff.slot?.outlet?.name || "—"}
                     </span>
-                    <span style={{ padding: "0.2rem 0.55rem", background: "rgba(16,185,129,0.08)", border: "1px solid rgba(16,185,129,0.2)", borderRadius: "6px", fontSize: "0.7rem", fontWeight: 700, color: "#10b981", whiteSpace: "nowrap" }}>
+                    <span style={{ padding: "0.2rem 0.55rem", background: "var(--glass-hover)", border: "1px solid var(--glass-border)", borderRadius: "6px", fontSize: "0.7rem", fontWeight: 700, color: "var(--brand-primary-light)", whiteSpace: "nowrap" }}>
                       ₹{Number(staff.monthlySalary).toLocaleString("en-IN")}
                     </span>
                   </div>
@@ -248,7 +243,7 @@ export default function StaffManagement() {
                       flex: 1, textAlign: "center", padding: "0.5rem",
                       background: `linear-gradient(135deg, ${c1}22, ${c2}22)`,
                       border: `1px solid ${c1}33`, borderRadius: "10px",
-                      fontSize: "0.78rem", fontWeight: 700, color: c1,
+                      fontSize: "0.78rem", fontWeight: 700, color: "var(--brand-primary-light)",
                       transition: "all 0.2s",
                     }}>
                       View Profile

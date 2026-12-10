@@ -11,18 +11,11 @@ export default function ManagerLayout({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [isLightTheme, setIsLightTheme] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [pinEntry, setPinEntry] = useState("");
   const [error, setError] = useState("");
 
   useEffect(() => {
-    // Check local preferences
-    const savedTheme = localStorage.getItem("theme");
-    if (savedTheme === "light") {
-      setIsLightTheme(true);
-    }
-    
     // Check authentication state
     const auth = sessionStorage.getItem("manager_auth");
     if (auth === "true") {
@@ -88,12 +81,6 @@ export default function ManagerLayout({
     }
   };
 
-  const toggleTheme = () => {
-    const newTheme = !isLightTheme;
-    setIsLightTheme(newTheme);
-    localStorage.setItem("theme", newTheme ? "light" : "dark");
-  };
-
   const navLinks = [
     { name: "Dashboard", href: "/manager", icon: "📊" },
     { name: "Clock-In Kiosk", href: "/kiosk?from=manager", icon: "🧬" },
@@ -111,7 +98,7 @@ export default function ManagerLayout({
 
   if (!isAuthenticated) {
     return (
-      <div className={`admin-shell ${isLightTheme ? "light-theme" : ""}`} style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh' }}>
+      <div className="admin-shell" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh' }}>
         <div className="bg-mesh" />
         <div className="glass animate-slide-up" style={{ padding: '3rem', borderRadius: '24px', textAlign: 'center', maxWidth: '400px', width: '90%', zIndex: 10 }}>
           <div style={{ marginBottom: '1.5rem' }}>
@@ -275,7 +262,7 @@ export default function ManagerLayout({
   }
 
   return (
-    <div className={`admin-shell ${isLightTheme ? "light-theme" : ""}`}>
+    <div className="admin-shell">
       <div className="bg-mesh" />
       
       {/* Sidebar - Hidden on Mobile */}
@@ -296,11 +283,11 @@ export default function ManagerLayout({
                 href={link.href} 
                 className={`sidebar-link ${pathname === link.href ? "active" : ""}`}
                 style={isKiosk ? {
-                  background: 'linear-gradient(135deg, rgba(99, 102, 241, 0.08), rgba(16, 185, 129, 0.08))',
-                  border: '1px solid rgba(99, 102, 241, 0.2)',
+                  background: 'rgba(139, 92, 246, 0.1)',
+                  border: '1px solid rgba(139, 92, 246, 0.25)',
                   borderRadius: '12px',
                   marginTop: '1.25rem',
-                  boxShadow: '0 4px 15px rgba(99, 102, 241, 0.05)'
+                  boxShadow: '0 4px 15px rgba(139, 92, 246, 0.08)'
                 } : undefined}
               >
                 <span style={{ fontSize: '1.25rem' }}>{link.icon}</span>
@@ -311,33 +298,6 @@ export default function ManagerLayout({
         </nav>
 
         <div style={{ marginTop: '2rem', borderTop: '1px solid var(--glass-border)', paddingTop: '2rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 1rem', marginBottom: '1rem' }}>
-             <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{isLightTheme ? 'Light' : 'Dark'} Mode</span>
-             <div 
-              onClick={toggleTheme}
-              style={{ 
-                width: '44px', 
-                height: '24px', 
-                background: 'rgba(255,255,255,0.05)', 
-                borderRadius: '20px', 
-                position: 'relative', 
-                cursor: 'pointer',
-                border: '1px solid var(--glass-border)'
-              }}
-            >
-              <div style={{ 
-                width: '18px', 
-                height: '18px', 
-                background: 'var(--brand-primary)', 
-                borderRadius: '50%', 
-                position: 'absolute', 
-                top: '2px', 
-                left: isLightTheme ? '22px' : '2px',
-                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                boxShadow: '0 0 10px rgba(99, 102, 241, 0.5)'
-              }} />
-            </div>
-          </div>
           <button onClick={handleLogout} className="btn-modern btn-secondary" style={{ width: '100%', padding: '0.5rem', fontSize: '0.8rem' }}>
             Logout
           </button>

@@ -82,21 +82,18 @@ export default function DashboardStats({
       count: activeStaff.length,
       data: activeStaff,
       icon: SVGIcons.Active,
-      gradient: ["#8b5cf6", "#d946ef"], // Purple to Magenta
     },
     {
       label: "On Break Today",
       count: onBreakStaff.length,
       data: onBreakStaff,
       icon: SVGIcons.Break,
-      gradient: ["#fb923c", "#fcd34d"], // Orange to Yellow
     },
     {
       label: "Salary Paid This Month",
       count: `₹${totalMonthlyExpense.toLocaleString("en-IN")}`,
       data: [],
       icon: SVGIcons.Paid,
-      gradient: ["#10b981", "#34d399"], // Emerald to Mint
       noModal: true
     },
     {
@@ -104,7 +101,6 @@ export default function DashboardStats({
       count: `₹${totalAdvancesThisMonth.toLocaleString("en-IN")}`,
       data: [],
       icon: SVGIcons.AdvanceMonth,
-      gradient: ["#f43f5e", "#fb7185"], // Rose to Pink
       noModal: true
     },
     {
@@ -112,7 +108,6 @@ export default function DashboardStats({
       count: `₹${Math.max(0, totalExpectedSalary - (totalPendingAdvancesAmount || 0)).toLocaleString("en-IN")}`,
       data: [],
       icon: SVGIcons.NetPay,
-      gradient: ["#06b6d4", "#3b82f6"], // Cyan to Blue
       noModal: true
     },
     {
@@ -120,15 +115,13 @@ export default function DashboardStats({
       count: `₹${(totalPendingAdvancesAmount || 0).toLocaleString("en-IN")}`,
       data: pendingAdvances,
       icon: SVGIcons.Debt,
-      gradient: ["#ec4899", "#f472b6"], // Magenta to Light Pink
     },
   ];
 
   return (
     <>
       <div className="grid-auto">
-        {stats.map((stat, idx) => {
-          const [c1, c2] = stat.gradient;
+        {stats.map((stat) => {
           return (
             <div
               key={stat.label}
@@ -151,7 +144,7 @@ export default function DashboardStats({
               onMouseEnter={e => {
                 if (!stat.noModal) {
                   e.currentTarget.style.transform = "translateY(-3px)";
-                  e.currentTarget.style.boxShadow = `0 12px 30px ${c1}18, 0 4px 20px rgba(0,0,0,0.5)`;
+                  e.currentTarget.style.boxShadow = "var(--glass-shadow)";
                 }
               }}
               onMouseLeave={e => {
@@ -163,7 +156,7 @@ export default function DashboardStats({
               {/* Colored top accent bar */}
               <div style={{
                 position: "absolute", top: 0, left: 0, right: 0, height: "3px",
-                background: `linear-gradient(90deg, ${c1}, ${c2})`
+                background: "var(--brand-primary)"
               }} />
 
               {/* Upper row: Label + Icon */}
@@ -178,10 +171,10 @@ export default function DashboardStats({
                 {/* SVG Icon Box */}
                 <div style={{
                   width: "36px", height: "36px", borderRadius: "10px",
-                  background: `linear-gradient(135deg, ${c1}15, ${c2}15)`,
-                  border: `1px solid ${c1}25`, color: c1,
+                  background: "var(--glass-hover)",
+                  border: "1px solid var(--glass-border)", color: "var(--brand-primary-light)",
                   display: "flex", alignItems: "center", justifyContent: "center",
-                  boxShadow: `0 4px 10px ${c1}10`
+                  boxShadow: "none"
                 }}>
                   <stat.icon />
                 </div>
@@ -190,8 +183,7 @@ export default function DashboardStats({
               {/* Stat Value */}
               <h3 style={{
                 fontSize: "1.75rem", fontWeight: 900, fontFamily: "var(--font-heading)",
-                background: `linear-gradient(to right, ${c1}, ${c2})`,
-                WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent"
+                color: "var(--text-main)"
               }}>
                 {stat.count}
               </h3>
@@ -200,7 +192,7 @@ export default function DashboardStats({
               {!stat.noModal && (
                 <div style={{
                   marginTop: "0.25rem", fontSize: "0.72rem", fontWeight: 700,
-                  color: c1, display: "flex", alignItems: "center", gap: "0.2rem"
+                  color: "var(--brand-primary-light)", display: "flex", alignItems: "center", gap: "0.2rem"
                 }}>
                   View details <span style={{ transition: "transform 0.2s" }}>→</span>
                 </div>

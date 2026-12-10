@@ -112,7 +112,7 @@ export default function StaffPortalPage() {
         <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
           <div className="portal-logo">👤</div>
           <div>
-            <h1 style={{ fontSize: "1.4rem", fontWeight: 800, background: "linear-gradient(135deg, #c4b5fd, #06b6d4)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+            <h1 className="text-gradient" style={{ fontSize: "1.4rem", fontWeight: 800 }}>
               My Portal
             </h1>
             <p style={{ fontSize: "0.7rem", color: "var(--text-muted)", fontWeight: 600 }}>EMPLOYEE SELF-SERVICE</p>
@@ -274,13 +274,13 @@ export default function StaffPortalPage() {
           position: sticky;
           top: 0;
           z-index: 10;
-          background: rgba(3, 0, 10, 0.6);
+          background: var(--bg-surface);
         }
         .portal-logo {
           width: 40px;
           height: 40px;
-          background: linear-gradient(135deg, rgba(139,92,246,0.2), rgba(6,182,212,0.2));
-          border: 1px solid rgba(139,92,246,0.3);
+          background: var(--glass-hover);
+          border: 1px solid var(--glass-border);
           border-radius: 12px;
           display: flex;
           align-items: center;
@@ -299,7 +299,7 @@ export default function StaffPortalPage() {
           align-items: center;
           gap: 1rem;
           padding: 0.9rem 1rem;
-          background: rgba(255,255,255,0.02);
+          background: var(--bg-card);
           border: 1px solid var(--glass-border);
           border-radius: 14px;
           cursor: pointer;
@@ -308,16 +308,15 @@ export default function StaffPortalPage() {
           width: 100%;
         }
         .staff-select-btn:hover {
-          background: rgba(139, 92, 246, 0.08);
-          border-color: rgba(139, 92, 246, 0.3);
-          transform: translateX(4px);
+          background: var(--glass-hover);
+          border-color: var(--glass-border-hover);
         }
         .staff-avatar {
           width: 42px;
           height: 42px;
           border-radius: 12px;
-          background: linear-gradient(135deg, rgba(139,92,246,0.25), rgba(6,182,212,0.25));
-          border: 1px solid rgba(139,92,246,0.2);
+          background: var(--glass-hover);
+          border: 1px solid var(--glass-border);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -330,8 +329,8 @@ export default function StaffPortalPage() {
           width: 72px;
           height: 72px;
           border-radius: 20px;
-          background: linear-gradient(135deg, rgba(139,92,246,0.25), rgba(6,182,212,0.25));
-          border: 2px solid rgba(139,92,246,0.3);
+          background: var(--glass-hover);
+          border: 2px solid var(--glass-border);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -339,7 +338,7 @@ export default function StaffPortalPage() {
           font-size: 1.5rem;
           color: var(--brand-primary-light);
           margin: 0 auto;
-          box-shadow: 0 0 30px rgba(139,92,246,0.15);
+          box-shadow: none;
         }
         .pin-key-btn {
           height: 54px;

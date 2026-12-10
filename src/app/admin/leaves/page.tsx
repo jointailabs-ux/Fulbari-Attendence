@@ -3,12 +3,7 @@
 import React, { useEffect, useState, useMemo } from "react";
 
 const GRAD_PALETTES = [
-  ["#8b5cf6", "#d946ef"],
-  ["#06b6d4", "#3b82f6"],
-  ["#fb923c", "#fcd34d"],
-  ["#10b981", "#06b6d4"],
-  ["#f43f5e", "#fb7185"],
-  ["#a855f7", "#6366f1"],
+  ["#685d76", "#51485c"],
 ];
 
 function Avatar({ name, index }: { name: string; index: number }) {

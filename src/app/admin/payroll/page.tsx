@@ -5,12 +5,7 @@ import Link from "next/link";
 import SalaryBreakdown from "../../../components/SalaryBreakdown";
 
 const GRAD_PALETTES = [
-  ["#8b5cf6", "#d946ef"],
-  ["#06b6d4", "#3b82f6"],
-  ["#fb923c", "#fcd34d"],
-  ["#10b981", "#06b6d4"],
-  ["#f43f5e", "#fb7185"],
-  ["#a855f7", "#6366f1"],
+  ["#685d76", "#51485c"],
 ];
 
 function Avatar({ name, index }: { name: string; index: number }) {
@@ -73,10 +68,10 @@ function AuditModal({ r, pfEnabled, onClose }: { r: any; pfEnabled: boolean; onC
         <div style={{ padding: "1.25rem 1.4rem 1rem", borderBottom: "1px solid rgba(255,255,255,0.07)", background: "rgba(255,255,255,0.02)", flexShrink: 0 }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-              <div style={{ width: "42px", height: "42px", borderRadius: "12px", background: "linear-gradient(135deg, #10b981, #06b6d4)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.25rem", boxShadow: "0 4px 14px rgba(16,185,129,0.3)" }}>🧾</div>
+              <div style={{ width: "42px", height: "42px", borderRadius: "12px", background: "var(--glass-hover)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.25rem" }}>🧾</div>
               <div>
-                <p style={{ fontSize: "0.8rem", color: "#34d399", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", margin: 0 }}>How pay is calculated</p>
-                <h3 style={{ fontSize: "1.25rem", fontWeight: 900, margin: 0, color: "#fff" }}>{r.name}</h3>
+                <p style={{ fontSize: "0.8rem", color: "var(--brand-primary-light)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", margin: 0 }}>How pay is calculated</p>
+                <h3 style={{ fontSize: "1.25rem", fontWeight: 900, margin: 0, color: "var(--text-main)" }}>{r.name}</h3>
               </div>
             </div>
             <button onClick={onClose} style={{ background: "rgba(255,255,255,0.08)", border: "none", color: "var(--text-muted)", cursor: "pointer", width: "28px", height: "28px", borderRadius: "8px", fontSize: "0.85rem", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
@@ -85,15 +80,15 @@ function AuditModal({ r, pfEnabled, onClose }: { r: any; pfEnabled: boolean; onC
           {/* Quick Summary Pill Bar */}
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.4rem", marginTop: "0.9rem", padding: "0.7rem 0.8rem", background: "rgba(0,0,0,0.3)", borderRadius: "12px", border: "1px solid rgba(255,255,255,0.04)" }}>
             <div style={{ textAlign: "center" }}>
-              <span style={{ fontSize: "0.8rem", color: "#cbd5e1", fontWeight: 700, display: "block" }}>Worked</span>
+              <span style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: 700, display: "block" }}>Worked</span>
               <span style={{ fontSize: "1.1rem", fontWeight: 900, color: "#10b981" }}>{daysPresent} days</span>
             </div>
             <div style={{ textAlign: "center", borderLeft: "1px solid rgba(255,255,255,0.08)" }}>
-              <span style={{ fontSize: "0.8rem", color: "#cbd5e1", fontWeight: 700, display: "block" }}>Leave earned</span>
+              <span style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: 700, display: "block" }}>Leave earned</span>
               <span style={{ fontSize: "1.1rem", fontWeight: 900, color: "#a78bfa" }}>{freeLeaves} of 4 days</span>
             </div>
             <div style={{ textAlign: "center", borderLeft: "1px solid rgba(255,255,255,0.08)" }}>
-              <span style={{ fontSize: "0.8rem", color: "#fb923c", fontWeight: 800, display: "block" }}>To pay</span>
+              <span style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: 800, display: "block" }}>To pay</span>
               <span style={{ fontSize: "1.1rem", fontWeight: 900, color: netPayable >= 0 ? "#34d399" : "#fb7185" }}>
                 {netPayable < 0 ? "-" : ""}₹{Math.abs(netPayable).toLocaleString("en-IN")}
               </span>
@@ -145,7 +140,7 @@ function AuditModal({ r, pfEnabled, onClose }: { r: any; pfEnabled: boolean; onC
           <Link href={`/admin/staff/${r.staffId}`} style={{ flex: 1, textAlign: "center", padding: "0.65rem", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "12px", color: "var(--text-muted)", fontSize: "0.78rem", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem", transition: "all 0.2s" }}>
             👤 Full Profile →
           </Link>
-          <button onClick={onClose} style={{ flex: 1, padding: "0.65rem", background: "linear-gradient(135deg, #10b981, #06b6d4)", border: "none", borderRadius: "12px", color: "white", cursor: "pointer", fontWeight: 800, fontSize: "0.8rem" }}>
+          <button onClick={onClose} style={{ flex: 1, padding: "0.65rem", background: "var(--brand-primary)", border: "none", borderRadius: "12px", color: "var(--text-on-primary)", cursor: "pointer", fontWeight: 800, fontSize: "0.8rem" }}>
             Done
           </button>
         </div>
@@ -211,7 +206,7 @@ function ActivityModal({ staffId, staffName, month, onClose }: { staffId: string
         <div style={{ padding: "1.3rem 1.4rem 0.9rem", flexShrink: 0 }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-              <div style={{ width: "44px", height: "44px", borderRadius: "12px", background: "linear-gradient(135deg, #06b6d4, #3b82f6)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.3rem" }}>📋</div>
+              <div style={{ width: "44px", height: "44px", borderRadius: "12px", background: "var(--glass-hover)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.3rem" }}>📋</div>
               <div>
                 <p style={{ fontSize: "0.62rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", margin: 0 }}>Monthly Activity</p>
                 <h3 style={{ fontSize: "1rem", fontWeight: 900, margin: 0 }}>{staffName}</h3>
@@ -292,7 +287,7 @@ function ActivityModal({ staffId, staffName, month, onClose }: { staffId: string
           <Link href={`/admin/staff/${staffId}`} style={{ flex: 1, textAlign: "center", padding: "0.65rem", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "12px", color: "var(--text-muted)", fontSize: "0.78rem", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem", transition: "all 0.2s" }}>
             👤 Full Profile →
           </Link>
-          <button onClick={onClose} style={{ flex: 1, padding: "0.65rem", background: "linear-gradient(135deg, #06b6d4, #3b82f6)", border: "none", borderRadius: "12px", color: "white", cursor: "pointer", fontWeight: 700, fontSize: "0.78rem" }}>
+          <button onClick={onClose} style={{ flex: 1, padding: "0.65rem", background: "var(--bg-elevated)", border: "1px solid var(--glass-border)", borderRadius: "12px", color: "var(--text-main)", cursor: "pointer", fontWeight: 700, fontSize: "0.78rem" }}>
             Close
           </button>
         </div>
@@ -369,47 +364,47 @@ export default function PayrollCalculationPage() {
         {/* Summary Cards */}
         <div className="grid-auto">
           {/* Total Released */}
-          <div className="glass" style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "rgba(12,12,18,0.7)", border: "1px solid rgba(255,255,255,0.07)", backdropFilter: "blur(20px)", padding: "1.1rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.4rem" }}>
-            <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "3px", background: "linear-gradient(90deg, #10b981, #34d399)" }} />
+          <div className="glass" style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "var(--bg-card)", border: "1px solid var(--glass-border)", padding: "1.1rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.4rem" }}>
+            <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "var(--brand-primary)" }} />
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginTop: "0.25rem" }}>
               <span style={{ color: "var(--text-muted)", fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em" }}>Total Salary Expense</span>
-              <div style={{ width: "32px", height: "32px", borderRadius: "8px", background: "rgba(16,185,129,0.12)", border: "1px solid rgba(16,185,129,0.2)", color: "#10b981", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <div style={{ width: "32px", height: "32px", borderRadius: "8px", background: "var(--glass-hover)", border: "1px solid var(--glass-border)", color: "var(--brand-primary-light)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
               </div>
             </div>
-            <h3 style={{ fontSize: "1.6rem", fontWeight: 900, fontFamily: "var(--font-heading)", background: "linear-gradient(to right, #10b981, #34d399)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>₹{totalReleased.toLocaleString("en-IN")}</h3>
+            <h3 style={{ fontSize: "1.6rem", fontWeight: 900, fontFamily: "var(--font-heading)", color: "var(--text-main)" }}>₹{totalReleased.toLocaleString("en-IN")}</h3>
             <div style={{ fontSize: "0.7rem", color: "var(--text-muted)", fontWeight: 600 }}>From {releasedRecords.length} completed payouts ({month})</div>
           </div>
 
           {/* Pending */}
-          <div className="glass" style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "rgba(12,12,18,0.7)", border: "1px solid rgba(255,255,255,0.07)", backdropFilter: "blur(20px)", padding: "1.1rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.4rem" }}>
-            <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "3px", background: "linear-gradient(90deg, #fb923c, #fcd34d)" }} />
+          <div className="glass" style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "var(--bg-card)", border: "1px solid var(--glass-border)", padding: "1.1rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.4rem" }}>
+            <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "var(--brand-primary)" }} />
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginTop: "0.25rem" }}>
               <span style={{ color: "var(--text-muted)", fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em" }}>Pending Payouts</span>
-              <div style={{ width: "32px", height: "32px", borderRadius: "8px", background: "rgba(251,146,60,0.12)", border: "1px solid rgba(251,146,60,0.2)", color: "#fb923c", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <div style={{ width: "32px", height: "32px", borderRadius: "8px", background: "var(--glass-hover)", border: "1px solid var(--glass-border)", color: "var(--brand-primary-light)", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
               </div>
             </div>
-            <h3 style={{ fontSize: "1.6rem", fontWeight: 900, fontFamily: "var(--font-heading)", background: "linear-gradient(to right, #fb923c, #fcd34d)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>{pendingCount}</h3>
+            <h3 style={{ fontSize: "1.6rem", fontWeight: 900, fontFamily: "var(--font-heading)", color: "var(--text-main)" }}>{pendingCount}</h3>
             <div style={{ fontSize: "0.7rem", color: "var(--text-muted)", fontWeight: 600 }}>Awaiting authorization ({month})</div>
           </div>
 
           {/* Month picker */}
-          <div className="glass" style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "rgba(12,12,18,0.7)", border: "1px solid rgba(255,255,255,0.07)", backdropFilter: "blur(20px)", padding: "1.1rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.4rem", justifyContent: "space-between" }}>
-            <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "3px", background: "linear-gradient(90deg, #8b5cf6, #d946ef)" }} />
+          <div className="glass" style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "var(--bg-card)", border: "1px solid var(--glass-border)", padding: "1.1rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.4rem", justifyContent: "space-between" }}>
+            <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "var(--brand-primary)" }} />
             <span style={{ color: "var(--text-muted)", fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", marginTop: "0.25rem" }}>Select Cycle</span>
             <input type="month" className="input-modern" style={{ width: "100%", padding: "0.45rem 0.75rem", fontSize: "0.85rem", background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.08)", marginTop: "0.2rem" }} value={month} onChange={(e) => setMonth(e.target.value)} />
           </div>
 
           {/* PF toggle */}
-          <div className="glass" style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "rgba(12,12,18,0.7)", border: "1px solid rgba(255,255,255,0.07)", backdropFilter: "blur(20px)", padding: "1.1rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.4rem", justifyContent: "space-between" }}>
-            <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "3px", background: "linear-gradient(90deg, #f43f5e, #fb7185)" }} />
+          <div className="glass" style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "var(--bg-card)", border: "1px solid var(--glass-border)", padding: "1.1rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.4rem", justifyContent: "space-between" }}>
+            <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "var(--brand-primary)" }} />
             <span style={{ color: "var(--text-muted)", fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", marginTop: "0.25rem" }}>PF Deduction (12%)</span>
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginTop: "0.4rem" }}>
-              <button onClick={() => setPfEnabled(!pfEnabled)} style={{ width: "48px", height: "26px", borderRadius: "13px", background: pfEnabled ? "#ff6b00" : "rgba(255,255,255,0.1)", border: "none", cursor: "pointer", position: "relative", transition: "all 0.3s" }}>
+              <button onClick={() => setPfEnabled(!pfEnabled)} style={{ width: "48px", height: "26px", borderRadius: "13px", background: pfEnabled ? "var(--brand-primary)" : "var(--bg-elevated)", border: "none", cursor: "pointer", position: "relative", transition: "all 0.3s" }}>
                 <div style={{ width: "20px", height: "20px", borderRadius: "50%", background: "#fff", position: "absolute", top: "3px", left: pfEnabled ? "25px" : "3px", transition: "all 0.3s", boxShadow: "0 2px 4px rgba(0,0,0,0.2)" }} />
               </button>
-              <span style={{ fontSize: "0.85rem", fontWeight: 750, color: pfEnabled ? "#ff6b00" : "var(--text-muted)" }}>{pfEnabled ? "ENABLED" : "DISABLED"}</span>
+              <span style={{ fontSize: "0.85rem", fontWeight: 750, color: pfEnabled ? "var(--brand-primary-light)" : "var(--text-muted)" }}>{pfEnabled ? "ENABLED" : "DISABLED"}</span>
             </div>
           </div>
         </div>
@@ -698,25 +693,19 @@ export default function PayrollCalculationPage() {
                       <button
                         type="button"
                         onClick={() => setAuditModal(r)}
-                        style={{ flex: 1, padding: "0.55rem 0.6rem", background: "linear-gradient(135deg, rgba(16,185,129,0.12), rgba(6,182,212,0.12))", border: "1px solid rgba(16,185,129,0.25)", borderRadius: "10px", cursor: "pointer", fontSize: "0.74rem", fontWeight: 800, color: "#34d399", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.35rem", transition: "all 0.2s" }}
-                        onMouseEnter={e => { e.currentTarget.style.background = "linear-gradient(135deg, rgba(16,185,129,0.25), rgba(6,182,212,0.25))"; }}
-                        onMouseLeave={e => { e.currentTarget.style.background = "linear-gradient(135deg, rgba(16,185,129,0.12), rgba(6,182,212,0.12))"; }}
+                        style={{ flex: 1, padding: "0.55rem 0.6rem", background: "var(--glass-hover)", border: "1px solid var(--glass-border)", borderRadius: "10px", cursor: "pointer", fontSize: "0.74rem", fontWeight: 800, color: "var(--brand-primary-light)", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.35rem", transition: "all 0.2s" }}
                       >🧾 Pay Breakdown</button>
 
                       {/* Activity */}
                       <button
                         type="button"
                         onClick={() => setActivityModal({ id: r.staffId, name: r.name })}
-                        style={{ flex: 1, padding: "0.55rem 0.6rem", background: "linear-gradient(135deg, rgba(6,182,212,0.12), rgba(59,130,246,0.12))", border: "1px solid rgba(6,182,212,0.25)", borderRadius: "10px", cursor: "pointer", fontSize: "0.74rem", fontWeight: 800, color: "#67e8f9", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.35rem", transition: "all 0.2s" }}
-                        onMouseEnter={e => { e.currentTarget.style.background = "linear-gradient(135deg, rgba(6,182,212,0.25), rgba(59,130,246,0.25))"; }}
-                        onMouseLeave={e => { e.currentTarget.style.background = "linear-gradient(135deg, rgba(6,182,212,0.12), rgba(59,130,246,0.12))"; }}
+                        style={{ flex: 1, padding: "0.55rem 0.6rem", background: "var(--glass-hover)", border: "1px solid var(--glass-border)", borderRadius: "10px", cursor: "pointer", fontSize: "0.74rem", fontWeight: 800, color: "var(--brand-primary-light)", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.35rem", transition: "all 0.2s" }}
                       >📋 Monthly Activity</button>
 
                       {/* Profile */}
                       <Link href={`/admin/staff/${r.staffId}`}
-                        style={{ flex: 1, padding: "0.55rem 0.6rem", background: `linear-gradient(135deg, ${c1}15, ${c2}15)`, border: `1px solid ${c1}25`, borderRadius: "10px", fontSize: "0.74rem", fontWeight: 800, color: c1, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.35rem", transition: "all 0.2s" }}
-                        onMouseEnter={e => { e.currentTarget.style.background = `linear-gradient(135deg, ${c1}28, ${c2}28)`; }}
-                        onMouseLeave={e => { e.currentTarget.style.background = `linear-gradient(135deg, ${c1}15, ${c2}15)`; }}
+                        style={{ flex: 1, padding: "0.55rem 0.6rem", background: `linear-gradient(135deg, ${c1}15, ${c2}15)`, border: `1px solid ${c1}25`, borderRadius: "10px", fontSize: "0.74rem", fontWeight: 800, color: "var(--brand-primary-light)", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.35rem", transition: "all 0.2s" }}
                       >👤 Profile</Link>
                     </div>
                   </div>
@@ -759,7 +748,7 @@ export default function PayrollCalculationPage() {
                           <p style={{ fontWeight: 900, fontSize: "1.2rem", color: "#10b981" }}>₹{rec.finalPayable.toLocaleString("en-IN")}</p>
                         </div>
                         <div style={{ display: "flex", gap: "0.4rem" }}>
-                          <Link href={`/admin/staff/${rec.staffId}`} style={{ padding: "0.4rem 0.75rem", background: `rgba(${c1},0.08)`, border: `1px solid ${c1}25`, borderRadius: "8px", color: c1, fontSize: "0.7rem", fontWeight: 700, display: "flex", alignItems: "center", gap: "0.25rem" }}>
+                          <Link href={`/admin/staff/${rec.staffId}`} style={{ padding: "0.4rem 0.75rem", background: "var(--glass-hover)", border: "1px solid var(--glass-border)", borderRadius: "8px", color: "var(--brand-primary-light)", fontSize: "0.7rem", fontWeight: 700, display: "flex", alignItems: "center", gap: "0.25rem" }}>
                             👤 Profile
                           </Link>
                         </div>

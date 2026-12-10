@@ -1408,8 +1408,8 @@ export default function KioskPage() {
                       height: "80px",
                       fontSize: "1.3rem",
                       borderRadius: "20px",
-                      background: "linear-gradient(135deg, #f59e0b, #d97706)",
-                      color: "white",
+                      background: "var(--brand-primary)",
+                      color: "var(--text-on-primary)",
                       border: "none",
                     }}
                   >
@@ -1425,8 +1425,8 @@ export default function KioskPage() {
                       height: "80px",
                       fontSize: "1.3rem",
                       borderRadius: "20px",
-                      background: "linear-gradient(135deg, #10b981, #059669)",
-                      color: "white",
+                      background: "var(--brand-primary)",
+                      color: "var(--text-on-primary)",
                       border: "none",
                     }}
                   >
