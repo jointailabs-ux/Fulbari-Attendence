@@ -225,7 +225,7 @@ export default function StaffManagement() {
           </p>
         </div>
       ) : (
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(310px, 1fr))", gap: "1rem" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(330px, 1fr))", gap: "1.15rem" }}>
           {filtered.map((staff, idx) => {
             const [c1] = GRAD_PALETTES[idx % GRAD_PALETTES.length];
             return (

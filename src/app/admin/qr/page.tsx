@@ -128,7 +128,7 @@ export default function SlotManagement() {
         </button>
       </header>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "1rem" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: "1.15rem" }}>
         {slots.map((slot: any, idx) => {
           const [c1, c2] = GRAD_PALETTES[idx % GRAD_PALETTES.length];
           const hasActiveStaff = slot.profiles?.some((p: any) => p.isActive);

@@ -224,7 +224,7 @@ export default function FinancialsManagement() {
             <p style={{ color: 'var(--text-muted)', fontWeight: 600 }}>All settled! No pending advances at the moment.</p>
           </div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))', gap: '1.15rem' }}>
             {activeAdvances.map((adv: any, idx) => {
               const [c1, c2] = GRAD_PALETTES[idx % GRAD_PALETTES.length];
               return (

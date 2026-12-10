@@ -60,9 +60,21 @@ export default function SettingsPage() {
 
   return (
     <div className="animate-slide-up">
-      <div style={{ marginBottom: '2rem' }}>
-        <h1 className="text-gradient" style={{ fontSize: '2.5rem', marginBottom: '0.5rem' }}>Security Settings</h1>
-        <p style={{ color: 'var(--text-muted)' }}>Manage your system access codes.</p>
+      <div className="violet-banner" style={{
+        marginBottom: '1.75rem',
+        borderRadius: '22px',
+        background: 'linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%)',
+        padding: '1.25rem 1.45rem',
+        boxShadow: '0 12px 28px rgba(109, 40, 217, 0.24)',
+        display: 'flex', alignItems: 'center', gap: '0.85rem'
+      }}>
+        <div style={{ width: '46px', height: '46px', borderRadius: '14px', background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.35rem', flexShrink: 0 }}>
+          ⚙️
+        </div>
+        <div>
+          <h1 style={{ fontSize: '1.55rem', fontWeight: 900, margin: 0, color: '#ffffff' }}>Security Settings</h1>
+          <p style={{ color: 'rgba(255,255,255,0.86)', fontSize: '0.82rem', margin: '0.15rem 0 0 0' }}>Manage your system access codes.</p>
+        </div>
       </div>
 
       <div className="glass" style={{ padding: '2rem', borderRadius: '18px', maxWidth: '600px', position: 'relative', overflow: 'hidden' }}>

@@ -178,7 +178,7 @@ export default function AdminLeavesManagement() {
           </p>
         </div>
       ) : (
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(310px, 1fr))", gap: "1rem" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(330px, 1fr))", gap: "1.15rem" }}>
           {filteredRequests.map((req, idx) => {
             const [c1, c2] = GRAD_PALETTES[idx % GRAD_PALETTES.length];
             const startStr = new Date(req.startDate).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });

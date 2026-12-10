@@ -48,26 +48,32 @@ export default function EmployeeProfile({ params }: { params: Promise<{ id: stri
 
   return (
     <div className="animate-slide-up" style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '1.5rem' }}>
+      <header className="violet-banner" style={{
+        borderRadius: '22px',
+        background: 'linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%)',
+        padding: '1.3rem 1.5rem',
+        boxShadow: '0 12px 28px rgba(109, 40, 217, 0.24)',
+        display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1.25rem'
+      }}>
         <div>
-          <div style={{ marginBottom: '1rem' }}>
-            <Link href="/admin/staff" style={{ color: 'var(--brand-primary-light)', fontSize: '0.9rem', fontWeight: '700', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <div style={{ marginBottom: '0.65rem' }}>
+            <Link href="/admin/staff" style={{ color: 'rgba(255,255,255,0.9)', fontSize: '0.78rem', fontWeight: '800', display: 'inline-flex', alignItems: 'center', gap: '0.4rem', padding: '0.25rem 0.7rem', borderRadius: '999px', background: 'rgba(255,255,255,0.16)' }}>
               <span>←</span> BACK TO ROSTER
             </Link>
           </div>
-          <h1 className="text-gradient" style={{ fontSize: '3rem', marginBottom: '0.5rem' }}>{staff.name}</h1>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <span style={{ padding: '0.3rem 0.8rem', background: 'rgba(255,255,255,0.05)', borderRadius: '8px', fontSize: '0.8rem', fontWeight: '700', color: 'var(--text-muted)' }}>
-              {staff.slot?.name || "UNASSIGNED"}
+          <h1 style={{ fontSize: '1.85rem', fontWeight: 900, margin: '0 0 0.45rem 0', color: '#ffffff' }}>{staff.name}</h1>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
+            <span style={{ padding: '0.25rem 0.75rem', background: 'rgba(255,255,255,0.94)', borderRadius: '999px', fontSize: '0.75rem', fontWeight: '800', color: '#5b21b6' }}>
+              ★ {staff.slot?.name || "UNASSIGNED"}
             </span>
-            <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)', fontWeight: '500' }}>{staff.slot?.outlet?.name || "Unknown"}</span>
+            <span style={{ fontSize: '0.85rem', color: 'rgba(255,255,255,0.88)', fontWeight: '600' }}>📍 {staff.slot?.outlet?.name || "Unknown"}</span>
           </div>
         </div>
         <div style={{ display: 'flex', gap: '1rem' }}>
-            <div style={{ padding: '0.75rem 1.5rem', background: 'rgba(16, 185, 129, 0.1)', border: '1px solid rgba(16, 185, 129, 0.2)', borderRadius: 'var(--radius-md)', textAlign: 'right' }}>
-               <p style={{ fontSize: '0.65rem', fontWeight: '800', color: 'var(--brand-accent)', letterSpacing: '0.05em' }}>EMPLOYMENT STATUS</p>
-               <p style={{ fontSize: '1.1rem', fontWeight: '800' }}>{staff.isActive ? 'ACTIVE' : 'INACTIVE'}</p>
-            </div>
+          <div style={{ padding: '0.65rem 1.25rem', background: 'rgba(255,255,255,0.16)', border: '1px solid rgba(255,255,255,0.28)', borderRadius: '16px', textAlign: 'right' }}>
+            <p style={{ fontSize: '0.62rem', fontWeight: '800', color: 'rgba(255,255,255,0.82)', letterSpacing: '0.06em', margin: 0 }}>EMPLOYMENT STATUS</p>
+            <p style={{ fontSize: '1.05rem', fontWeight: '900', color: staff.isActive ? '#a7f3d0' : '#fecdd3', margin: '0.1rem 0 0 0' }}>{staff.isActive ? '● ACTIVE' : '○ INACTIVE'}</p>
+          </div>
         </div>
       </header>
 

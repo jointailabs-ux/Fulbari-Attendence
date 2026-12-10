@@ -711,11 +711,24 @@ export default function PayrollCalculationPage() {
     <>
       <div className="animate-slide-up" style={{ display: "flex", flexDirection: "column", gap: "1.75rem" }}>
 
-        {/* Header */}
-        <header style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "1rem" }}>
-          <div>
-            <h1 className="text-gradient" style={{ fontSize: "2.5rem", marginBottom: "0.25rem" }}>Financial Hub</h1>
-            <p style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>Monthly payroll generation and disbursement.</p>
+        {/* Deep Violet Header */}
+        <header className="violet-banner" style={{
+          borderRadius: "22px",
+          background: "linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%)",
+          padding: "1.25rem 1.45rem",
+          boxShadow: "0 12px 28px rgba(109, 40, 217, 0.24)",
+          position: "relative", overflow: "hidden",
+          display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem"
+        }}>
+          <div style={{ position: "absolute", right: "-20px", top: "-25px", width: "140px", height: "140px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", pointerEvents: "none" }} />
+          <div style={{ display: "flex", alignItems: "center", gap: "0.85rem", position: "relative", zIndex: 1 }}>
+            <div style={{ width: "46px", height: "46px", borderRadius: "14px", background: "rgba(255,255,255,0.16)", border: "1px solid rgba(255,255,255,0.28)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.35rem", flexShrink: 0 }}>
+              💸
+            </div>
+            <div>
+              <h1 style={{ fontSize: "1.55rem", fontWeight: 900, margin: 0, color: "#ffffff", fontFamily: "var(--font-heading)" }}>Financial Hub</h1>
+              <p style={{ color: "rgba(255,255,255,0.86)", fontSize: "0.82rem", margin: "0.15rem 0 0 0" }}>Monthly payroll generation and disbursement.</p>
+            </div>
           </div>
         </header>
 
@@ -795,7 +808,7 @@ export default function PayrollCalculationPage() {
               </p>
             </div>
           ) : (
-            <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+            <div className="payroll-drafts-grid">
               {pendingDrafts.map((r: any, idx: number) => {
                 const [c1, c2] = GRAD_PALETTES[idx % GRAD_PALETTES.length];
                 const totalDays = r.metrics.totalDaysInMonth;

@@ -554,7 +554,7 @@ export default function AttendanceHistoryPage() {
           </p>
         </div>
       ) : (
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))", gap: "1rem" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(330px, 1fr))", gap: "1.15rem" }}>
           {filteredRoster.map((item, idx) => {
             const [c1, c2] = GRAD_PALETTES[idx % GRAD_PALETTES.length];
             const badge = item.adjustment

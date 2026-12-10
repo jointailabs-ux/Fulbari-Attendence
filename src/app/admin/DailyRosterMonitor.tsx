@@ -529,7 +529,7 @@ export default function DailyRosterMonitor({ roster }: { roster: RosterItem[] })
             <p style={{ color: "var(--text-muted)", fontSize: "0.85rem" }}>No personnel found for the selected criteria.</p>
           </div>
         ) : (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(310px, 1fr))", gap: "1rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(330px, 1fr))", gap: "1.15rem" }}>
             {filteredRoster.map((item) => {
               const badge = item.adjustment
                 ? item.adjustment.status === "PRESENT"
