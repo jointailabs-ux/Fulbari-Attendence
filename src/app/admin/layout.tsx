@@ -644,45 +644,47 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/* ── Main Content ── */}
       <main className="main-content animate-slide-up">
         <div style={{ maxWidth: "1400px", margin: "0 auto" }}>
-          {/* Top Website Header with Notification Bell */}
-          <div className="violet-banner" style={{
+          {/* Top Website Command Bar with Notification Bell */}
+          <div style={{
             display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.75rem",
-            padding: "0.75rem 1.15rem", marginBottom: "1.35rem",
+            padding: "0.65rem 1.15rem", marginBottom: "1.25rem",
             borderRadius: "18px",
-            background: "linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%)",
-            boxShadow: "0 10px 26px rgba(109, 40, 217, 0.22)",
-            position: "relative", overflow: "hidden"
+            background: "var(--nav-background)",
+            backdropFilter: "blur(16px)",
+            border: "1px solid var(--glass-border)",
+            boxShadow: "var(--glass-shadow)",
           }}>
-            <div style={{ position: "absolute", right: "-15px", top: "-20px", width: "100px", height: "100px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", pointerEvents: "none" }} />
-            <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", position: "relative", zIndex: 1 }}>
-              <div style={{ width: "34px", height: "34px", borderRadius: "10px", background: "rgba(255,255,255,0.18)", border: "1px solid rgba(255,255,255,0.28)", display: "flex", alignItems: "center", justifyContent: "center", color: "#ffffff", fontWeight: 900, fontSize: "0.95rem" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.65rem" }}>
+              <div style={{ width: "34px", height: "34px", borderRadius: "10px", background: "linear-gradient(135deg, #6d28d9, #7c3aed)", display: "flex", alignItems: "center", justifyContent: "center", color: "#ffffff", fontWeight: 900, fontSize: "0.95rem", boxShadow: "0 4px 12px rgba(109, 40, 217, 0.25)" }}>
                 F
               </div>
               <div>
-                <p style={{ margin: 0, fontSize: "0.92rem", fontWeight: 900, color: "#ffffff", lineHeight: 1.1 }}>
+                <p style={{ margin: 0, fontSize: "0.92rem", fontWeight: 900, color: "var(--text-main)", lineHeight: 1.1 }}>
                   {navLinks.find(l => isLinkActive(l.href))?.name || "Fulbari"}
                 </p>
-                <p style={{ margin: 0, fontSize: "0.66rem", color: "rgba(255,255,255,0.82)", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                <p style={{ margin: 0, fontSize: "0.64rem", color: "var(--text-muted)", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" }}>
                   Fulbari Control Center
                 </p>
               </div>
             </div>
 
-            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", position: "relative", zIndex: 1 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
               <button
                 type="button"
                 onClick={openNotifications}
                 aria-label="Open notifications"
+                className="violet-banner"
                 style={{
                   position: "relative",
-                  height: "38px", padding: "0 0.85rem",
+                  height: "38px", padding: "0 0.95rem",
                   borderRadius: "999px",
-                  background: "rgba(255,255,255,0.18)",
-                  border: "1px solid rgba(255,255,255,0.3)",
+                  background: "linear-gradient(135deg, #6d28d9, #7c3aed)",
+                  border: "none",
                   color: "#ffffff",
                   cursor: "pointer",
-                  display: "inline-flex", alignItems: "center", gap: "0.4rem",
-                  fontWeight: 800, fontSize: "0.78rem"
+                  display: "inline-flex", alignItems: "center", gap: "0.45rem",
+                  fontWeight: 800, fontSize: "0.78rem",
+                  boxShadow: "0 4px 14px rgba(109, 40, 217, 0.28)"
                 }}
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">

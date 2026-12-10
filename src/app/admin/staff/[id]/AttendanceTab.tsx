@@ -187,29 +187,34 @@ export default function AttendanceTab({ staffId }: { staffId: string }) {
     <section className="glass animate-slide-up staff-attendance-section" style={{ padding: '2rem', borderRadius: '24px' }}>
       <style>{`
         .staff-attendance-section {
-          padding: 2rem;
+          padding: 1.75rem;
           border-radius: 24px;
+          max-width: 720px;
+          margin: 0 auto;
         }
         .staff-attendance-weekdays {
           display: grid;
           grid-template-columns: repeat(7, 1fr);
-          gap: 0.5rem;
-          margin-bottom: 0.5rem;
+          gap: 0.45rem;
+          max-width: 520px;
+          margin: 0 auto 0.45rem auto;
         }
         .staff-attendance-grid {
           display: grid;
           grid-template-columns: repeat(7, 1fr);
-          gap: 0.5rem;
+          gap: 0.45rem;
+          max-width: 520px;
+          margin: 0 auto;
         }
         .staff-cal-cell {
           aspect-ratio: 1;
           border-radius: 14px;
-          padding: 0.5rem;
+          padding: 0.35rem;
           display: flex;
           flex-direction: column;
           align-items: center;
           justify-content: center;
-          font-size: 1rem;
+          font-size: 0.95rem;
           font-weight: 800;
           position: relative;
         }

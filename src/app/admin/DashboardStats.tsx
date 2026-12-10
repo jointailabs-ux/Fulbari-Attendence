@@ -124,58 +124,69 @@ export default function DashboardStats({
     },
   ];
 
+  const toneGradients: Record<string, { bg: string; shadow: string }> = {
+    teal:   { bg: "linear-gradient(135deg, #0f766e 0%, #14b8a6 100%)", shadow: "0 10px 24px rgba(13, 148, 136, 0.28)" },
+    amber:  { bg: "linear-gradient(135deg, #b45309 0%, #f59e0b 100%)", shadow: "0 10px 24px rgba(217, 119, 6, 0.28)" },
+    green:  { bg: "linear-gradient(135deg, #047857 0%, #10b981 100%)", shadow: "0 10px 24px rgba(5, 150, 105, 0.28)" },
+    blue:   { bg: "linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%)", shadow: "0 10px 24px rgba(37, 99, 235, 0.28)" },
+    violet: { bg: "linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%)", shadow: "0 10px 24px rgba(109, 40, 217, 0.3)" },
+    rose:   { bg: "linear-gradient(135deg, #be123c 0%, #f43f5e 100%)", shadow: "0 10px 24px rgba(225, 29, 72, 0.28)" },
+  };
+
   return (
     <>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: "1rem" }}>
+      <div className="dashboard-stats-grid">
         {stats.map((stat) => {
+          const styleTone = toneGradients[stat.tone] || toneGradients.violet;
           return (
             <div
               key={stat.label}
-              className="glass dashboard-stat"
-              data-tone={stat.tone}
+              className="dashboard-stat-card violet-banner"
               style={{
                 cursor: stat.noModal ? "default" : "pointer",
                 position: "relative",
                 overflow: "hidden",
                 borderRadius: "20px",
-                padding: "1.25rem 1.35rem",
+                background: styleTone.bg,
+                border: "1px solid rgba(255,255,255,0.18)",
+                boxShadow: styleTone.shadow,
+                padding: "1.15rem 1.25rem",
                 display: "flex",
                 flexDirection: "column",
-                gap: "0.55rem",
+                justifyContent: "space-between",
+                gap: "0.5rem",
                 transition: "transform 0.2s ease, box-shadow 0.2s ease",
-                opacity: 1,
               }}
               onMouseEnter={e => {
                 if (!stat.noModal) {
                   e.currentTarget.style.transform = "translateY(-3px)";
-                  e.currentTarget.style.boxShadow = "var(--glass-shadow)";
                 }
               }}
               onMouseLeave={e => {
                 e.currentTarget.style.transform = "";
-                e.currentTarget.style.boxShadow = "";
               }}
               onClick={() => !stat.noModal && setModalData({ title: stat.label, staff: stat.data })}
             >
-              {/* Colored top accent bar */}
-              <div style={{
-                position: "absolute", top: 0, left: 0, right: 0, height: "4px",
-              }} className="dashboard-stat-accent" />
+              {/* Decorative translucent circle */}
+              <div style={{ position: "absolute", right: "-18px", top: "-18px", width: "86px", height: "86px", borderRadius: "50%", background: "rgba(255,255,255,0.12)", pointerEvents: "none" }} />
 
               {/* Upper row: Label + Icon */}
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "0.2rem" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "0.4rem", position: "relative", zIndex: 1 }}>
                 <span style={{
-                  color: "var(--text-muted)", fontSize: "0.74rem", fontWeight: 800,
-                  textTransform: "uppercase", letterSpacing: "0.06em", display: "block"
+                  color: "rgba(255,255,255,0.88)", fontSize: "0.68rem", fontWeight: 800,
+                  textTransform: "uppercase", letterSpacing: "0.05em", lineHeight: 1.25
                 }}>
                   {stat.label}
                 </span>
                 
-                {/* SVG Icon Box */}
-                <div className="dashboard-stat-icon" style={{
-                  width: "38px", height: "38px", borderRadius: "12px",
-                  border: "1px solid",
+                {/* Translucent White Icon Box */}
+                <div style={{
+                  width: "34px", height: "34px", borderRadius: "10px",
+                  background: "rgba(255,255,255,0.2)",
+                  border: "1px solid rgba(255,255,255,0.28)",
+                  color: "#ffffff",
                   display: "flex", alignItems: "center", justifyContent: "center",
+                  flexShrink: 0,
                 }}>
                   <stat.icon />
                 </div>
@@ -183,8 +194,8 @@ export default function DashboardStats({
 
               {/* Stat Value */}
               <h3 style={{
-                fontSize: "1.85rem", fontWeight: 900, fontFamily: "var(--font-heading)",
-                color: "var(--text-main)", margin: "0.1rem 0"
+                fontSize: "clamp(1.32rem, 3.6vw, 1.9rem)", fontWeight: 900, fontFamily: "var(--font-heading)",
+                color: "#ffffff", margin: "0.15rem 0 0 0", position: "relative", zIndex: 1, lineHeight: 1.1
               }}>
                 {stat.count}
               </h3>
@@ -192,8 +203,11 @@ export default function DashboardStats({
               {/* Footer View details */}
               {!stat.noModal && (
                 <div style={{
-                  marginTop: "0.15rem", fontSize: "0.74rem", fontWeight: 800,
-                  color: "var(--stat-accent)", display: "inline-flex", alignItems: "center", gap: "0.25rem"
+                  marginTop: "0.15rem", fontSize: "0.68rem", fontWeight: 800,
+                  color: "#ffffff", background: "rgba(255,255,255,0.2)",
+                  padding: "0.22rem 0.6rem", borderRadius: "999px", width: "fit-content",
+                  display: "inline-flex", alignItems: "center", gap: "0.25rem",
+                  position: "relative", zIndex: 1
                 }}>
                   View details <span>→</span>
                 </div>

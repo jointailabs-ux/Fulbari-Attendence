@@ -10,10 +10,10 @@
   --brand-primary-deep: #5b21b6;
   --brand-secondary: #f43f5e;
   --brand-accent: #10b981;
-  --bg-dark: #0a0812;
-  --bg-surface: #120f1e;
-  --bg-card: #171326;
-  --bg-elevated: #211b36;
+  --bg-dark: #0d071a;
+  --bg-surface: #140d26;
+  --bg-card: #1a1230;
+  --bg-elevated: #231942;
   --text-main: #f5f3ff;
   --text-muted: #a69ec0;
   --text-on-primary: #ffffff;
@@ -49,10 +49,10 @@
   --brand-accent: #0d9488;
   --brand-accent-soft: #e6f7f5;
   --brand-accent-border: #99e2d8;
-  --bg-dark: #f5f3ff;
+  --bg-dark: #e8e0ff;
   --bg-surface: #ffffff;
   --bg-card: #ffffff;
-  --bg-elevated: #f3f0ff;
+  --bg-elevated: #f3efff;
   --text-main: #1e1b2e;
   --text-muted: #645e78;
   --text-on-primary: #ffffff;
@@ -395,12 +395,12 @@ a {
   position: fixed;
   top: 0; left: 0; width: 100vw; height: 100vh;
   z-index: -1;
-  background: linear-gradient(135deg, #090612 0%, #120b24 45%, #170e30 80%, #0b0716 100%);
+  background: linear-gradient(135deg, #0b0518 0%, #150b2e 48%, #1c0f3d 82%, #0e071f 100%);
   overflow: hidden;
 }
 
 :root[data-theme="light"] .bg-mesh {
-  background: linear-gradient(135deg, #f3e8ff 0%, #f7f5ff 36%, #ede9fe 72%, #fae8ff 100%);
+  background: linear-gradient(135deg, #e5dcff 0%, #ede8ff 42%, #e2d8fe 76%, #f3e8ff 100%);
 }
 
 .bg-mesh::before {
@@ -411,7 +411,7 @@ a {
   width: 52vw;
   height: 52vw;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.22) 0%, transparent 66%);
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.28) 0%, transparent 66%);
   pointer-events: none;
 }
 
@@ -423,16 +423,16 @@ a {
   width: 48vw;
   height: 48vw;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(219, 39, 119, 0.14) 0%, transparent 66%);
+  background: radial-gradient(circle, rgba(192, 38, 211, 0.16) 0%, transparent 66%);
   pointer-events: none;
 }
 
 :root[data-theme="light"] .bg-mesh::before {
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.14) 0%, transparent 68%);
+  background: radial-gradient(circle, rgba(109, 40, 217, 0.16) 0%, transparent 68%);
 }
 
 :root[data-theme="light"] .bg-mesh::after {
-  background: radial-gradient(circle, rgba(236, 72, 153, 0.1) 0%, transparent 68%);
+  background: radial-gradient(circle, rgba(192, 38, 211, 0.11) 0%, transparent 68%);
 }
 
 /* Animations */
@@ -877,6 +877,31 @@ tr:last-child td {
 
 :root[data-theme="light"] .modal-overlay {
   background: rgba(35, 25, 52, 0.52);
+}
+
+/* Dashboard 3x2 symmetrical grid (2 per row on mobile) */
+.dashboard-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+.dashboard-stat-card {
+  min-height: 148px;
+}
+
+@media (max-width: 520px) {
+  .dashboard-stat-card {
+    min-height: 138px;
+    padding: 0.95rem !important;
+  }
 }
 
 /* Payroll 2-column executive card layout */
