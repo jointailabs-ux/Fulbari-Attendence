@@ -12,18 +12,27 @@ const GRAD_PALETTES = [
   ["#0891b2", "#0e7490"],
 ];
 
-function Avatar({ name, index }: { name: string; index: number }) {
+function Avatar({ name, index, isActive }: { name: string; index: number; isActive: boolean }) {
   const [c1, c2] = GRAD_PALETTES[index % GRAD_PALETTES.length];
   const initials = name.split(" ").map((n: string) => n[0]).slice(0, 2).join("").toUpperCase();
+  const dotColor = isActive ? "#10b981" : "#f43f5e";
   return (
-    <div style={{
-      width: "46px", height: "46px", borderRadius: "14px", flexShrink: 0,
-      background: `linear-gradient(135deg, ${c1}, ${c2})`,
-      display: "flex", alignItems: "center", justifyContent: "center",
-      fontWeight: 900, fontSize: "1rem", color: "white",
-      boxShadow: `0 4px 14px ${c1}55`,
-    }}>
-      {initials}
+    <div style={{ position: "relative", width: "48px", height: "48px", flexShrink: 0 }}>
+      <div style={{
+        width: "48px", height: "48px", borderRadius: "50%",
+        background: `linear-gradient(135deg, ${c1}, ${c2})`,
+        display: "flex", alignItems: "center", justifyContent: "center",
+        fontWeight: 900, fontSize: "0.98rem", color: "white",
+        boxShadow: `0 6px 14px ${c1}40`,
+      }}>
+        {initials}
+      </div>
+      <span style={{
+        position: "absolute", right: 0, bottom: 0,
+        width: "13px", height: "13px", borderRadius: "50%",
+        background: dotColor,
+        border: "2.5px solid var(--bg-card)",
+      }} />
     </div>
   );
 }
@@ -113,15 +122,42 @@ export default function StaffManagement() {
   return (
     <div className="animate-slide-up" style={{ display: "flex", flexDirection: "column", gap: "1.75rem" }}>
 
-      {/* ── Header ── */}
-      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "1rem" }}>
-        <div>
-          <h1 className="text-gradient" style={{ fontSize: "2.5rem", marginBottom: "0.25rem" }}>Personnel Hub</h1>
-          <p style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>
-            <span style={{ color: "#10b981", fontWeight: 700 }}>{activeCount} active</span> · {staffList.length} total staff
-          </p>
+      {/* ── Deep Violet Header Banner ── */}
+      <header className="violet-banner" style={{
+        borderRadius: "22px",
+        background: "linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%)",
+        padding: "1.25rem 1.45rem",
+        boxShadow: "0 12px 28px rgba(109, 40, 217, 0.24)",
+        position: "relative",
+        overflow: "hidden",
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        flexWrap: "wrap",
+        gap: "1rem"
+      }}>
+        <div style={{ position: "absolute", right: "-20px", top: "-25px", width: "140px", height: "140px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", pointerEvents: "none" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: "0.85rem", position: "relative", zIndex: 1 }}>
+          <div style={{ width: "46px", height: "46px", borderRadius: "14px", background: "rgba(255,255,255,0.16)", border: "1px solid rgba(255,255,255,0.28)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.35rem", flexShrink: 0 }}>
+            👥
+          </div>
+          <div>
+            <h1 style={{ fontSize: "1.55rem", fontWeight: 900, margin: 0, color: "#ffffff", fontFamily: "var(--font-heading)" }}>Personnel Hub</h1>
+            <p style={{ color: "rgba(255,255,255,0.88)", fontSize: "0.82rem", margin: "0.15rem 0 0 0", fontWeight: 600 }}>
+              {activeCount} active · {staffList.length} total staff
+            </p>
+          </div>
         </div>
-        <button className="btn-modern btn-primary" onClick={() => setIsAddModalOpen(true)} style={{ padding: "0.7rem 1.5rem", fontSize: "0.9rem", whiteSpace: "nowrap" }}>
+        <button
+          onClick={() => setIsAddModalOpen(true)}
+          style={{
+            position: "relative", zIndex: 1,
+            padding: "0.55rem 1.15rem", fontSize: "0.84rem", fontWeight: 900, whiteSpace: "nowrap",
+            borderRadius: "999px", border: "none", cursor: "pointer",
+            background: "rgba(255,255,255,0.95)", color: "#4c1d95",
+            boxShadow: "0 4px 12px rgba(0,0,0,0.16)"
+          }}
+        >
           + Onboard Staff
         </button>
       </header>
@@ -129,42 +165,48 @@ export default function StaffManagement() {
       {/* ── Search + Filter Bar ── */}
       <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
         {/* Search */}
-        <div style={{ position: "relative", flex: "1", minWidth: "200px" }}>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ position: "absolute", left: "1rem", top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)", pointerEvents: "none" }}>
+        <div style={{ position: "relative", flex: "1", minWidth: "220px" }}>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ position: "absolute", left: "1rem", top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)", pointerEvents: "none" }}>
             <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
           <input
             type="text"
             className="input-modern"
-            placeholder="Search name, phone, slot, outlet…"
+            placeholder="Search name, phone, slot, outlet..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            style={{ paddingLeft: "2.75rem", paddingTop: "0.7rem", paddingBottom: "0.7rem", fontSize: "0.9rem" }}
+            style={{ paddingLeft: "2.5rem", paddingTop: "0.58rem", paddingBottom: "0.58rem", fontSize: "0.85rem", borderRadius: "999px" }}
           />
         </div>
 
         {/* Status Filter Pills */}
-        <div style={{ display: "flex", gap: "0.4rem", background: "rgba(255,255,255,0.03)", padding: "0.3rem", borderRadius: "10px", border: "1px solid var(--glass-border)" }}>
-          {(["all", "active", "inactive"] as const).map((f) => (
-            <button
-              key={f}
-              onClick={() => setFilterStatus(f)}
-              style={{
-                padding: "0.4rem 0.9rem", borderRadius: "8px", border: "none", cursor: "pointer",
-                fontWeight: 700, fontSize: "0.8rem", fontFamily: "var(--font-heading)",
-                textTransform: "capitalize",
-                background: filterStatus === f
-                  ? f === "active" ? "rgba(16,185,129,0.15)" : f === "inactive" ? "rgba(244,63,94,0.15)" : "rgba(139,92,246,0.15)"
-                  : "transparent",
-                color: filterStatus === f
-                  ? f === "active" ? "#10b981" : f === "inactive" ? "var(--brand-secondary)" : "var(--brand-primary-light)"
-                  : "var(--text-muted)",
-                transition: "all 0.2s ease",
-              }}
-            >
-              {f}
-            </button>
-          ))}
+        <div style={{ display: "flex", gap: "0.45rem", flexWrap: "wrap" }}>
+          {([
+            { id: "all", label: "All", icon: "👥", activeBg: "linear-gradient(135deg, #6d28d9, #7c3aed)", activeColor: "#ffffff", dotColor: "#7c3aed" },
+            { id: "active", label: "Active", icon: "✓", activeBg: "rgba(16, 185, 129, 0.14)", activeColor: "var(--status-success)", dotColor: "#10b981" },
+            { id: "inactive", label: "Inactive", icon: "✕", activeBg: "rgba(244, 63, 94, 0.14)", activeColor: "var(--status-danger)", dotColor: "#f43f5e" },
+          ] as const).map((f) => {
+            const isActive = filterStatus === f.id;
+            return (
+              <button
+                key={f.id}
+                onClick={() => setFilterStatus(f.id)}
+                style={{
+                  padding: "0.42rem 0.95rem", borderRadius: "999px",
+                  border: isActive ? (f.id === "all" ? "1px solid transparent" : `1px solid ${f.dotColor}50`) : "1px solid var(--glass-border)",
+                  cursor: "pointer", fontWeight: 800, fontSize: "0.78rem", fontFamily: "var(--font-heading)",
+                  background: isActive ? f.activeBg : "var(--bg-card)",
+                  color: isActive ? f.activeColor : "var(--text-muted)",
+                  boxShadow: isActive && f.id === "all" ? "0 4px 12px rgba(109, 40, 217, 0.28)" : "var(--glass-shadow)",
+                  display: "inline-flex", alignItems: "center", gap: "0.35rem",
+                  transition: "all 0.2s ease",
+                }}
+              >
+                <span style={{ color: isActive ? f.activeColor : f.dotColor, fontSize: "0.75rem" }}>{f.icon}</span>
+                {f.label}
+              </button>
+            );
+          })}
         </div>
 
         {search && (
@@ -183,92 +225,105 @@ export default function StaffManagement() {
           </p>
         </div>
       ) : (
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: "1rem" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(310px, 1fr))", gap: "1rem" }}>
           {filtered.map((staff, idx) => {
-            const [c1, c2] = GRAD_PALETTES[idx % GRAD_PALETTES.length];
+            const [c1] = GRAD_PALETTES[idx % GRAD_PALETTES.length];
             return (
               <div
                 key={staff.id}
                 style={{
-                  borderRadius: "20px", overflow: "hidden",
+                  borderRadius: "22px", overflow: "hidden",
                   background: "var(--bg-card)",
                   border: "1px solid var(--glass-border)",
                   boxShadow: "var(--glass-shadow)",
-                  opacity: staff.isActive ? 1 : 0.55,
+                  opacity: staff.isActive ? 1 : 0.62,
+                  padding: "1.15rem 1.25rem",
+                  display: "flex", flexDirection: "column", gap: "0.85rem",
                   transition: "transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease",
                   position: "relative",
                 }}
                 onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.transform = "translateY(-3px)"; (e.currentTarget as HTMLDivElement).style.borderColor = `${c1}55`; (e.currentTarget as HTMLDivElement).style.boxShadow = `0 14px 32px ${c1}1f, var(--glass-shadow)`; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.transform = ""; (e.currentTarget as HTMLDivElement).style.borderColor = "var(--glass-border)"; (e.currentTarget as HTMLDivElement).style.boxShadow = "var(--glass-shadow)"; }}
               >
-                {/* Colored top accent bar */}
-                <div style={{ height: "3px", background: `linear-gradient(90deg, ${c1}, ${c2})` }} />
-
-                {/* Card Body */}
-                <div style={{ padding: "1rem 1.1rem" }}>
-                  {/* Top row: avatar + name + status */}
-                  <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "0.85rem" }}>
-                    <Avatar name={staff.name} index={idx} />
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <p style={{ fontWeight: 800, fontSize: "0.95rem", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{staff.name}</p>
-                      <p style={{ fontSize: "0.72rem", color: "var(--text-muted)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                        {staff.phone}
+                {/* Top row: circular avatar + name/phone + status pill */}
+                <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "0.65rem" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", minWidth: 0 }}>
+                    <Avatar name={staff.name} index={idx} isActive={staff.isActive} />
+                    <div style={{ minWidth: 0 }}>
+                      <p style={{ fontWeight: 900, fontSize: "1rem", margin: 0, color: "var(--text-main)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{staff.name}</p>
+                      <p style={{ fontSize: "0.72rem", color: "var(--text-muted)", margin: "0.15rem 0 0 0", fontWeight: 700, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                        📞 {staff.phone}
+                      </p>
+                      <p style={{ fontSize: "0.7rem", color: "var(--text-muted)", margin: "0.1rem 0 0 0", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                        📍 {staff.slot?.outlet?.name || "—"}
                       </p>
                     </div>
-                    <div style={{
-                      display: "flex", alignItems: "center", gap: "0.3rem",
-                      padding: "0.25rem 0.6rem", borderRadius: "50px",
-                      background: staff.isActive ? "rgba(16,185,129,0.1)" : "rgba(244,63,94,0.08)",
-                      border: `1px solid ${staff.isActive ? "rgba(16,185,129,0.25)" : "rgba(244,63,94,0.2)"}`,
-                    }}>
-                      <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: staff.isActive ? "#10b981" : "var(--brand-secondary)", boxShadow: staff.isActive ? "0 0 6px #10b981" : "none" }} />
-                      <span style={{ fontSize: "0.65rem", fontWeight: 800, color: staff.isActive ? "#10b981" : "var(--brand-secondary)" }}>
-                        {staff.isActive ? "ACTIVE" : "OFF"}
-                      </span>
-                    </div>
                   </div>
+                  <span style={{
+                    padding: "0.28rem 0.65rem", borderRadius: "999px",
+                    background: staff.isActive ? "rgba(16,185,129,0.12)" : "rgba(244,63,94,0.12)",
+                    border: `1px solid ${staff.isActive ? "rgba(16,185,129,0.28)" : "rgba(244,63,94,0.28)"}`,
+                    fontSize: "0.68rem", fontWeight: 800,
+                    color: staff.isActive ? "var(--status-success)" : "var(--status-danger)",
+                    display: "inline-flex", alignItems: "center", gap: "0.3rem",
+                    flexShrink: 0, whiteSpace: "nowrap"
+                  }}>
+                    <span>{staff.isActive ? "●" : "○"}</span> {staff.isActive ? "Active" : "Inactive"}
+                  </span>
+                </div>
 
-                  {/* Info chips row */}
-                  <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginBottom: "0.9rem" }}>
-                    <span style={{ padding: "0.2rem 0.55rem", background: `${c1}18`, border: `1px solid ${c1}30`, borderRadius: "6px", fontSize: "0.7rem", fontWeight: 700, color: "var(--brand-primary-light)", whiteSpace: "nowrap" }}>
+                {/* Inset Info Panel */}
+                <div style={{ background: "var(--bg-elevated)", padding: "0.75rem 0.9rem", borderRadius: "16px", border: "1px solid var(--glass-border)", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.5rem" }}>
+                  <div style={{ borderRight: "1px solid var(--glass-border)", paddingRight: "0.45rem", minWidth: 0 }}>
+                    <span style={{ display: "block", fontSize: "0.58rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>☕ Assigned Slot</span>
+                    <span style={{ fontSize: "0.8rem", fontWeight: 800, color: "var(--brand-primary-light)", display: "block", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                       {staff.slot?.name || "No Slot"}
                     </span>
-                    <span style={{ padding: "0.2rem 0.55rem", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "6px", fontSize: "0.7rem", color: "var(--text-muted)", whiteSpace: "nowrap" }}>
-                      {staff.slot?.outlet?.name || "—"}
-                    </span>
-                    <span style={{ padding: "0.2rem 0.55rem", background: "var(--glass-hover)", border: "1px solid var(--glass-border)", borderRadius: "6px", fontSize: "0.7rem", fontWeight: 700, color: "var(--brand-primary-light)", whiteSpace: "nowrap" }}>
+                  </div>
+                  <div style={{ paddingLeft: "0.25rem", minWidth: 0 }}>
+                    <span style={{ display: "block", fontSize: "0.58rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>💰 Monthly Base</span>
+                    <span style={{ fontSize: "0.84rem", fontWeight: 900, fontFamily: "monospace", color: "var(--status-success)" }}>
                       ₹{Number(staff.monthlySalary).toLocaleString("en-IN")}
                     </span>
                   </div>
+                </div>
 
-                  {/* Actions row */}
-                  <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
-                    <Link href={`/admin/staff/${staff.id}`} style={{
-                      flex: 1, textAlign: "center", padding: "0.5rem",
-                      background: `linear-gradient(135deg, ${c1}22, ${c2}22)`,
-                      border: `1px solid ${c1}33`, borderRadius: "10px",
-                      fontSize: "0.78rem", fontWeight: 700, color: "var(--brand-primary-light)",
-                      transition: "all 0.2s",
-                    }}>
-                      View Profile
-                    </Link>
-                    <button
-                      onClick={() => { setEditingStaff(staff); setIsEditModalOpen(true); }}
-                      style={{ padding: "0.5rem 0.75rem", borderRadius: "10px", border: "1px solid var(--glass-border)", background: "var(--glass-hover)", color: "var(--text-muted)", cursor: "pointer", fontSize: "0.78rem", fontWeight: 700, transition: "all 0.2s" }}
-                      onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.background = "var(--bg-elevated)"; (e.currentTarget as HTMLButtonElement).style.color = "var(--text-main)"; }}
-                      onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.background = "var(--glass-hover)"; (e.currentTarget as HTMLButtonElement).style.color = "var(--text-muted)"; }}
-                    >
-                      Edit
-                    </button>
-                    <button
-                      onClick={() => handleDelete(staff.id, staff.name)}
-                      style={{ padding: "0.5rem 0.75rem", borderRadius: "10px", border: "1px solid rgba(244,63,94,0.15)", background: "rgba(244,63,94,0.05)", color: "var(--brand-secondary)", cursor: "pointer", fontSize: "0.78rem", fontWeight: 700, opacity: 0.75, transition: "all 0.2s" }}
-                      onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.opacity = "1"; (e.currentTarget as HTMLButtonElement).style.background = "rgba(244,63,94,0.12)"; }}
-                      onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.opacity = "0.75"; (e.currentTarget as HTMLButtonElement).style.background = "rgba(244,63,94,0.05)"; }}
-                    >
-                      Drop
-                    </button>
-                  </div>
+                {/* Pill Actions Row */}
+                <div style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr 1fr", gap: "0.5rem", alignItems: "center" }}>
+                  <Link href={`/admin/staff/${staff.id}`} style={{
+                    padding: "0.52rem 0.5rem",
+                    background: "linear-gradient(135deg, #6d28d9, #7c3aed)",
+                    borderRadius: "999px",
+                    fontSize: "0.74rem", fontWeight: 800, color: "#ffffff",
+                    boxShadow: "0 4px 12px rgba(109, 40, 217, 0.25)",
+                    display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem"
+                  }}>
+                    👤 Profile
+                  </Link>
+                  <button
+                    onClick={() => { setEditingStaff(staff); setIsEditModalOpen(true); }}
+                    style={{
+                      padding: "0.52rem 0.5rem", borderRadius: "999px",
+                      border: "1px solid var(--glass-border)", background: "var(--bg-elevated)",
+                      color: "var(--brand-primary-light)", cursor: "pointer",
+                      fontSize: "0.74rem", fontWeight: 800,
+                      display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem"
+                    }}
+                  >
+                    ✏️ Edit
+                  </button>
+                  <button
+                    onClick={() => handleDelete(staff.id, staff.name)}
+                    style={{
+                      padding: "0.52rem 0.5rem", borderRadius: "999px",
+                      border: "1px solid rgba(244,63,94,0.22)", background: "rgba(244,63,94,0.08)",
+                      color: "var(--status-danger)", cursor: "pointer",
+                      fontSize: "0.74rem", fontWeight: 800,
+                      display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem"
+                    }}
+                  >
+                    🗑️ Drop
+                  </button>
                 </div>
               </div>
             );

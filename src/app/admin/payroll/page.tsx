@@ -219,32 +219,33 @@ function AuditModal({ r, pfEnabled, onClose }: { r: any; pfEnabled: boolean; onC
         style={{ background: "var(--surface-overlay)", border: "1px solid var(--glass-border)", borderRadius: "24px", width: "100%", maxWidth: "680px", maxHeight: "92vh", display: "flex", flexDirection: "column", boxShadow: "0 24px 64px rgba(15, 10, 30, 0.35)", animation: "popIn 0.28s cubic-bezier(0.34,1.56,0.64,1)", overflow: "hidden" }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div style={{ padding: "1.25rem 1.4rem 1rem", borderBottom: "1px solid var(--glass-border)", background: "var(--bg-elevated)", flexShrink: 0 }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+        {/* Deep Violet Header */}
+        <div className="violet-banner" style={{ padding: "1.25rem 1.4rem 1.1rem", background: "linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%)", flexShrink: 0, position: "relative", overflow: "hidden" }}>
+          <div style={{ position: "absolute", right: "-20px", top: "-25px", width: "120px", height: "120px", borderRadius: "50%", background: "rgba(255,255,255,0.08)", pointerEvents: "none" }} />
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", position: "relative", zIndex: 1 }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-              <div style={{ width: "42px", height: "42px", borderRadius: "12px", background: "rgba(124, 58, 237, 0.14)", border: "1px solid rgba(124, 58, 237, 0.25)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.25rem" }}>🧾</div>
+              <div style={{ width: "42px", height: "42px", borderRadius: "12px", background: "rgba(255,255,255,0.18)", border: "1px solid rgba(255,255,255,0.28)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.25rem" }}>🧾</div>
               <div>
-                <p style={{ fontSize: "0.75rem", color: "var(--brand-primary-light)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", margin: 0 }}>How pay is calculated</p>
-                <h3 style={{ fontSize: "1.25rem", fontWeight: 900, margin: 0, color: "var(--text-main)" }}>{r.name}</h3>
+                <p style={{ fontSize: "0.7rem", color: "rgba(255,255,255,0.85)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", margin: 0 }}>How pay is calculated</p>
+                <h3 style={{ fontSize: "1.25rem", fontWeight: 900, margin: 0, color: "#ffffff" }}>{r.name}</h3>
               </div>
             </div>
-            <button onClick={onClose} className="modal-close" aria-label="Close">✕</button>
+            <button onClick={onClose} style={{ width: "32px", height: "32px", borderRadius: "50%", border: "1px solid rgba(255,255,255,0.28)", background: "rgba(255,255,255,0.16)", color: "#ffffff", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "0.95rem", fontWeight: 800 }} aria-label="Close">✕</button>
           </div>
 
           {/* Quick Summary Pill Bar */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.4rem", marginTop: "0.9rem", padding: "0.75rem 0.8rem", background: "var(--bg-card)", borderRadius: "14px", border: "1px solid var(--glass-border)" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.4rem", marginTop: "0.95rem", padding: "0.7rem 0.8rem", background: "rgba(255,255,255,0.14)", borderRadius: "14px", border: "1px solid rgba(255,255,255,0.22)", position: "relative", zIndex: 1 }}>
             <div style={{ textAlign: "center" }}>
-              <span style={{ fontSize: "0.75rem", color: "var(--text-muted)", fontWeight: 700, display: "block" }}>Worked</span>
-              <span style={{ fontSize: "1.1rem", fontWeight: 900, color: "var(--status-success)" }}>{daysPresent} days</span>
+              <span style={{ fontSize: "0.72rem", color: "rgba(255,255,255,0.82)", fontWeight: 700, display: "block" }}>Worked</span>
+              <span style={{ fontSize: "1.05rem", fontWeight: 900, color: "#ffffff" }}>{daysPresent} days</span>
             </div>
-            <div style={{ textAlign: "center", borderLeft: "1px solid var(--glass-border)" }}>
-              <span style={{ fontSize: "0.75rem", color: "var(--text-muted)", fontWeight: 700, display: "block" }}>Leave earned</span>
-              <span style={{ fontSize: "1.1rem", fontWeight: 900, color: "var(--brand-primary-light)" }}>{freeLeaves} of 4 days</span>
+            <div style={{ textAlign: "center", borderLeft: "1px solid rgba(255,255,255,0.22)" }}>
+              <span style={{ fontSize: "0.72rem", color: "rgba(255,255,255,0.82)", fontWeight: 700, display: "block" }}>Leave earned</span>
+              <span style={{ fontSize: "1.05rem", fontWeight: 900, color: "#ffffff" }}>{freeLeaves} of 4 days</span>
             </div>
-            <div style={{ textAlign: "center", borderLeft: "1px solid var(--glass-border)" }}>
-              <span style={{ fontSize: "0.75rem", color: "var(--text-muted)", fontWeight: 800, display: "block" }}>To pay</span>
-              <span style={{ fontSize: "1.1rem", fontWeight: 900, color: netPayable >= 0 ? "var(--status-success)" : "var(--status-danger)" }}>
+            <div style={{ textAlign: "center", borderLeft: "1px solid rgba(255,255,255,0.22)" }}>
+              <span style={{ fontSize: "0.72rem", color: "rgba(255,255,255,0.82)", fontWeight: 800, display: "block" }}>To pay</span>
+              <span style={{ fontSize: "1.05rem", fontWeight: 900, color: netPayable >= 0 ? "#a7f3d0" : "#fecdd3" }}>
                 {netPayable < 0 ? "-" : ""}₹{Math.abs(netPayable).toLocaleString("en-IN")}
               </span>
             </div>
@@ -293,11 +294,11 @@ function AuditModal({ r, pfEnabled, onClose }: { r: any; pfEnabled: boolean; onC
           />
         </div>
         {/* Footer */}
-        <div style={{ padding: "0.85rem 1.4rem", borderTop: "1px solid rgba(255,255,255,0.06)", display: "flex", gap: "0.6rem", flexShrink: 0 }}>
-          <Link href={`/admin/staff/${r.staffId}`} style={{ flex: 1, textAlign: "center", padding: "0.65rem", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "12px", color: "var(--text-muted)", fontSize: "0.78rem", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem", transition: "all 0.2s" }}>
+        <div style={{ padding: "0.85rem 1.4rem", borderTop: "1px solid var(--glass-border)", background: "var(--bg-card)", display: "flex", gap: "0.65rem", flexShrink: 0 }}>
+          <Link href={`/admin/staff/${r.staffId}`} style={{ flex: 1, textAlign: "center", padding: "0.65rem", background: "var(--bg-elevated)", border: "1px solid var(--glass-border)", borderRadius: "999px", color: "var(--brand-primary-light)", fontSize: "0.8rem", fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.35rem" }}>
             👤 Full Profile →
           </Link>
-          <button onClick={onClose} style={{ flex: 1, padding: "0.65rem", background: "var(--brand-primary)", border: "none", borderRadius: "12px", color: "var(--text-on-primary)", cursor: "pointer", fontWeight: 800, fontSize: "0.8rem" }}>
+          <button onClick={onClose} style={{ flex: 1, padding: "0.65rem", background: "linear-gradient(135deg, #6d28d9, #7c3aed)", border: "none", borderRadius: "999px", color: "#ffffff", cursor: "pointer", fontWeight: 800, fontSize: "0.82rem", boxShadow: "0 4px 12px rgba(109, 40, 217, 0.28)" }}>
             Done
           </button>
         </div>

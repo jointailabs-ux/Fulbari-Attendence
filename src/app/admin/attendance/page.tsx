@@ -327,15 +327,33 @@ export default function AttendanceHistoryPage() {
   return (
     <div className="animate-slide-up" style={{ display: "flex", flexDirection: "column", gap: "1.75rem" }}>
       
-      {/* ── Header ── */}
-      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", flexWrap: "wrap", gap: "1.5rem" }}>
-        <div>
-          <h1 className="text-gradient" style={{ fontSize: "2.5rem", marginBottom: "0.25rem" }}>Attendance Ledger</h1>
-          <p style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>
-            Search and filter historical personnel attendance logs day-by-day.
-          </p>
+      {/* ── Deep Violet Header Banner ── */}
+      <header className="violet-banner" style={{
+        borderRadius: "22px",
+        background: "linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%)",
+        padding: "1.25rem 1.45rem",
+        boxShadow: "0 12px 28px rgba(109, 40, 217, 0.24)",
+        position: "relative",
+        overflow: "hidden",
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        flexWrap: "wrap",
+        gap: "1rem"
+      }}>
+        <div style={{ position: "absolute", right: "-20px", top: "-25px", width: "140px", height: "140px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", pointerEvents: "none" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: "0.85rem", position: "relative", zIndex: 1 }}>
+          <div style={{ width: "46px", height: "46px", borderRadius: "14px", background: "rgba(255,255,255,0.16)", border: "1px solid rgba(255,255,255,0.28)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.35rem", flexShrink: 0 }}>
+            📅
+          </div>
+          <div>
+            <h1 style={{ fontSize: "1.55rem", fontWeight: 900, margin: 0, color: "#ffffff", fontFamily: "var(--font-heading)" }}>Attendance Ledger</h1>
+            <p style={{ color: "rgba(255,255,255,0.86)", fontSize: "0.82rem", margin: "0.15rem 0 0 0" }}>
+              Search and filter historical personnel attendance logs day-by-day.
+            </p>
+          </div>
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", flexWrap: "wrap", position: "relative", zIndex: 1 }}>
           <button
             onClick={() => {
               setManualForm({
@@ -346,22 +364,35 @@ export default function AttendanceHistoryPage() {
               });
               setIsManualModalOpen(true);
             }}
-            className="btn-modern btn-primary"
-            style={{ padding: "0.55rem 1.25rem", fontSize: "0.85rem", fontWeight: 800 }}
+            style={{
+              padding: "0.52rem 1.05rem", fontSize: "0.82rem", fontWeight: 900,
+              borderRadius: "999px", border: "none", cursor: "pointer",
+              background: "rgba(255,255,255,0.95)", color: "#4c1d95",
+              boxShadow: "0 4px 12px rgba(0,0,0,0.16)",
+              whiteSpace: "nowrap"
+            }}
           >
             + Manual Log
           </button>
-          
-          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-            <label style={{ fontSize: "0.8rem", fontWeight: "700", textTransform: "uppercase", color: "var(--text-muted)", letterSpacing: "0.05em" }}>Select Day:</label>
-            <input
-              type="date"
-              className="input-modern"
-              value={selectedDate}
-              onChange={(e) => setSelectedDate(e.target.value)}
-              style={{ width: "160px", padding: "0.5rem 0.75rem", fontSize: "0.85rem" }}
-            />
-          </div>
+
+          <input
+            type="date"
+            value={selectedDate}
+            onChange={(e) => setSelectedDate(e.target.value)}
+            style={{
+              padding: "0.48rem 0.95rem",
+              borderRadius: "999px",
+              background: "rgba(255,255,255,0.18)",
+              border: "1px solid rgba(255,255,255,0.32)",
+              color: "#ffffff",
+              fontSize: "0.84rem",
+              fontWeight: 700,
+              cursor: "pointer",
+              outline: "none",
+              colorScheme: "dark",
+              fontFamily: "var(--font-body)"
+            }}
+          />
         </div>
       </header>
 
@@ -370,16 +401,16 @@ export default function AttendanceHistoryPage() {
         
         {/* Search */}
         <div style={{ position: "relative", flex: "1", minWidth: "220px" }}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ position: "absolute", left: "0.85rem", top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)", pointerEvents: "none" }}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ position: "absolute", left: "1rem", top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)", pointerEvents: "none" }}>
             <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
           <input
             type="text"
             className="input-modern"
-            placeholder="Search personnel by name or slot…"
+            placeholder="Search staff, location, slot..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            style={{ paddingLeft: "2.3rem", paddingTop: "0.55rem", paddingBottom: "0.55rem", fontSize: "0.85rem" }}
+            style={{ paddingLeft: "2.5rem", paddingTop: "0.58rem", paddingBottom: "0.58rem", fontSize: "0.85rem", borderRadius: "999px" }}
           />
         </div>
 
@@ -388,7 +419,7 @@ export default function AttendanceHistoryPage() {
           className="input-modern"
           value={selectedOutlet}
           onChange={(e) => setSelectedOutlet(e.target.value)}
-          style={{ width: "160px", padding: "0.55rem", fontSize: "0.85rem", cursor: "pointer" }}
+          style={{ width: "160px", padding: "0.58rem 0.9rem", fontSize: "0.85rem", cursor: "pointer", borderRadius: "999px" }}
         >
           <option value="ALL">All Outlets</option>
           {uniqueOutlets.map((outlet) => (
@@ -401,50 +432,52 @@ export default function AttendanceHistoryPage() {
           className="input-modern"
           value={selectedSlot}
           onChange={(e) => setSelectedSlot(e.target.value)}
-          style={{ width: "160px", padding: "0.55rem", fontSize: "0.85rem", cursor: "pointer" }}
+          style={{ width: "160px", padding: "0.58rem 0.9rem", fontSize: "0.85rem", cursor: "pointer", borderRadius: "999px" }}
         >
           <option value="ALL">All Slots</option>
           {uniqueSlots.map((slot) => (
             <option key={slot} value={slot}>{slot}</option>
           ))}
         </select>
+      </div>
 
-        {/* Tab Filters */}
-        <div style={{ display: "flex", gap: "0.3rem", background: "var(--bg-card)", padding: "0.28rem", borderRadius: "12px", border: "1px solid var(--glass-border)", boxShadow: "var(--glass-shadow)", flexWrap: "wrap" }}>
-          {[
-            { id: "ALL", label: "All", color: "var(--brand-primary)" },
-            { id: "PRESENT", label: "Present", color: "var(--status-success)" },
-            { id: "BREAK", label: "Break", color: "var(--status-warning)" },
-            { id: "ENDED", label: "Ended", color: "var(--status-danger)" },
-            { id: "ABSENT", label: "Absent", color: "var(--text-muted)" },
-          ].map((tab) => {
-            const isActive = statusFilter === tab.id;
-            const statusStyle = STATUS_MAP[tab.id === "PRESENT" ? "SHIFT_STARTED" : tab.id === "BREAK" ? "ON_BREAK" : tab.id === "ENDED" ? "SHIFT_ENDED" : "NOT_STARTED"];
-            const activeColor = tab.id === "ALL" ? "var(--brand-primary-light)" : statusStyle.color;
-            
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setStatusFilter(tab.id as any)}
-                style={{
-                  padding: "0.38rem 0.8rem",
-                  fontSize: "0.75rem",
-                  borderRadius: "9px",
-                  border: isActive ? `1px solid ${tab.id === "ALL" ? "rgba(124, 58, 237, 0.35)" : `${activeColor}40`}` : "1px solid transparent",
-                  cursor: "pointer",
-                  fontFamily: "var(--font-heading)",
-                  fontWeight: isActive ? 800 : 600,
-                  background: isActive ? (tab.id === "ALL" ? "rgba(124, 58, 237, 0.14)" : `${activeColor}18`) : "transparent",
-                  color: isActive ? activeColor : "var(--text-muted)",
-                  transition: "all 0.2s ease",
-                }}
-              >
-                {tab.label} ({counts[tab.id as keyof typeof counts]})
-              </button>
-            );
-          })}
-        </div>
+      {/* ── Status Filter Pills ── */}
+      <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", alignItems: "center", marginTop: "-0.75rem" }}>
+        {[
+          { id: "ALL", label: "All", icon: "👥", activeBg: "linear-gradient(135deg, #6d28d9, #7c3aed)", activeColor: "#ffffff", dotColor: "#7c3aed" },
+          { id: "PRESENT", label: "Present", icon: "✓", activeBg: "rgba(16, 185, 129, 0.14)", activeColor: "var(--status-success)", dotColor: "#10b981" },
+          { id: "BREAK", label: "Break", icon: "☕", activeBg: "rgba(245, 158, 11, 0.14)", activeColor: "var(--status-warning)", dotColor: "#f59e0b" },
+          { id: "ENDED", label: "Ended", icon: "🏁", activeBg: "rgba(244, 63, 94, 0.14)", activeColor: "var(--status-danger)", dotColor: "#f43f5e" },
+          { id: "ABSENT", label: "Absent", icon: "✕", activeBg: "rgba(148, 163, 184, 0.16)", activeColor: "var(--text-main)", dotColor: "#94a3b8" },
+        ].map((tab) => {
+          const isActive = statusFilter === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setStatusFilter(tab.id as any)}
+              style={{
+                padding: "0.42rem 0.9rem",
+                fontSize: "0.78rem",
+                borderRadius: "999px",
+                border: isActive ? (tab.id === "ALL" ? "1px solid transparent" : `1px solid ${tab.dotColor}50`) : "1px solid var(--glass-border)",
+                cursor: "pointer",
+                fontFamily: "var(--font-heading)",
+                fontWeight: 800,
+                background: isActive ? tab.activeBg : "var(--bg-card)",
+                color: isActive ? tab.activeColor : "var(--text-muted)",
+                boxShadow: isActive && tab.id === "ALL" ? "0 4px 12px rgba(109, 40, 217, 0.28)" : "var(--glass-shadow)",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.35rem",
+                transition: "all 0.2s ease",
+              }}
+            >
+              <span style={{ color: isActive ? tab.activeColor : tab.dotColor, fontSize: "0.76rem" }}>{tab.icon}</span>
+              {tab.label} ({counts[tab.id as keyof typeof counts]})
+            </button>
+          );
+        })}
       </div>
 
       {/* ── Correction Saved Confirmation Banner ── */}
@@ -617,28 +650,19 @@ export default function AttendanceHistoryPage() {
 
                 {/* Footer Actions Row */}
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.5rem" }}>
-                  <Link href={`/admin/staff/${item.id}`} style={{
-                    textAlign: "center", padding: "0.48rem",
-                    background: "var(--bg-elevated)",
-                    border: "1px solid var(--glass-border)", borderRadius: "10px",
-                    fontSize: "0.75rem", fontWeight: 700, color: "var(--text-muted)",
-                    display: "block", transition: "all 0.2s"
-                  }}
-                  >
-                    Profile 👤
-                  </Link>
                   <button
                     type="button"
                     onClick={() => openCorrection(item)}
                     style={{
-                      textAlign: "center", padding: "0.48rem",
-                      background: "rgba(124, 58, 237, 0.14)",
-                      border: "1px solid rgba(124, 58, 237, 0.3)", borderRadius: "10px",
-                      fontSize: "0.73rem", fontWeight: 800, color: "var(--brand-primary-light)",
-                      cursor: "pointer", transition: "all 0.2s"
+                      padding: "0.52rem 0.5rem",
+                      background: "linear-gradient(135deg, #6d28d9, #7c3aed)",
+                      border: "none", borderRadius: "999px",
+                      fontSize: "0.74rem", fontWeight: 800, color: "#ffffff",
+                      boxShadow: "0 4px 12px rgba(109, 40, 217, 0.25)",
+                      cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem"
                     }}
                   >
-                    Correct
+                    ✏️ Correct
                   </button>
                   <button
                     type="button"
@@ -666,17 +690,25 @@ export default function AttendanceHistoryPage() {
                       setIsManualModalOpen(true);
                     }}
                     style={{
-                      textAlign: "center", padding: "0.45rem",
-                      background: `linear-gradient(135deg, ${c1}15, ${c2}15)`,
-                      border: `1px solid ${c1}20`, borderRadius: "10px",
-                      fontSize: "0.75rem", fontWeight: 700, color: "var(--brand-primary-light)",
-                      cursor: "pointer", transition: "all 0.2s"
+                      padding: "0.52rem 0.5rem",
+                      background: "var(--bg-elevated)",
+                      border: "1px solid var(--glass-border)", borderRadius: "999px",
+                      fontSize: "0.74rem", fontWeight: 800, color: "var(--brand-primary-light)",
+                      cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem"
                     }}
-                    onMouseEnter={e => { e.currentTarget.style.background = `linear-gradient(135deg, ${c1}25, ${c2}25)`; }}
-                    onMouseLeave={e => { e.currentTarget.style.background = `linear-gradient(135deg, ${c1}15, ${c2}15)`; }}
                   >
-                    Manual Log
+                    🕒 Manual
                   </button>
+                  <Link href={`/admin/staff/${item.id}`} style={{
+                    padding: "0.52rem 0.5rem",
+                    background: "var(--bg-elevated)",
+                    border: "1px solid var(--glass-border)", borderRadius: "999px",
+                    fontSize: "0.74rem", fontWeight: 800, color: "var(--brand-primary-light)",
+                    display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem"
+                  }}
+                  >
+                    👤 Profile
+                  </Link>
                 </div>
 
               </div>

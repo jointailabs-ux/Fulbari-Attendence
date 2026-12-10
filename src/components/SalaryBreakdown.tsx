@@ -81,15 +81,20 @@ const count = (value: number) =>
   Number.isInteger(value) ? String(value) : value.toFixed(2).replace(/\.?0+$/, "");
 
 function Section({
+  step,
   title,
   children,
 }: {
+  step: number;
   title: string;
   children: ReactNode;
 }) {
   return (
     <section className={styles.section}>
-      <h3 className={styles.sectionTitle}>{title}</h3>
+      <div className={styles.sectionHeader}>
+        <span className={styles.stepBadge}>{step}</span>
+        <h3 className={styles.sectionTitle}>{title}</h3>
+      </div>
       {children}
     </section>
   );
@@ -185,49 +190,51 @@ export default function SalaryBreakdown({
 
       <div className={styles.rate}>
         <div>
-          <span className={styles.eyebrow}>Daily pay</span>
+          <span className={styles.eyebrow}>1 · Daily pay rate</span>
           <strong className={styles.rateValue}>{money(dailyWage)} / day</strong>
         </div>
         <p>
-          {money(monthlySalary)} monthly salary ÷ {totalDays} days
-          {!isMonthCompleted && ` · ${daysElapsed} days completed so far`}
+          {money(monthlySalary)} ÷ {totalDays} days
+          {!isMonthCompleted && ` · ${daysElapsed}d elapsed`}
         </p>
       </div>
 
-      <Section title="Pay calculation">
+      <Section step={2} title="Pay calculation">
         <Line
-          label={`Days worked (${count(daysPresent)})`}
+          label={`⚡ Days worked (${count(daysPresent)})`}
           detail={`${count(daysPresent)} × ${money(dailyWage)}`}
           value={`+ ${money(workedGross)}`}
           tone="positive"
         />
         {freeLeaveAmount > 0 && (
           <Line
-            label={`Earned leave used (${count(freeLeavesUsed)} days)`}
+            label={`🎁 Earned leave used (${count(freeLeavesUsed)} days)`}
+            detail={`${count(freeLeavesUsed)} × ${money(dailyWage)}`}
             value={`+ ${money(freeLeaveAmount)}`}
             tone="positive"
           />
         )}
         {unusedLeaveAmount > 0 && (
           <Line
-            label={`Unused leave paid (${count(unusedFreeLeaves)} days)`}
+            label={`🌟 Unused leave paid (${count(unusedFreeLeaves)} days)`}
+            detail={`${count(unusedFreeLeaves)} × ${money(dailyWage)}`}
             value={`+ ${money(unusedLeaveAmount)}`}
             tone="positive"
           />
         )}
         <Line
-          label={`Extra absence (${count(uncoveredAbsences)} days)`}
+          label={`✂️ Extra absence (${count(uncoveredAbsences)} days)`}
           detail="Not covered by earned leave"
           value={absenceCutAmount > 0 ? `− ${money(absenceCutAmount)}` : money(0)}
           tone={absenceCutAmount > 0 ? "negative" : "default"}
         />
         <div className={styles.gross}>
-          <span>Gross pay</span>
+          <span>= Gross pay earned</span>
           <strong>{money(grossEarned)}</strong>
         </div>
       </Section>
 
-      <Section title="Leave and attendance">
+      <Section step={3} title="Leave and attendance">
         <div className={styles.leaveSummary}>
           <strong>{count(freeLeaves)} of 4 days earned</strong>
           <span>
@@ -270,10 +277,10 @@ export default function SalaryBreakdown({
                 return (
                   <div className={styles.detailLine} key={week.weekLabel}>
                     <span>
-                      {week.weekLabel}: {week.daysWorked} of {week.daysInMonth} worked
+                      {week.weekLabel}: <strong>{week.daysWorked} of {week.daysInMonth}</strong> worked
                     </span>
-                    <strong>
-                      {week.earned ? "Earned" : inProgress ? "In progress" : "Not earned"}
+                    <strong className={week.earned ? styles.pillEarned : inProgress ? styles.pillProgress : styles.pillMissed}>
+                      {week.earned ? "✓ Earned" : inProgress ? "⏳ In progress" : "✕ Not earned"}
                     </strong>
                   </div>
                 );
@@ -299,7 +306,7 @@ export default function SalaryBreakdown({
                 return (
                   <div className={styles.detailLine} key={absence.date}>
                     <span>{absentDate(absence.date)} · {reason}</span>
-                    <strong>{count(absence.weight)} counted</strong>
+                    <strong className={styles.pillWeight}>{count(absence.weight)}× counted</strong>
                   </div>
                 );
               })}
@@ -308,8 +315,8 @@ export default function SalaryBreakdown({
         )}
       </Section>
 
-      <Section title="Amount to receive">
-        <Line label="Gross pay" value={money(grossEarned)} />
+      <Section step={4} title="Final payout">
+        <Line label="Gross pay earned" value={money(grossEarned)} />
         {advanceDebt > 0 && (
           <Line
             label="Advance repayment"
@@ -326,10 +333,10 @@ export default function SalaryBreakdown({
           />
         )}
         {advanceDebt === 0 && pfAmount === 0 && (
-          <p className={styles.note}>No deductions this month.</p>
+          <div className={styles.zeroDeduction}>✓ No deductions this month</div>
         )}
-        <div className={styles.final}>
-          <span>{viewer === "staff" ? "You receive" : "Owner pays"}</span>
+        <div className={`${styles.final} violet-banner`}>
+          <span>👛 {viewer === "staff" ? "You receive" : "Owner pays"}</span>
           <strong>{money(netPayable)}</strong>
         </div>
         {remainingAdvance > 0 && (
