@@ -102,6 +102,10 @@ export default function StaffProfilePage() {
 
   const [staff, setStaff] = useState<StaffData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [monthLoading, setMonthLoading] = useState(false);
+  const [selectedMonth, setSelectedMonth] = useState(() =>
+    new Date(Date.now() + 5.5 * 60 * 60 * 1000).toISOString().slice(0, 7)
+  );
   const [tab, setTab] = useState<"audit" | "activity" | "salary" | "leaves" | "overview" | "documents">("audit");
 
   // Activity Tab state
@@ -135,13 +139,14 @@ export default function StaffProfilePage() {
       router.replace("/staff");
       return;
     }
-    fetchData();
+    fetchData(selectedMonth);
     fetchLeaveRequests();
   }, [staffId]);
 
-  const fetchData = async () => {
+  const fetchData = async (targetMonth: string = selectedMonth) => {
+    setMonthLoading(true);
     try {
-      const res = await fetch(`/api/v1/staff-portal/${staffId}`);
+      const res = await fetch(`/api/v1/staff-portal/${staffId}?month=${targetMonth}`);
       if (!res.ok) { router.replace("/staff"); return; }
       const data = await res.json();
       setStaff(data);
@@ -152,7 +157,14 @@ export default function StaffProfilePage() {
       router.replace("/staff");
     } finally {
       setLoading(false);
+      setMonthLoading(false);
     }
+  };
+
+  const handleMonthChange = (nextMonth: string) => {
+    if (!/^\d{4}-\d{2}$/.test(nextMonth)) return;
+    setSelectedMonth(nextMonth);
+    fetchData(nextMonth);
   };
 
   const fetchActivity = async (month: string) => {
@@ -324,96 +336,168 @@ export default function StaffProfilePage() {
       {/* Top Bar */}
       <header style={{
         display: "flex", justifyContent: "space-between", alignItems: "center",
-        padding: "1rem 1.5rem", borderBottom: "1px solid var(--glass-border)",
-        backdropFilter: "blur(20px)",         background: "var(--bg-surface)",
-        position: "sticky", top: 0, zIndex: 10
+        padding: "0.9rem 1.25rem", borderBottom: "1px solid var(--glass-border)",
+        backdropFilter: "blur(20px)", background: "var(--nav-background)",
+        position: "sticky", top: 0, zIndex: 20
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
           <div style={{
-            width: "38px", height: "38px", borderRadius: "10px",
-            background: "var(--glass-hover)",
-            border: "1px solid var(--glass-border)",
+            width: "38px", height: "38px", borderRadius: "50%",
+            background: "linear-gradient(135deg, #6d28d9, #7c3aed)",
             display: "flex", alignItems: "center", justifyContent: "center",
-            fontWeight: 800, fontSize: "0.9rem", color: "var(--brand-primary-light)"
+            fontWeight: 900, fontSize: "0.88rem", color: "#ffffff",
+            boxShadow: "0 4px 12px rgba(109, 40, 217, 0.28)"
           }}>
             {initials(staff.name)}
           </div>
           <div>
-            <p style={{ fontWeight: 800, fontSize: "0.95rem", margin: 0 }}>{staff.name}</p>
-            <p style={{ fontSize: "0.7rem", color: "var(--text-muted)", margin: 0 }}>{staff.slot?.name} · {staff.slot?.outlet?.name}</p>
+            <p style={{ fontWeight: 900, fontSize: "0.95rem", margin: 0, color: "var(--text-main)" }}>{staff.name}</p>
+            <p style={{ fontSize: "0.7rem", color: "var(--text-muted)", margin: 0, fontWeight: 600 }}>{staff.slot?.name} · {staff.slot?.outlet?.name}</p>
           </div>
         </div>
         <button
           onClick={handleLogout}
           style={{
-            background: "rgba(244,63,94,0.08)", border: "1px solid rgba(244,63,94,0.2)",
-            color: "var(--brand-secondary)", padding: "0.4rem 1rem",
-            borderRadius: "10px", cursor: "pointer", fontSize: "0.8rem", fontWeight: 700
+            background: "rgba(244,63,94,0.1)", border: "1px solid rgba(244,63,94,0.24)",
+            color: "var(--status-danger)", padding: "0.42rem 0.95rem",
+            borderRadius: "999px", cursor: "pointer", fontSize: "0.78rem", fontWeight: 800
           }}
         >
           Sign Out
         </button>
       </header>
 
-      <main style={{ maxWidth: "900px", margin: "0 auto", padding: "1.5rem 1rem 4rem" }}>
+      <main style={{ maxWidth: "900px", margin: "0 auto", padding: "1.25rem 1rem 4.5rem" }}>
 
-        {/* Hero Banner (Synced with Owner View) */}
-        <div className="glass animate-slide-up" style={{
-          padding: "2rem", borderRadius: "24px", marginBottom: "1.5rem",
-          background: "var(--bg-card)",
-          border: "1px solid var(--glass-border)",
-          boxShadow: "var(--glass-shadow)"
+        {/* Deep Violet Hero Card (Matching Payroll & Attendance Design) */}
+        <div className="violet-banner animate-slide-up" style={{
+          borderRadius: "24px",
+          marginBottom: "1.25rem",
+          background: "linear-gradient(135deg, #4c1d95 0%, #6d28d9 52%, #7c3aed 100%)",
+          padding: "1.35rem 1.4rem",
+          boxShadow: "0 14px 34px rgba(109, 40, 217, 0.28)",
+          position: "relative",
+          overflow: "hidden",
+          display: "flex",
+          flexDirection: "column",
+          gap: "1rem"
         }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "1.25rem", flexWrap: "wrap" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "1.25rem" }}>
-              <div style={{
-                width: "74px", height: "74px", borderRadius: "20px", flexShrink: 0,
-                background: "var(--glass-hover)",
-                border: "2px solid var(--glass-border-hover)",
-                display: "flex", alignItems: "center", justifyContent: "center",
-                fontWeight: 900, fontSize: "1.8rem", color: "var(--brand-primary-light)",
-                boxShadow: "none"
-              }}>
-                {initials(staff.name)}
-              </div>
-              
-              <div>
-                <h1 style={{ fontSize: "1.85rem", fontWeight: 900, margin: "0 0 0.2rem 0", color: "var(--text-main)" }}>{staff.name}</h1>
-                <p style={{ color: "var(--text-muted)", fontSize: "0.85rem", margin: "0 0 0.6rem 0" }}>
-                  📍 {staff.slot?.outlet?.name} &nbsp;|&nbsp; 🏷️ {staff.slot?.name}
-                </p>
+          <div style={{ position: "absolute", right: "-24px", top: "-28px", width: "150px", height: "150px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", pointerEvents: "none" }} />
+          <div style={{ position: "absolute", left: "-30px", bottom: "-35px", width: "120px", height: "120px", borderRadius: "50%", background: "rgba(255,255,255,0.05)", pointerEvents: "none" }} />
+
+          {/* Top Identity + Month Filter Row */}
+          <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "1rem", flexWrap: "wrap", position: "relative", zIndex: 1 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.95rem" }}>
+              <div style={{ position: "relative", width: "60px", height: "60px", flexShrink: 0 }}>
                 <div style={{
-                  display: "inline-flex", alignItems: "center", gap: "0.5rem",
-                  padding: "0.35rem 0.85rem", borderRadius: "50px",
-                  background: statusInfo.bg, border: `1px solid ${statusInfo.color}33`,
-                  fontSize: "0.8rem", fontWeight: 700, color: statusInfo.color
+                  width: "60px", height: "60px", borderRadius: "50%",
+                  background: "linear-gradient(135deg, #8b5cf6 0%, #5b21b6 100%)",
+                  border: "2.5px solid rgba(255,255,255,0.34)",
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  fontWeight: 900, fontSize: "1.35rem", color: "#ffffff",
+                  boxShadow: "0 8px 18px rgba(0,0,0,0.22)"
+                }}>
+                  {initials(staff.name)}
+                </div>
+                <span style={{
+                  position: "absolute", right: "1px", bottom: "1px",
+                  width: "14px", height: "14px", borderRadius: "50%",
+                  background: statusInfo.color,
+                  border: "2.5px solid #5b21b6"
+                }} />
+              </div>
+
+              <div>
+                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
+                  <h1 style={{ fontSize: "1.4rem", fontWeight: 900, margin: 0, color: "#ffffff", fontFamily: "var(--font-heading)" }}>{staff.name}</h1>
+                  <span style={{ fontSize: "0.68rem", fontWeight: 800, padding: "0.2rem 0.6rem", borderRadius: "999px", background: "rgba(255,255,255,0.94)", color: "#5b21b6" }}>
+                    ★ {staff.slot?.name || "Staff"}
+                  </span>
+                </div>
+                <p style={{ color: "rgba(255,255,255,0.88)", fontSize: "0.8rem", margin: "0.25rem 0 0.45rem 0", fontWeight: 600 }}>
+                  📍 {staff.slot?.outlet?.name}
+                </p>
+                <span style={{
+                  display: "inline-flex", alignItems: "center", gap: "0.35rem",
+                  padding: "0.24rem 0.65rem", borderRadius: "999px",
+                  background: "rgba(255,255,255,0.16)", border: "1px solid rgba(255,255,255,0.28)",
+                  fontSize: "0.72rem", fontWeight: 800, color: "#ffffff"
                 }}>
                   {statusInfo.icon} Today: {statusInfo.label}
-                </div>
+                </span>
               </div>
             </div>
 
-            {/* Monthly Salary & Current Net Payout Box */}
-            <div style={{ textAlign: "right", display: "flex", flexDirection: "column", gap: "0.35rem", minWidth: "190px" }}>
+            {/* Month Filter Pill */}
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "0.3rem" }}>
+              <span style={{ fontSize: "0.62rem", color: "rgba(255,255,255,0.8)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em" }}>Select Month</span>
+              <input
+                type="month"
+                value={selectedMonth}
+                onChange={(e) => handleMonthChange(e.target.value)}
+                style={{
+                  padding: "0.45rem 0.85rem",
+                  borderRadius: "999px",
+                  background: "rgba(255,255,255,0.18)",
+                  border: "1px solid rgba(255,255,255,0.34)",
+                  color: "#ffffff",
+                  fontSize: "0.84rem",
+                  fontWeight: 800,
+                  cursor: "pointer",
+                  outline: "none",
+                  colorScheme: "dark",
+                  fontFamily: "var(--font-body)"
+                }}
+              />
+            </div>
+          </div>
+
+          {/* Simple Quick-Glance Pay Box */}
+          <div style={{
+            position: "relative", zIndex: 1,
+            background: "rgba(255,255,255,0.14)",
+            border: "1px solid rgba(255,255,255,0.24)",
+            borderRadius: "18px",
+            padding: "1rem 1.15rem",
+            display: "flex",
+            flexDirection: "column",
+            gap: "0.8rem"
+          }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem" }}>
               <div>
-                <p style={{ fontSize: "0.72rem", color: "var(--text-muted)", fontWeight: 700, margin: 0, textTransform: "uppercase" }}>MONTHLY BASE SALARY</p>
-                <p style={{ fontSize: "1.45rem", fontWeight: 900, color: "var(--text-main)", margin: "0.1rem 0" }}>₹{staff.monthlySalary.toLocaleString("en-IN")}</p>
+                <p style={{ fontSize: "0.68rem", color: "rgba(255,255,255,0.85)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.07em", margin: 0 }}>
+                  You Receive ({formatMonth(staff.currentMonth.month)})
+                </p>
+                <p style={{ fontSize: "2.05rem", fontWeight: 900, color: "#ffffff", margin: "0.1rem 0 0 0", fontFamily: "monospace", lineHeight: 1.1 }}>
+                  {monthLoading ? "..." : `₹${netPayable.toLocaleString("en-IN")}`}
+                </p>
               </div>
-              <div style={{ background: "var(--glass-hover)", border: "1px solid var(--glass-border)", padding: "0.75rem 1rem", borderRadius: "14px" }}>
-                <p style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.04em", margin: 0 }}>Estimated pay this month</p>
-                <p style={{ fontSize: "1.9rem", fontWeight: 900, color: "var(--status-success)", margin: "0.1rem 0", fontFamily: "monospace" }}>
-                  ₹{netPayable.toLocaleString("en-IN")}
-                </p>
-                <p style={{ fontSize: "0.82rem", color: "var(--text-muted)", margin: 0 }}>
-                  Gross earned (₹{earnedGross.toLocaleString("en-IN")}) − advance repayment (₹{advanceDeducted.toLocaleString("en-IN")})
-                </p>
+              <div style={{ textAlign: "right" }}>
+                <span style={{ fontSize: "0.66rem", color: "rgba(255,255,255,0.8)", fontWeight: 700, textTransform: "uppercase", display: "block" }}>Monthly Salary</span>
+                <span style={{ fontSize: "1.15rem", fontWeight: 900, color: "#ffffff" }}>₹{staff.monthlySalary.toLocaleString("en-IN")}</span>
+              </div>
+            </div>
+
+            {/* 3 Simple Glance Pills */}
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.45rem" }}>
+              <div style={{ background: "rgba(255,255,255,0.14)", borderRadius: "12px", padding: "0.5rem 0.6rem", textAlign: "center" }}>
+                <span style={{ display: "block", fontSize: "0.58rem", color: "rgba(255,255,255,0.82)", fontWeight: 700, textTransform: "uppercase" }}>Worked</span>
+                <strong style={{ fontSize: "0.9rem", color: "#ffffff", fontWeight: 900 }}>{daysPresent} / {totalDays}d</strong>
+              </div>
+              <div style={{ background: "rgba(255,255,255,0.14)", borderRadius: "12px", padding: "0.5rem 0.6rem", textAlign: "center" }}>
+                <span style={{ display: "block", fontSize: "0.58rem", color: "rgba(255,255,255,0.82)", fontWeight: 700, textTransform: "uppercase" }}>Paid Leave</span>
+                <strong style={{ fontSize: "0.9rem", color: "#ffffff", fontWeight: 900 }}>{freeLeaves} / 4</strong>
+              </div>
+              <div style={{ background: "rgba(255,255,255,0.14)", borderRadius: "12px", padding: "0.5rem 0.6rem", textAlign: "center" }}>
+                <span style={{ display: "block", fontSize: "0.58rem", color: "rgba(255,255,255,0.82)", fontWeight: 700, textTransform: "uppercase" }}>Advance Cut</span>
+                <strong style={{ fontSize: "0.9rem", color: advanceDeducted > 0 ? "#fecdd3" : "#a7f3d0", fontWeight: 900 }}>₹{advanceDeducted.toLocaleString("en-IN")}</strong>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Tab Nav */}
-        <div style={{ display: "flex", gap: "0.5rem", marginBottom: "1.5rem", flexWrap: "wrap" }}>
+        {/* Pill Tab Nav */}
+        <div style={{ display: "flex", gap: "0.45rem", marginBottom: "1.25rem", flexWrap: "wrap" }}>
           {[
             { id: "audit", label: "🧾 Pay Breakdown" },
             { id: "activity", label: "📋 Monthly Activity" },
@@ -421,30 +505,43 @@ export default function StaffProfilePage() {
             { id: "leaves", label: "📝 Leaves" },
             { id: "overview", label: "👤 Profile" },
             { id: "documents", label: "📂 Documents" },
-          ].map((t) => (
-            <button
-              key={t.id}
-              onClick={() => setTab(t.id as any)}
-              style={{
-                padding: "0.7rem 1.3rem", borderRadius: "12px",
-                fontWeight: 800, fontSize: "0.9rem", cursor: "pointer",
-                background: tab === t.id ? "var(--glass-hover)" : "transparent",
-                color: tab === t.id ? "var(--brand-primary-light)" : "var(--text-muted)",
-                border: tab === t.id ? "1px solid var(--glass-border-hover)" : "1px solid transparent",
-                transition: "all 0.2s ease",
-              }}
-            >
-              {t.label}
-            </button>
-          ))}
+          ].map((t) => {
+            const isActive = tab === t.id;
+            return (
+              <button
+                key={t.id}
+                onClick={() => setTab(t.id as any)}
+                style={{
+                  padding: "0.52rem 1rem", borderRadius: "999px",
+                  fontWeight: 800, fontSize: "0.8rem", cursor: "pointer",
+                  background: isActive ? "linear-gradient(135deg, #6d28d9, #7c3aed)" : "var(--bg-card)",
+                  color: isActive ? "#ffffff" : "var(--text-muted)",
+                  border: isActive ? "1px solid transparent" : "1px solid var(--glass-border)",
+                  boxShadow: isActive ? "0 4px 12px rgba(109, 40, 217, 0.28)" : "var(--glass-shadow)",
+                  transition: "all 0.2s ease",
+                }}
+              >
+                {t.label}
+              </button>
+            );
+          })}
         </div>
 
         {/* Monthly pay explanation */}
         {tab === "audit" && (
           <div className="animate-slide-up" style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
-            <div className="glass" style={{ padding: "1rem 1.2rem", borderRadius: "16px", border: "1px solid var(--glass-border)" }}>
-              <h2 style={{ fontSize: "1.2rem", fontWeight: 900, color: "var(--text-main)", margin: 0 }}>This month&apos;s pay</h2>
-              <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", margin: "0.25rem 0 0" }}>{formatMonth(staff.currentMonth.month)}</p>
+            <div className="glass" style={{ padding: "0.9rem 1.15rem", borderRadius: "18px", border: "1px solid var(--glass-border)", display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "0.75rem" }}>
+              <div>
+                <h2 style={{ fontSize: "1.1rem", fontWeight: 900, color: "var(--text-main)", margin: 0 }}>How your pay was calculated</h2>
+                <p style={{ fontSize: "0.82rem", color: "var(--text-muted)", margin: "0.15rem 0 0" }}>{formatMonth(staff.currentMonth.month)}</p>
+              </div>
+              <input
+                type="month"
+                className="input-modern"
+                value={selectedMonth}
+                onChange={(e) => handleMonthChange(e.target.value)}
+                style={{ width: "auto", padding: "0.42rem 0.8rem", fontSize: "0.82rem", borderRadius: "999px" }}
+              />
             </div>
             <SalaryBreakdown
               viewer="staff"

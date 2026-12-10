@@ -454,6 +454,196 @@ function ActivityModal({ staffId, staffName, month, onClose }: { staffId: string
   );
 }
 
+function PayrollAttendanceModal({
+  staff,
+  month,
+  onClose,
+  onSaved,
+}: {
+  staff: { staffId: string; name: string };
+  month: string;
+  onClose: () => void;
+  onSaved: () => Promise<boolean>;
+}) {
+  const todayIso = new Date(Date.now() + 5.5 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const defaultDate = todayIso.startsWith(month) ? todayIso : `${month}-01`;
+
+  const [date, setDate] = useState(defaultDate);
+  const [dateLoading, setDateLoading] = useState(false);
+  const [currentStatus, setCurrentStatus] = useState<"PRESENT" | "HALF_DAY" | "ABSENT">("ABSENT");
+  const [hasAdjustment, setHasAdjustment] = useState(false);
+  const [status, setStatus] = useState<"PRESENT" | "HALF_DAY" | "ABSENT">("PRESENT");
+  const [reason, setReason] = useState("");
+  const [adminPin, setAdminPin] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+    setDateLoading(true);
+    fetch(`/api/v1/admin/attendance?date=${date}`)
+      .then(res => (res.ok ? res.json() : null))
+      .then(data => {
+        if (!active || !data) return;
+        const match = (data.roster || []).find((r: any) => r.id === staff.staffId);
+        if (match) {
+          const effective = (match.adjustment?.status || match.presenceStatus || "ABSENT") as "PRESENT" | "HALF_DAY" | "ABSENT";
+          setCurrentStatus(effective);
+          setStatus(effective);
+          setHasAdjustment(Boolean(match.adjustment));
+          setReason(match.adjustment?.reason || "");
+        } else {
+          setCurrentStatus("ABSENT");
+          setStatus("PRESENT");
+          setHasAdjustment(false);
+          setReason("");
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (active) setDateLoading(false);
+      });
+    return () => { active = false; };
+  }, [date, staff.staffId]);
+
+  const save = async (targetStatus: "PRESENT" | "HALF_DAY" | "ABSENT" | "AUTO") => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+      setError("Choose a valid attendance date.");
+      return;
+    }
+    if (date > todayIso) {
+      setError("Future attendance cannot be corrected.");
+      return;
+    }
+    if (!/^\d{6}$/.test(adminPin)) {
+      setError("Enter the 6-digit Admin PIN.");
+      return;
+    }
+    setSubmitting(true);
+    setError("");
+    try {
+      const res = await fetch("/api/v1/admin/attendance", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          staffId: staff.staffId,
+          date,
+          status: targetStatus,
+          reason: targetStatus === "AUTO" ? null : reason,
+          adminPin,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Failed to update attendance.");
+        return;
+      }
+      await onSaved();
+      onClose();
+    } catch {
+      setError("Network error. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="glass modal-content animate-slide-up" onClick={e => e.stopPropagation()} style={{ maxWidth: "440px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+          <h2 className="text-gradient" style={{ fontSize: "1.4rem", margin: 0 }}>Manual Attendance</h2>
+          <button type="button" onClick={onClose} className="modal-close" aria-label="Close">&times;</button>
+        </div>
+        <p style={{ color: "var(--text-main)", fontWeight: 800, margin: "0 0 0.75rem" }}>{staff.name}</p>
+
+        <label style={{ display: "block", marginBottom: "0.35rem", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-muted)" }}>
+          Date
+        </label>
+        <input
+          type="date"
+          className="input-modern"
+          max={todayIso}
+          value={date}
+          onChange={e => setDate(e.target.value)}
+          style={{ width: "100%", marginBottom: "0.55rem" }}
+        />
+        <p style={{ color: "var(--text-muted)", fontSize: "0.78rem", margin: "0 0 0.9rem" }}>
+          {dateLoading
+            ? `Checking ${date} status...`
+            : `Current status: ${currentStatus === "PRESENT" ? "Present" : currentStatus === "HALF_DAY" ? "Half Day" : "Absent"}${hasAdjustment ? " (manual)" : ""}`}
+        </p>
+
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "0.5rem", marginBottom: "0.95rem" }}>
+          {([
+            { id: "PRESENT", label: "✓ Present", color: "#10b981", bg: "rgba(16,185,129,0.12)" },
+            { id: "HALF_DAY", label: "🌓 Half Day", color: "#f59e0b", bg: "rgba(245,158,11,0.14)" },
+            { id: "ABSENT", label: "✕ Absent", color: "#f43f5e", bg: "rgba(244,63,94,0.12)" },
+          ] as const).map(opt => (
+            <button
+              key={opt.id}
+              type="button"
+              onClick={() => setStatus(opt.id)}
+              style={{
+                padding: "0.7rem 0.4rem",
+                borderRadius: "10px",
+                border: `1px solid ${status === opt.id ? opt.color : "var(--glass-border)"}`,
+                background: status === opt.id ? opt.bg : "transparent",
+                color: status === opt.id ? opt.color : "var(--text-muted)",
+                fontWeight: 800,
+                fontSize: "0.78rem",
+                cursor: "pointer",
+              }}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+
+        <label style={{ display: "block", marginBottom: "0.35rem", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-muted)" }}>
+          Note (optional)
+        </label>
+        <textarea
+          className="input-modern"
+          maxLength={250}
+          rows={2}
+          value={reason}
+          onChange={e => setReason(e.target.value)}
+          placeholder="Reason for manual attendance"
+          style={{ width: "100%", resize: "vertical", marginBottom: "0.75rem" }}
+        />
+
+        <label style={{ display: "block", marginBottom: "0.35rem", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-muted)" }}>
+          Admin PIN
+        </label>
+        <input
+          type="password"
+          className="input-modern"
+          inputMode="numeric"
+          maxLength={6}
+          value={adminPin}
+          onChange={e => setAdminPin(e.target.value.replace(/\D/g, "").slice(0, 6))}
+          placeholder="Enter your 6-digit PIN"
+          style={{ width: "100%", marginBottom: "0.75rem" }}
+        />
+
+        {error && <p role="alert" style={{ color: "var(--status-danger)", fontSize: "0.8rem", margin: "0 0 0.75rem" }}>{error}</p>}
+
+        <div style={{ display: "flex", gap: "0.6rem" }}>
+          <button type="button" className="btn-modern btn-primary" style={{ flex: 1 }} disabled={submitting || dateLoading} onClick={() => save(status)}>
+            {submitting ? "Saving..." : "Save & Recalculate"}
+          </button>
+          {hasAdjustment && (
+            <button type="button" className="btn-modern btn-secondary" style={{ flex: 1 }} disabled={submitting || dateLoading} onClick={() => save("AUTO")}>
+              Restore Automatic
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // ─── Main Page ────────────────────────────────────────────────────────────────
 export default function PayrollCalculationPage() {
   const [month, setMonth] = useState(new Date().toISOString().slice(0, 7));
@@ -466,6 +656,7 @@ export default function PayrollCalculationPage() {
   const [auditModal, setAuditModal] = useState<any | null>(null);
   const [activityModal, setActivityModal] = useState<{ id: string; name: string } | null>(null);
   const [leaveBalanceTarget, setLeaveBalanceTarget] = useState<LeaveBalanceTarget | null>(null);
+  const [attendanceModal, setAttendanceModal] = useState<{ staffId: string; name: string } | null>(null);
 
   const fetchData = async (): Promise<boolean> => {
     setLoading(true);
@@ -967,6 +1158,12 @@ export default function PayrollCalculationPage() {
                           style={{ padding: "0.45rem 0.9rem", background: "var(--bg-elevated)", border: "1px solid var(--glass-border)", borderRadius: "999px", cursor: "pointer", fontSize: "0.74rem", fontWeight: 800, color: "var(--brand-primary-light)", display: "inline-flex", alignItems: "center", gap: "0.35rem" }}
                         >📊 Monthly Activity</button>
 
+                        <button
+                          type="button"
+                          onClick={() => setAttendanceModal({ staffId: r.staffId, name: r.name })}
+                          style={{ padding: "0.45rem 0.9rem", background: "rgba(124, 58, 237, 0.12)", border: "1px solid rgba(124, 58, 237, 0.28)", borderRadius: "999px", cursor: "pointer", fontSize: "0.74rem", fontWeight: 800, color: "var(--brand-primary-light)", display: "inline-flex", alignItems: "center", gap: "0.35rem" }}
+                        >✏️ Manual Attendance</button>
+
                         <Link href={`/admin/staff/${r.staffId}`}
                           style={{ marginLeft: "auto", padding: "0.45rem 0.95rem", background: "var(--bg-elevated)", border: "1px solid var(--glass-border)", borderRadius: "999px", fontSize: "0.74rem", fontWeight: 800, color: "var(--brand-primary-light)", display: "inline-flex", alignItems: "center", gap: "0.35rem" }}
                         >👤 View Profile →</Link>
@@ -1042,6 +1239,14 @@ export default function PayrollCalculationPage() {
           staff={leaveBalanceTarget}
           month={month}
           onClose={() => setLeaveBalanceTarget(null)}
+          onSaved={fetchData}
+        />
+      )}
+      {attendanceModal && (
+        <PayrollAttendanceModal
+          staff={attendanceModal}
+          month={month}
+          onClose={() => setAttendanceModal(null)}
           onSaved={fetchData}
         />
       )}

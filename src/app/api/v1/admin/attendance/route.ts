@@ -291,8 +291,8 @@ export async function PATCH(req: Request) {
       return NextResponse.json({ error: "staffId and date are required" }, { status: 400 });
     }
 
-    if (status !== "PRESENT" && status !== "ABSENT" && status !== "AUTO") {
-      return NextResponse.json({ error: "Choose Present, Absent, or restore automatic attendance" }, { status: 400 });
+    if (status !== "PRESENT" && status !== "HALF_DAY" && status !== "ABSENT" && status !== "AUTO") {
+      return NextResponse.json({ error: "Choose Present, Half Day, Absent, or restore automatic attendance" }, { status: 400 });
     }
 
     const dateMatch = /^(\d{4})-(\d{2})-(\d{2})$/.exec(date);

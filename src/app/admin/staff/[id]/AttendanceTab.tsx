@@ -110,12 +110,77 @@ export default function AttendanceTab({ staffId }: { staffId: string }) {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'PRESENT': return 'var(--brand-accent)';
-      case 'FULL_LEAVE': return 'var(--brand-secondary)';
-      case 'HALF_LEAVE': return '#f59e0b';
-      case 'IN_PROGRESS': return 'var(--brand-primary-light)';
+      case 'PRESENT': return '#059669';
+      case 'FULL_LEAVE': return '#e11d48';
+      case 'HALF_LEAVE':
+      case 'HALF_DAY': return '#d97706';
+      case 'IN_PROGRESS': return '#6d28d9';
       default: return 'var(--glass-border)';
     }
+  };
+
+  const getCellStyle = (status?: string, isOccasion?: boolean, isWeekend?: boolean) => {
+    if (status === 'PRESENT') {
+      return {
+        background: 'linear-gradient(135deg, #059669 0%, #10b981 100%)',
+        color: '#ffffff',
+        border: 'none',
+        boxShadow: '0 4px 12px rgba(5, 150, 105, 0.28)',
+        isSolidDark: true,
+      };
+    }
+    if (status === 'IN_PROGRESS') {
+      return {
+        background: 'linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%)',
+        color: '#ffffff',
+        border: 'none',
+        boxShadow: '0 4px 12px rgba(109, 40, 217, 0.3)',
+        isSolidDark: true,
+      };
+    }
+    if (status === 'HALF_LEAVE' || status === 'HALF_DAY') {
+      return {
+        background: 'linear-gradient(135deg, #d97706 0%, #f59e0b 100%)',
+        color: '#ffffff',
+        border: 'none',
+        boxShadow: '0 4px 12px rgba(217, 119, 6, 0.28)',
+        isSolidDark: true,
+      };
+    }
+    if (status === 'FULL_LEAVE') {
+      return {
+        background: 'linear-gradient(135deg, #be123c 0%, #e11d48 100%)',
+        color: '#ffffff',
+        border: 'none',
+        boxShadow: '0 4px 12px rgba(225, 29, 72, 0.28)',
+        isSolidDark: true,
+      };
+    }
+    if (isOccasion) {
+      return {
+        background: 'linear-gradient(135deg, #d97706 0%, #fbbf24 100%)',
+        color: '#ffffff',
+        border: 'none',
+        boxShadow: '0 4px 12px rgba(217, 119, 6, 0.24)',
+        isSolidDark: true,
+      };
+    }
+    if (isWeekend) {
+      return {
+        background: '#fda4af',
+        color: '#881337',
+        border: 'none',
+        boxShadow: 'none',
+        isSolidDark: false,
+      };
+    }
+    return {
+      background: 'var(--bg-elevated)',
+      color: 'var(--text-main)',
+      border: '1px solid var(--glass-border)',
+      boxShadow: 'none',
+      isSolidDark: false,
+    };
   };
 
   return (
@@ -207,6 +272,7 @@ export default function AttendanceTab({ staffId }: { staffId: string }) {
           const dow = i % 7;
           const isWeekend = dow === 0 || dow === 6;
           const isOccasion = day?.data?.isOccasion;
+          const cellStyle = day ? getCellStyle(day.data?.status, isOccasion, isWeekend) : null;
 
           return (
             <div 
@@ -214,57 +280,45 @@ export default function AttendanceTab({ staffId }: { staffId: string }) {
               onClick={() => { if(day) { setSelectedDate({ ...day, dow, isWeekend, isOccasion }); setIsLeaveModalOpen(true); } }}
               style={{ 
                 aspectRatio: '1', 
-                border: isOccasion ? '1.5px solid #fbbf24' : isWeekend ? '1px solid rgba(244,63,94,0.25)' : '1px solid var(--glass-border)', 
+                border: cellStyle?.border || 'none',
                 borderRadius: '16px', 
                 padding: '0.65rem',
                 cursor: day ? 'pointer' : 'default',
-                background: day?.data?.status ? `${getStatusColor(day.data.status)}10` : isOccasion ? 'rgba(251,191,36,0.06)' : isWeekend ? 'rgba(244,63,94,0.02)' : 'rgba(255,255,255,0.01)',
-                borderColor: day?.data?.status ? getStatusColor(day.data.status) : isOccasion ? '#fbbf24' : isWeekend ? 'rgba(244,63,94,0.25)' : 'var(--glass-border)',
+                background: cellStyle?.background || 'transparent',
+                boxShadow: cellStyle?.boxShadow || 'none',
                 position: 'relative',
-                transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
+                transition: 'all 0.25s cubic-bezier(0.4, 0, 0.2, 1)',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
                 fontSize: '1rem',
                 fontWeight: '800',
-                color: day?.data?.status ? 'var(--text-main)' : isOccasion ? '#fbbf24' : isWeekend ? '#fb7185' : 'var(--text-muted)',
+                color: cellStyle?.color || 'transparent',
                 opacity: day ? 1 : 0
               }}
-              className={`staff-cal-cell ${day ? "glass-hover" : ""}`}
+              className={`staff-cal-cell ${cellStyle?.isSolidDark ? "violet-banner" : ""} ${day ? "glass-hover" : ""}`}
             >
               <span>{day?.day}</span>
               
               {isOccasion && (
-                <span style={{ fontSize: '0.55rem', fontWeight: 900, color: '#fbbf24', marginTop: '0.1rem' }}>⭐ 1.5x</span>
+                <span style={{ fontSize: '0.55rem', fontWeight: 900, color: cellStyle?.isSolidDark ? '#ffffff' : '#d97706', marginTop: '0.1rem' }}>⭐ 1.5x</span>
               )}
               {!isOccasion && isWeekend && day && (
-                <span style={{ fontSize: '0.5rem', fontWeight: 800, color: '#fb7185', marginTop: '0.1rem' }}>1.5x</span>
-              )}
-
-              {day?.data?.status && (
-                <div style={{ 
-                  position: 'absolute', 
-                  bottom: '0.4rem', 
-                  width: '6px', 
-                  height: '6px', 
-                  borderRadius: '50%', 
-                  background: getStatusColor(day.data.status),
-                  boxShadow: `0 0 8px ${getStatusColor(day.data.status)}`
-                }} />
+                <span style={{ fontSize: '0.52rem', fontWeight: 900, color: cellStyle?.isSolidDark ? 'rgba(255,255,255,0.9)' : '#881337', marginTop: '0.1rem' }}>1.5x</span>
               )}
             </div>
           );
         })}
       </div>
 
-      <div style={{ marginTop: '2.5rem', display: 'flex', gap: '1.5rem', fontSize: '0.75rem', fontWeight: '700', color: 'var(--text-muted)', justifyContent: 'center', flexWrap: 'wrap' }}>
-        <LegendItem color="var(--brand-accent)" label="DEPLOYED" />
-        <LegendItem color="#f59e0b" label="PARTIAL LEAVE" />
-        <LegendItem color="var(--brand-secondary)" label="ABSENT" />
-        <LegendItem color="var(--brand-primary-light)" label="IN PROGRESS" />
-        <LegendItem color="#fbbf24" label="⭐ OCCASION DAY (1.5x)" />
-        <LegendItem color="#fb7185" label="🏖️ WEEKEND (1.5x)" />
+      <div style={{ marginTop: '2.5rem', display: 'flex', gap: '1.25rem', fontSize: '0.75rem', fontWeight: '700', color: 'var(--text-muted)', justifyContent: 'center', flexWrap: 'wrap' }}>
+        <LegendItem color="#059669" label="DEPLOYED" />
+        <LegendItem color="#d97706" label="PARTIAL LEAVE" />
+        <LegendItem color="#e11d48" label="ABSENT" />
+        <LegendItem color="#6d28d9" label="IN PROGRESS" />
+        <LegendItem color="#f59e0b" label="⭐ OCCASION DAY (1.5x)" />
+        <LegendItem color="#fda4af" label="🏖️ WEEKEND (1.5x)" />
       </div>
 
       {/* Date Detail / Leave Modal */}

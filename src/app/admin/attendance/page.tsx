@@ -9,12 +9,13 @@ interface RosterItem {
   slotName: string;
   location: string;
   state: "NOT_STARTED" | "SHIFT_STARTED" | "ON_BREAK" | "SHIFT_ENDED";
-  presenceStatus: "PRESENT" | "ABSENT";
-  adjustment: { status: "PRESENT" | "ABSENT"; reason: string | null; updatedAt: string } | null;
+  presenceStatus: "PRESENT" | "HALF_DAY" | "ABSENT";
+  adjustment: { status: "PRESENT" | "HALF_DAY" | "ABSENT"; reason: string | null; updatedAt: string } | null;
   startTime: string | null;
   endTime: string | null;
   breakTimeStr?: string;
   workTimeStr?: string;
+  breaks?: Array<{ id: string; startTime: string; endTime: string | null }>;
 }
 
 const GRAD_PALETTES = [
@@ -85,12 +86,13 @@ export default function AttendanceHistoryPage() {
   const [correctionDate, setCorrectionDate] = useState("");
   const [correctionDayItem, setCorrectionDayItem] = useState<RosterItem | null>(null);
   const [correctionDateLoading, setCorrectionDateLoading] = useState(false);
-  const [correctionStatus, setCorrectionStatus] = useState<"PRESENT" | "ABSENT">("PRESENT");
+  const [correctionStatus, setCorrectionStatus] = useState<"PRESENT" | "HALF_DAY" | "ABSENT">("PRESENT");
   const [correctionReason, setCorrectionReason] = useState("");
   const [correctionAdminPin, setCorrectionAdminPin] = useState("");
   const [correctionSubmitting, setCorrectionSubmitting] = useState(false);
   const [correctionError, setCorrectionError] = useState("");
   const [correctionToast, setCorrectionToast] = useState<{ message: string; date: string } | null>(null);
+  const [activityModal, setActivityModal] = useState<RosterItem | null>(null);
   const [todayStr, setTodayStr] = useState("");
   const correctionFetchSeq = React.useRef(0);
 
@@ -218,7 +220,7 @@ export default function AttendanceHistoryPage() {
     }
   };
 
-  const saveCorrection = async (status: "PRESENT" | "ABSENT" | "AUTO") => {
+  const saveCorrection = async (status: "PRESENT" | "HALF_DAY" | "ABSENT" | "AUTO") => {
     if (!correctionTarget) return;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(correctionDate)) {
       setCorrectionError("Choose a valid attendance date.");
@@ -255,7 +257,7 @@ export default function AttendanceHistoryPage() {
       }
       closeCorrection();
       const statusLabel =
-        status === "PRESENT" ? "Present" : status === "ABSENT" ? "Absent" : "Automatic";
+        status === "PRESENT" ? "Present" : status === "HALF_DAY" ? "Half Day" : status === "ABSENT" ? "Absent" : "Automatic";
       const payrollNote = data.payroll
         ? ` · ${data.payroll.monthYear} recalculated: ${data.payroll.daysPresent} present days, ${data.payroll.freeLeaves} earned leaves, Net ₹${Number(data.payroll.netPayable).toLocaleString("en-IN")}`
         : "";
@@ -558,7 +560,9 @@ export default function AttendanceHistoryPage() {
             const badge = item.adjustment
               ? item.adjustment.status === "PRESENT"
                 ? { label: "Present (manual)", color: "#10b981", bg: "rgba(16, 185, 129, 0.1)", icon: "✓" }
-                : { label: "Absent (manual)", color: "#94a3b8", bg: "rgba(148, 163, 184, 0.08)", icon: "✕" }
+                : item.adjustment.status === "HALF_DAY"
+                  ? { label: "Half Day (manual)", color: "#f59e0b", bg: "rgba(245, 158, 11, 0.14)", icon: "🌓" }
+                  : { label: "Absent (manual)", color: "#94a3b8", bg: "rgba(148, 163, 184, 0.08)", icon: "✕" }
               : STATUS_MAP[item.state] || STATUS_MAP.NOT_STARTED;
 
             return (
@@ -649,62 +653,46 @@ export default function AttendanceHistoryPage() {
                 </div>
 
                 {/* Footer Actions Row */}
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.5rem" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "1.35fr 1fr 1fr", gap: "0.45rem" }}>
                   <button
                     type="button"
                     onClick={() => openCorrection(item)}
                     style={{
-                      padding: "0.52rem 0.5rem",
+                      padding: "0.52rem 0.45rem",
                       background: "linear-gradient(135deg, #6d28d9, #7c3aed)",
                       border: "none", borderRadius: "999px",
-                      fontSize: "0.74rem", fontWeight: 800, color: "#ffffff",
+                      fontSize: "0.7rem", fontWeight: 800, color: "#ffffff",
                       boxShadow: "0 4px 12px rgba(109, 40, 217, 0.25)",
-                      cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem"
+                      cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.28rem",
+                      whiteSpace: "nowrap"
                     }}
                   >
-                    ✏️ Correct
+                    ✏️ Manual Attendance
                   </button>
                   <button
                     type="button"
-                    onClick={() => {
-                      let startHHMM = "08:00";
-                      let endHHMM = "";
-                      
-                      if (item.startTime) {
-                        const d = new Date(item.startTime);
-                        const local = new Date(d.getTime() + 5.5 * 60 * 60 * 1000);
-                        startHHMM = local.toISOString().slice(11, 16);
-                      }
-                      if (item.endTime) {
-                        const d = new Date(item.endTime);
-                        const local = new Date(d.getTime() + 5.5 * 60 * 60 * 1000);
-                        endHHMM = local.toISOString().slice(11, 16);
-                      }
-                      
-                      setManualForm({
-                        staffId: item.id,
-                        date: selectedDate,
-                        startTime: startHHMM,
-                        endTime: endHHMM,
-                      });
-                      setIsManualModalOpen(true);
-                    }}
+                    disabled={!(item.state !== "NOT_STARTED" && !!item.startTime)}
+                    onClick={() => item.state !== "NOT_STARTED" && !!item.startTime && setActivityModal(item)}
+                    title={item.state !== "NOT_STARTED" && !!item.startTime ? "View clock-in & break timeline" : "No activity recorded"}
                     style={{
-                      padding: "0.52rem 0.5rem",
+                      padding: "0.52rem 0.45rem",
                       background: "var(--bg-elevated)",
                       border: "1px solid var(--glass-border)", borderRadius: "999px",
-                      fontSize: "0.74rem", fontWeight: 800, color: "var(--brand-primary-light)",
-                      cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem"
+                      fontSize: "0.72rem", fontWeight: 800,
+                      color: item.state !== "NOT_STARTED" && !!item.startTime ? "var(--brand-primary-light)" : "var(--text-muted)",
+                      cursor: item.state !== "NOT_STARTED" && !!item.startTime ? "pointer" : "not-allowed",
+                      opacity: item.state !== "NOT_STARTED" && !!item.startTime ? 1 : 0.5,
+                      display: "flex", alignItems: "center", justifyContent: "center", gap: "0.28rem"
                     }}
                   >
-                    🕒 Manual
+                    📋 Activity
                   </button>
                   <Link href={`/admin/staff/${item.id}`} style={{
-                    padding: "0.52rem 0.5rem",
+                    padding: "0.52rem 0.45rem",
                     background: "var(--bg-elevated)",
                     border: "1px solid var(--glass-border)", borderRadius: "999px",
-                    fontSize: "0.74rem", fontWeight: 800, color: "var(--brand-primary-light)",
-                    display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem"
+                    fontSize: "0.72rem", fontWeight: 800, color: "var(--brand-primary-light)",
+                    display: "flex", alignItems: "center", justifyContent: "center", gap: "0.28rem"
                   }}
                   >
                     👤 Profile
@@ -819,27 +807,36 @@ export default function AttendanceHistoryPage() {
               {correctionDateLoading
                 ? `Checking ${correctionDate} status...`
                 : `Status on ${correctionDate}: ${
-                    (correctionDayItem?.presenceStatus ?? "ABSENT") === "PRESENT" ? "Present" : "Absent"
+                    correctionDayItem?.presenceStatus === "PRESENT"
+                      ? "Present"
+                      : correctionDayItem?.presenceStatus === "HALF_DAY"
+                        ? "Half Day"
+                        : "Absent"
                   }${correctionDayItem?.adjustment ? " (corrected manually)" : ""}`}
             </p>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.6rem", marginBottom: "1rem" }}>
-              {(["PRESENT", "ABSENT"] as const).map(status => (
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "0.5rem", marginBottom: "1rem" }}>
+              {([
+                { id: "PRESENT", label: "✓ Present", color: "#10b981", bg: "rgba(16,185,129,0.12)" },
+                { id: "HALF_DAY", label: "🌓 Half Day", color: "#f59e0b", bg: "rgba(245,158,11,0.14)" },
+                { id: "ABSENT", label: "✕ Absent", color: "#f43f5e", bg: "rgba(244,63,94,0.12)" },
+              ] as const).map(opt => (
                 <button
-                  key={status}
+                  key={opt.id}
                   type="button"
-                  aria-pressed={correctionStatus === status}
-                  onClick={() => setCorrectionStatus(status)}
+                  aria-pressed={correctionStatus === opt.id}
+                  onClick={() => setCorrectionStatus(opt.id)}
                   style={{
-                    padding: "0.75rem",
+                    padding: "0.7rem 0.4rem",
                     borderRadius: "10px",
-                    border: `1px solid ${correctionStatus === status ? (status === "PRESENT" ? "#10b981" : "#f43f5e") : "var(--glass-border)"}`,
-                    background: correctionStatus === status ? (status === "PRESENT" ? "rgba(16,185,129,0.12)" : "rgba(244,63,94,0.12)") : "transparent",
-                    color: correctionStatus === status ? (status === "PRESENT" ? "#10b981" : "#fb7185") : "var(--text-muted)",
+                    border: `1px solid ${correctionStatus === opt.id ? opt.color : "var(--glass-border)"}`,
+                    background: correctionStatus === opt.id ? opt.bg : "transparent",
+                    color: correctionStatus === opt.id ? opt.color : "var(--text-muted)",
                     fontWeight: 800,
+                    fontSize: "0.8rem",
                     cursor: "pointer",
                   }}
                 >
-                  Mark {status === "PRESENT" ? "Present" : "Absent"}
+                  {opt.label}
                 </button>
               ))}
             </div>
@@ -900,6 +897,110 @@ export default function AttendanceHistoryPage() {
           </div>
         </div>
       )}
+
+      {/* ── Daily Activity Timeline Modal ── */}
+      {activityModal && (() => {
+        const staff = activityModal;
+        const fmtTime = (iso: string) =>
+          new Date(iso).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" });
+        const breaksList = staff.breaks || [];
+        let workHoursDisplay = staff.workTimeStr ? staff.workTimeStr.replace(" hrs", "") : "--";
+        if (staff.startTime && workHoursDisplay === "--") {
+          const start = new Date(staff.startTime).getTime();
+          const end = staff.endTime ? new Date(staff.endTime).getTime() : Date.now();
+          let brkMs = 0;
+          breaksList.forEach(b => { brkMs += (b.endTime ? new Date(b.endTime).getTime() : Date.now()) - new Date(b.startTime).getTime(); });
+          workHoursDisplay = (Math.max(0, end - start - brkMs) / 3600000).toFixed(2);
+        }
+        const dateLabel = (() => {
+          if (!selectedDate) return "Today";
+          const [y, m, d] = selectedDate.split("-");
+          return new Date(parseInt(y), parseInt(m) - 1, parseInt(d)).toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        })();
+        const EV_STYLE: Record<string, { dot: string; bg: string; text: string; border: string }> = {
+          SHIFT_START: { dot: "#10b981", bg: "rgba(16,185,129,0.12)", text: "var(--status-success)", border: "rgba(16,185,129,0.28)" },
+          BREAK_START: { dot: "#f59e0b", bg: "rgba(245,158,11,0.12)", text: "var(--status-warning)", border: "rgba(245,158,11,0.28)" },
+          BREAK_END:   { dot: "#0891b2", bg: "rgba(8,145,178,0.12)",  text: "var(--status-info)",    border: "rgba(8,145,178,0.28)"  },
+          SHIFT_END:   { dot: "#f43f5e", bg: "rgba(244,63,94,0.12)",  text: "var(--status-danger)",  border: "rgba(244,63,94,0.28)"  },
+        };
+        const events: Array<{ type: string; time: string; label: string }> = [];
+        if (staff.startTime) events.push({ type: "SHIFT_START", time: staff.startTime, label: "Clocked In" });
+        breaksList.forEach((b, i) => {
+          events.push({ type: "BREAK_START", time: b.startTime, label: `Break ${i + 1} Started` });
+          if (b.endTime) events.push({ type: "BREAK_END", time: b.endTime, label: `Break ${i + 1} Ended` });
+        });
+        if (staff.endTime) events.push({ type: "SHIFT_END", time: staff.endTime, label: "Clocked Out" });
+        events.sort((a, b) => new Date(a.time).getTime() - new Date(b.time).getTime());
+
+        return (
+          <div className="modal-overlay" onClick={() => setActivityModal(null)}>
+            <div
+              style={{ background: "var(--surface-overlay)", border: "1px solid var(--glass-border)", borderRadius: "24px", width: "100%", maxWidth: "410px", maxHeight: "88vh", display: "flex", flexDirection: "column", boxShadow: "0 24px 64px rgba(15, 10, 30, 0.35)", overflow: "hidden" }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="violet-banner" style={{ padding: "1.2rem 1.35rem", background: "linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%)", flexShrink: 0 }}>
+                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+                    <div style={{ width: "42px", height: "42px", borderRadius: "12px", background: "rgba(255,255,255,0.18)", border: "1px solid rgba(255,255,255,0.28)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.25rem" }}>📋</div>
+                    <div>
+                      <p style={{ fontSize: "0.66rem", color: "rgba(255,255,255,0.85)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", margin: 0 }}>Daily Activity</p>
+                      <h3 style={{ fontSize: "1.1rem", fontWeight: 900, margin: 0, color: "#ffffff" }}>{staff.name}</h3>
+                    </div>
+                  </div>
+                  <button onClick={() => setActivityModal(null)} style={{ width: "30px", height: "30px", borderRadius: "50%", border: "1px solid rgba(255,255,255,0.28)", background: "rgba(255,255,255,0.16)", color: "#ffffff", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800 }}>✕</button>
+                </div>
+                <p style={{ fontSize: "0.74rem", color: "rgba(255,255,255,0.86)", margin: "0.6rem 0 0 0", fontWeight: 600 }}>📅 {dateLabel}</p>
+              </div>
+
+              <div style={{ flex: 1, overflowY: "auto", padding: "1.1rem 1.35rem" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "0.5rem", marginBottom: "1.2rem" }}>
+                  {[
+                    { value: `${workHoursDisplay} hrs`, label: "WORK HOURS", color: "var(--status-success)" },
+                    { value: staff.breakTimeStr || "--", label: "BREAK TIME", color: "var(--status-warning)" },
+                    { value: String(breaksList.length), label: "BREAKS", color: "var(--brand-primary-light)" },
+                  ].map(s => (
+                    <div key={s.label} style={{ background: "var(--bg-elevated)", border: "1px solid var(--glass-border)", borderRadius: "14px", padding: "0.75rem 0.35rem", textAlign: "center" }}>
+                      <p style={{ fontSize: "0.95rem", fontWeight: 900, color: s.color, margin: "0 0 0.15rem 0", fontFamily: "monospace" }}>{s.value}</p>
+                      <p style={{ fontSize: "0.56rem", color: "var(--text-muted)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.05em", margin: 0 }}>{s.label}</p>
+                    </div>
+                  ))}
+                </div>
+
+                <p style={{ fontSize: "0.66rem", color: "var(--text-muted)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.75rem" }}>Clock-In & Break Timeline</p>
+                <div style={{ display: "flex", flexDirection: "column" }}>
+                  {events.map((ev, idx) => {
+                    const s = EV_STYLE[ev.type] || EV_STYLE.SHIFT_START;
+                    const isLast = idx === events.length - 1;
+                    return (
+                      <div key={idx} style={{ display: "flex", gap: "0.6rem" }}>
+                        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: "20px", flexShrink: 0 }}>
+                          <div style={{ width: "16px", height: "16px", borderRadius: "50%", background: s.dot, boxShadow: `0 0 8px ${s.dot}66`, marginTop: "7px", flexShrink: 0 }} />
+                          {!isLast && <div style={{ width: "2px", flex: 1, minHeight: "14px", background: "var(--glass-border)", margin: "3px 0" }} />}
+                        </div>
+                        <div style={{ flex: 1, paddingBottom: isLast ? "0" : "0.55rem" }}>
+                          <div style={{ background: s.bg, border: `1px solid ${s.border}`, borderRadius: "12px", padding: "0.58rem 0.85rem", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem" }}>
+                            <span style={{ fontWeight: 800, fontSize: "0.82rem", color: s.text }}>{ev.label}</span>
+                            <span style={{ fontSize: "0.76rem", color: "var(--text-main)", fontFamily: "monospace", fontWeight: 700, whiteSpace: "nowrap" }}>{fmtTime(ev.time)}</span>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div style={{ padding: "0.85rem 1.35rem", borderTop: "1px solid var(--glass-border)", background: "var(--bg-card)", display: "flex", gap: "0.6rem", flexShrink: 0 }}>
+                <Link href={`/admin/staff/${staff.id}`} style={{ flex: 1, textAlign: "center", padding: "0.62rem", background: "var(--bg-elevated)", border: "1px solid var(--glass-border)", borderRadius: "999px", color: "var(--brand-primary-light)", fontSize: "0.78rem", fontWeight: 800, display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem" }}>
+                  👤 Full Profile →
+                </Link>
+                <button onClick={() => setActivityModal(null)} style={{ flex: 1, padding: "0.62rem", background: "linear-gradient(135deg, #6d28d9, #7c3aed)", border: "none", borderRadius: "999px", color: "#ffffff", cursor: "pointer", fontWeight: 800, fontSize: "0.8rem" }}>
+                  Done
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       <style jsx global>{`
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }

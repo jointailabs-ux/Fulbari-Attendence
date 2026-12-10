@@ -1,7 +1,7 @@
 // src/lib/payroll.ts
 
 import prisma from './prisma';
-import { getAdjustedAttendanceDates } from './attendance-adjustments';
+import { getAdjustedAttendanceDates, getHalfDayAttendanceDates } from './attendance-adjustments';
 
 export interface AbsentDayDetail {
   date: string; // "YYYY-MM-DD"
@@ -307,7 +307,9 @@ export async function calculateStaffPayroll(
     ])
   );
   const attendedDates = getAdjustedAttendanceDates(staff.attendances, staff.attendanceAdjustments);
-  const D_present = Math.min(attendedDates.size, D_total);
+  const halfDayDates = getHalfDayAttendanceDates(staff.attendanceAdjustments);
+  const halfDaysInMonth = Array.from(halfDayDates).filter(d => attendedDates.has(d)).length;
+  const D_present = Math.min(Math.max(0, attendedDates.size - 0.5 * halfDaysInMonth), D_total);
 
   const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   const advanceDetails: AdvanceDetail[] = staff.advances.map(adv => {
@@ -451,6 +453,8 @@ export async function calculateStaffPayroll(
 
   // ─── Day-by-Day Absence & 1.5x Weight Analysis ───────────────────────────
   let rawAbsentDays = 0;
+  let fullAbsentDays = 0;
+  let halfLeaveDays = 0;
   let weightedLeavesTaken = 0;
   let absentSaturdays = 0;
   let absentSundays = 0;
@@ -463,30 +467,45 @@ export async function calculateStaffPayroll(
     const dow = d.getUTCDay();
     const dateStr = d.toISOString().split('T')[0];
 
-    if (!attendedDates.has(dateStr)) {
-      rawAbsentDays++;
+    const isAbsentFull = !attendedDates.has(dateStr);
+    const isHalfDay = attendedDates.has(dateStr) && halfDayDates.has(dateStr);
+
+    if (isAbsentFull || isHalfDay) {
+      const fraction = isHalfDay ? 0.5 : 1.0;
+      rawAbsentDays += fraction;
+      if (isHalfDay) halfLeaveDays++;
+      else fullAbsentDays++;
+
       const isOccasion = occasionMap.has(dateStr);
       const occasionInfo = occasionMap.get(dateStr);
 
-      let weight = 1.0;
+      let baseWeight = 1.0;
       let reason: AbsentDayDetail['reason'] = 'NORMAL';
 
-      if (dow === 6) { weight = 1.5; reason = 'SATURDAY'; absentSaturdays++; }
-      else if (dow === 0) { weight = 1.5; reason = 'SUNDAY'; absentSundays++; }
+      if (dow === 6) { baseWeight = 1.5; reason = 'SATURDAY'; absentSaturdays += fraction; }
+      else if (dow === 0) { baseWeight = 1.5; reason = 'SUNDAY'; absentSundays += fraction; }
       else if (isOccasion) {
-        weight = occasionInfo?.multiplier || 1.5;
+        baseWeight = occasionInfo?.multiplier || 1.5;
         reason = 'OCCASION';
         occasionAbsencesList.push({ date: dateStr, name: occasionInfo?.name || 'Occasion Day' });
       } else {
-        normalAbsences++;
+        normalAbsences += fraction;
       }
 
       if ((dow === 6 || dow === 0) && isOccasion) {
         occasionAbsencesList.push({ date: dateStr, name: `${DAY_NAMES[dow]} + ${occasionInfo?.name}` });
       }
 
+      const weight = parseFloat((baseWeight * fraction).toFixed(2));
       weightedLeavesTaken += weight;
-      absentBreakdown.push({ date: dateStr, dayOfWeek: dow, dayName: DAY_NAMES[dow], weight, reason, occasionName: occasionInfo?.name });
+      absentBreakdown.push({
+        date: dateStr,
+        dayOfWeek: dow,
+        dayName: DAY_NAMES[dow],
+        weight,
+        reason,
+        occasionName: isHalfDay ? `${occasionInfo?.name ? `${occasionInfo.name} · ` : ''}Half Day` : occasionInfo?.name
+      });
     }
   }
 
@@ -527,9 +546,9 @@ export async function calculateStaffPayroll(
     showUnusedLeavePay: metrics.showUnusedLeavePay,
     extraWeekendPenaltyDays: metrics.extraWeekendPenaltyDays,
     weekendPenaltyAmount: metrics.weekendPenaltyAmount,
-    rawAbsences: metrics.rawAbsences,
-    fullLeaves: rawAbsentDays,
-    halfLeaves: 0,
+    rawAbsences: parseFloat(rawAbsentDays.toFixed(2)),
+    fullLeaves: fullAbsentDays,
+    halfLeaves: halfLeaveDays,
     weightedLeavesTaken: parseFloat(weightedLeavesTaken.toFixed(2)),
     unexcusedAbsences: metrics.unexcusedAbsences,
     paidDays: metrics.paidDays,

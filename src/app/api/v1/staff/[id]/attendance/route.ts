@@ -101,7 +101,7 @@ export async function GET(
       const dateStr = adjustment.shiftDate.toISOString().split('T')[0];
       calendarData[dateStr] = {
         ...calendarData[dateStr],
-        status: adjustment.status,
+        status: adjustment.status === 'HALF_DAY' ? 'HALF_LEAVE' : adjustment.status,
         isManualAdjustment: true,
         adjustmentReason: adjustment.reason
       };

@@ -11,6 +11,7 @@ datasource db {
 
 enum AttendanceAdjustmentStatus {
   PRESENT
+  HALF_DAY
   ABSENT
 }
 

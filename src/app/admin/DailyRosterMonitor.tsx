@@ -15,8 +15,8 @@ interface RosterItem {
   slotName: string;
   location: string;
   state: "NOT_STARTED" | "SHIFT_STARTED" | "ON_BREAK" | "SHIFT_ENDED";
-  presenceStatus: "PRESENT" | "ABSENT";
-  adjustment: { status: "PRESENT" | "ABSENT"; reason: string | null; updatedAt: string } | null;
+  presenceStatus: "PRESENT" | "HALF_DAY" | "ABSENT";
+  adjustment: { status: "PRESENT" | "HALF_DAY" | "ABSENT"; reason: string | null; updatedAt: string } | null;
   startTime: string | null;
   endTime: string | null;
   breakTimeStr?: string;
@@ -315,6 +315,47 @@ export default function DailyRosterMonitor({ roster }: { roster: RosterItem[] })
   const [loading, setLoading] = useState(false);
   const [advanceModal, setAdvanceModal] = useState<RosterItem | null>(null);
   const [activityModal, setActivityModal] = useState<RosterItem | null>(null);
+  const [halfDayModal, setHalfDayModal] = useState<RosterItem | null>(null);
+  const [halfDayReason, setHalfDayReason] = useState("");
+  const [halfDayPin, setHalfDayPin] = useState("");
+  const [halfDaySubmitting, setHalfDaySubmitting] = useState(false);
+  const [halfDayError, setHalfDayError] = useState("");
+
+  const submitHalfDay = async () => {
+    if (!halfDayModal || !selectedDate) return;
+    if (!/^\d{6}$/.test(halfDayPin)) {
+      setHalfDayError("Enter the 6-digit Admin PIN.");
+      return;
+    }
+    setHalfDaySubmitting(true);
+    setHalfDayError("");
+    try {
+      const res = await fetch("/api/v1/admin/attendance", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          staffId: halfDayModal.id,
+          date: selectedDate,
+          status: "HALF_DAY",
+          reason: halfDayReason.trim() || "Marked Half Day from Daily Monitor",
+          adminPin: halfDayPin,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setHalfDayError(data.error || "Failed to mark half day.");
+        return;
+      }
+      setHalfDayModal(null);
+      setHalfDayReason("");
+      setHalfDayPin("");
+      await fetchRosterForDate(selectedDate);
+    } catch {
+      setHalfDayError("Network error. Please try again.");
+    } finally {
+      setHalfDaySubmitting(false);
+    }
+  };
 
   useEffect(() => {
     const localNow = new Date();
@@ -493,7 +534,9 @@ export default function DailyRosterMonitor({ roster }: { roster: RosterItem[] })
               const badge = item.adjustment
                 ? item.adjustment.status === "PRESENT"
                   ? { label: "Present (manual)", color: "#10b981", bg: "rgba(16,185,129,0.12)", icon: "●" }
-                  : { label: "Absent (manual)", color: "#94a3b8", bg: "rgba(148,163,184,0.12)", icon: "○" }
+                  : item.adjustment.status === "HALF_DAY"
+                    ? { label: "Half Day (manual)", color: "#f59e0b", bg: "rgba(245,158,11,0.14)", icon: "🌓" }
+                    : { label: "Absent (manual)", color: "#94a3b8", bg: "rgba(148,163,184,0.12)", icon: "○" }
                 : item.state === "SHIFT_STARTED"
                   ? { label: "Working / Present", color: "#10b981", bg: "rgba(16,185,129,0.12)", icon: "●" }
                   : item.state === "ON_BREAK"
@@ -561,18 +604,22 @@ export default function DailyRosterMonitor({ roster }: { roster: RosterItem[] })
                   </div>
 
                   {/* Action buttons */}
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "0.5rem" }}>
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.45rem" }}>
                     <button type="button" onClick={() => setAdvanceModal(item)}
-                      style={{ padding: "0.52rem 0.5rem", background: "linear-gradient(135deg, #6d28d9, #7c3aed)", border: "none", borderRadius: "999px", cursor: "pointer", fontSize: "0.74rem", fontWeight: 800, color: "#ffffff", boxShadow: "0 4px 12px rgba(109, 40, 217, 0.25)", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem" }}
+                      style={{ padding: "0.5rem 0.5rem", background: "linear-gradient(135deg, #6d28d9, #7c3aed)", border: "none", borderRadius: "999px", cursor: "pointer", fontSize: "0.73rem", fontWeight: 800, color: "#ffffff", boxShadow: "0 4px 12px rgba(109, 40, 217, 0.25)", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem" }}
                     >📊 Advance</button>
+
+                    <button type="button" onClick={() => { setHalfDayModal(item); setHalfDayReason(item.adjustment?.reason || ""); setHalfDayPin(""); setHalfDayError(""); }}
+                      style={{ padding: "0.5rem 0.5rem", background: "rgba(245, 158, 11, 0.14)", border: "1px solid rgba(245, 158, 11, 0.35)", borderRadius: "999px", cursor: "pointer", fontSize: "0.73rem", fontWeight: 800, color: "var(--status-warning)", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem" }}
+                    >🌓 Half Day</button>
 
                     <button type="button" onClick={() => hasActivity && setActivityModal(item)} disabled={!hasActivity}
                       title={hasActivity ? "View today's activity" : "No activity recorded"}
-                      style={{ padding: "0.52rem 0.5rem", background: "var(--bg-elevated)", border: "1px solid var(--glass-border)", borderRadius: "999px", cursor: hasActivity ? "pointer" : "not-allowed", fontSize: "0.74rem", fontWeight: 800, color: hasActivity ? "var(--brand-primary-light)" : "var(--text-muted)", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem", opacity: hasActivity ? 1 : 0.5 }}
+                      style={{ padding: "0.5rem 0.5rem", background: "var(--bg-elevated)", border: "1px solid var(--glass-border)", borderRadius: "999px", cursor: hasActivity ? "pointer" : "not-allowed", fontSize: "0.73rem", fontWeight: 800, color: hasActivity ? "var(--brand-primary-light)" : "var(--text-muted)", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem", opacity: hasActivity ? 1 : 0.5 }}
                     >📋 Activity</button>
 
                     <Link href={`/admin/staff/${item.id}`}
-                      style={{ padding: "0.52rem 0.5rem", background: "var(--bg-elevated)", border: "1px solid var(--glass-border)", borderRadius: "999px", fontSize: "0.74rem", fontWeight: 800, color: "var(--brand-primary-light)", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem" }}
+                      style={{ padding: "0.5rem 0.5rem", background: "var(--bg-elevated)", border: "1px solid var(--glass-border)", borderRadius: "999px", fontSize: "0.73rem", fontWeight: 800, color: "var(--brand-primary-light)", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem" }}
                     >👤 Profile</Link>
                   </div>
                 </div>
@@ -589,6 +636,52 @@ export default function DailyRosterMonitor({ roster }: { roster: RosterItem[] })
 
       {advanceModal  && <AdvanceModal  staff={advanceModal}  onClose={() => setAdvanceModal(null)} />}
       {activityModal && <ActivityModal staff={activityModal} date={selectedDate} onClose={() => setActivityModal(null)} />}
+      {halfDayModal && (
+        <div className="modal-overlay" onClick={() => setHalfDayModal(null)}>
+          <div className="glass modal-content animate-slide-up" onClick={(e) => e.stopPropagation()} style={{ maxWidth: "410px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+              <h2 className="text-gradient" style={{ fontSize: "1.35rem", margin: 0 }}>Mark Half Day</h2>
+              <button type="button" onClick={() => setHalfDayModal(null)} className="modal-close" aria-label="Close">&times;</button>
+            </div>
+            <p style={{ color: "var(--text-main)", fontWeight: 800, margin: "0 0 0.25rem" }}>{halfDayModal.name}</p>
+            <p style={{ color: "var(--text-muted)", fontSize: "0.8rem", margin: "0 0 1rem" }}>
+              Date: <strong>{selectedDate}</strong> · Counts as 0.5 present day & 0.5 leave.
+            </p>
+            <label style={{ display: "block", marginBottom: "0.35rem", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-muted)" }}>
+              Note (optional)
+            </label>
+            <input
+              type="text"
+              className="input-modern"
+              maxLength={250}
+              value={halfDayReason}
+              onChange={(e) => setHalfDayReason(e.target.value)}
+              placeholder="e.g. Left early / half-day shift"
+              style={{ width: "100%", marginBottom: "0.75rem" }}
+            />
+            <label style={{ display: "block", marginBottom: "0.35rem", fontSize: "0.75rem", fontWeight: 700, color: "var(--text-muted)" }}>
+              Admin PIN
+            </label>
+            <input
+              type="password"
+              className="input-modern"
+              inputMode="numeric"
+              maxLength={6}
+              value={halfDayPin}
+              onChange={(e) => setHalfDayPin(e.target.value.replace(/\D/g, "").slice(0, 6))}
+              placeholder="Enter 6-digit PIN"
+              style={{ width: "100%", marginBottom: "0.75rem" }}
+            />
+            {halfDayError && <p role="alert" style={{ color: "var(--status-danger)", fontSize: "0.8rem", margin: "0 0 0.75rem" }}>{halfDayError}</p>}
+            <div style={{ display: "flex", gap: "0.6rem" }}>
+              <button type="button" className="btn-modern btn-secondary" style={{ flex: 1 }} onClick={() => setHalfDayModal(null)}>Cancel</button>
+              <button type="button" className="btn-modern btn-primary" style={{ flex: 1.4 }} disabled={halfDaySubmitting} onClick={submitHalfDay}>
+                {halfDaySubmitting ? "Saving..." : "Confirm Half Day"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
 }

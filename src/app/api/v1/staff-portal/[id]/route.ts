@@ -36,10 +36,15 @@ export async function GET(
       return NextResponse.json({ error: 'Staff not found' }, { status: 404 });
     }
 
-    // Determine current month in IST
+    // Determine target month (optional ?month=YYYY-MM, defaulting to current IST month)
+    const { searchParams } = new URL(req.url);
+    const requestedMonth = searchParams.get('month');
     const now = new Date();
     const istTime = new Date(now.getTime() + 5.5 * 60 * 60 * 1000);
-    const currentMonth = istTime.toISOString().slice(0, 7);
+    const defaultMonth = istTime.toISOString().slice(0, 7);
+    const currentMonth = requestedMonth && /^\d{4}-\d{2}$/.test(requestedMonth)
+      ? requestedMonth
+      : defaultMonth;
 
     // Calculate exact payroll using the shared engine
     const payroll = await calculateStaffPayroll(staff.id, currentMonth);
@@ -85,7 +90,7 @@ export async function GET(
       weekendPenaltyAmount: payroll.weekendPenaltyAmount,
       rawAbsences: payroll.rawAbsences,
       fullLeaves: payroll.fullLeaves,
-      halfLeaves: 0,
+      halfLeaves: payroll.halfLeaves,
       weightedLeavesTaken: payroll.weightedLeavesTaken,
       normalAbsences: payroll.normalAbsences,
       unexcusedAbsences: payroll.unexcusedAbsences,
