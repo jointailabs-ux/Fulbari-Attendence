@@ -306,8 +306,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </div>
       </aside>
 
-      {/* ── Mobile Floating Bottom Nav Bar (Colorful Glassmorphic Pill) ── */}
-      <div className="bottom-nav-modern">
+      {/* ── Mobile Floating Bottom Nav Bar (Deep Violet Pill Dock) ── */}
+      <div className="bottom-nav-modern violet-banner">
         {bottomBarLinks.map((link) => {
           const isActive = isLinkActive(link.href);
           return (
@@ -315,14 +315,20 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               key={link.href} 
               href={link.href} 
               className={`mobile-nav-item ${isActive ? "active" : ""}`}
+              style={{
+                height: "52px",
+                borderRadius: "999px",
+                background: isActive ? "rgba(255,255,255,0.96)" : "transparent",
+                boxShadow: isActive ? "0 4px 14px rgba(0,0,0,0.22)" : "none",
+                padding: "0.25rem 0.4rem",
+                gap: "2px",
+              }}
             >
               <div 
-                className="mobile-nav-icon-box"
                 style={{
-                  background: isActive ? "var(--brand-primary)" : link.bg,
-                  border: `1px solid ${isActive ? "rgba(255,255,255,0.4)" : `${link.color}33`}`,
-                  color: isActive ? "var(--text-on-primary)" : link.color,
-                  boxShadow: isActive ? `0 4px 16px ${link.shadow}` : "none",
+                  color: isActive ? "#5b21b6" : "rgba(255,255,255,0.85)",
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  transform: isActive ? "scale(0.95)" : "scale(0.9)",
                 }}
               >
                 <link.icon />
@@ -330,22 +336,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
               <span 
                 className="mobile-nav-label" 
                 style={{ 
-                  color: isActive ? "var(--brand-primary)" : link.color,
+                  color: isActive ? "#5b21b6" : "rgba(255,255,255,0.78)",
                   fontWeight: isActive ? 900 : 700,
-                  opacity: isActive ? 1 : 0.85
+                  fontSize: "0.56rem",
                 }}
               >
                 {link.short}
               </span>
-              {isActive && (
-                <div 
-                  className="active-dot" 
-                  style={{ 
-                    background: link.color, 
-                    boxShadow: `0 0 8px ${link.color}` 
-                  }} 
-                />
-              )}
             </Link>
           );
         })}
@@ -353,14 +350,19 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <button 
           onClick={() => setIsMobileMenuOpen(true)} 
           className={`mobile-nav-item ${isMobileMenuOpen ? "active" : ""}`}
+          style={{
+            height: "52px",
+            borderRadius: "999px",
+            background: isMobileMenuOpen ? "rgba(255,255,255,0.96)" : "rgba(255,255,255,0.12)",
+            padding: "0.25rem 0.4rem",
+            gap: "2px",
+          }}
         >
           <div 
-            className="mobile-nav-icon-box"
             style={{
-              background: isMobileMenuOpen ? "var(--brand-primary)" : "var(--glass-hover)",
-              border: "1px solid var(--glass-border)",
-              color: isMobileMenuOpen ? "var(--text-on-primary)" : "var(--brand-primary-light)",
-              boxShadow: "none",
+              color: isMobileMenuOpen ? "#5b21b6" : "#ffffff",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              transform: "scale(0.9)",
             }}
           >
             <Icons.Menu />
@@ -368,19 +370,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <span 
             className="mobile-nav-label" 
             style={{ 
-              color: isMobileMenuOpen ? "var(--brand-primary)" : "var(--brand-primary-light)",
-              fontWeight: isMobileMenuOpen ? 900 : 700,
-              opacity: isMobileMenuOpen ? 1 : 0.85
+              color: isMobileMenuOpen ? "#5b21b6" : "#ffffff",
+              fontWeight: 800,
+              fontSize: "0.56rem",
             }}
           >
             MENU
           </span>
-          {isMobileMenuOpen && (
-            <div 
-              className="active-dot" 
-              style={{ background: "var(--brand-primary)", boxShadow: "none" }}
-            />
-          )}
         </button>
       </div>
 
@@ -446,9 +442,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </div>
 
             {/* Body */}
-            <div style={{ padding: "1.25rem 1.25rem 1.35rem", display: "flex", flexDirection: "column", gap: "1.1rem" }}>
-              {/* 3x3 Grid for 9 Admin Sections */}
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.85rem 0.6rem" }}>
+            <div style={{ padding: "1.15rem 1.15rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.95rem" }}>
+              {/* 2-Column Easy-to-Tap Action Cards for 9 Admin Sections */}
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.55rem" }}>
                 {navLinks.filter(l => l.name !== "Kiosk").map((link) => {
                   const isActive = isLinkActive(link.href);
                   return (
@@ -456,28 +452,33 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                       key={link.href}
                       href={link.href}
                       onClick={() => setIsMobileMenuOpen(false)}
+                      className={isActive ? "violet-banner" : undefined}
                       style={{
-                        display: "flex", flexDirection: "column", alignItems: "center",
-                        gap: "0.4rem", textDecoration: "none", color: "inherit"
+                        display: "flex", alignItems: "center", gap: "0.65rem",
+                        padding: "0.65rem 0.75rem",
+                        borderRadius: "16px",
+                        background: isActive ? "linear-gradient(135deg, #6d28d9, #7c3aed)" : "var(--bg-elevated)",
+                        border: isActive ? "1px solid transparent" : "1px solid var(--glass-border)",
+                        boxShadow: isActive ? "0 6px 16px rgba(109, 40, 217, 0.3)" : "none",
+                        textDecoration: "none",
+                        transition: "all 0.18s ease"
                       }}
                     >
                       <div style={{
-                        width: "60px", height: "60px", borderRadius: "18px",
+                        width: "36px", height: "36px", borderRadius: "11px",
                         display: "flex", alignItems: "center", justifyContent: "center",
-                        background: isActive ? "linear-gradient(135deg, #6d28d9, #7c3aed)" : "var(--bg-elevated)",
-                        border: isActive ? "1px solid transparent" : "1px solid var(--glass-border)",
+                        background: isActive ? "rgba(255,255,255,0.2)" : link.bg,
                         color: isActive ? "#ffffff" : link.color,
-                        boxShadow: isActive ? "0 8px 20px rgba(109, 40, 217, 0.35)" : "var(--glass-shadow)",
-                        transition: "all 0.2s ease"
+                        flexShrink: 0,
                       }}>
                         <link.icon />
                       </div>
                       <span style={{
-                        fontSize: "0.62rem", fontWeight: 800,
-                        textTransform: "uppercase", letterSpacing: "0.05em",
-                        color: isActive ? "var(--brand-primary)" : "var(--text-main)"
+                        fontSize: "0.84rem", fontWeight: 800,
+                        color: isActive ? "#ffffff" : "var(--text-main)",
+                        whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis"
                       }}>
-                        {link.short}
+                        {link.name}
                       </span>
                     </Link>
                   );

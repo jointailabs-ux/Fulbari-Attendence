@@ -511,27 +511,26 @@ a {
   overflow-x: hidden;
 }
 
-/* ── Mobile Bottom Nav — Premium Floating Glassmorphic Pill Bar ── */
+/* ── Mobile Bottom Nav — Deep Violet Floating Pill Dock ── */
 .bottom-nav-modern {
   display: none;
   position: fixed;
-  bottom: 1.25rem;
+  bottom: 1rem;
   left: 50%;
   transform: translateX(-50%);
   width: 94%;
-  max-width: 440px;
-  height: 72px;
-  background: var(--nav-background);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--glass-border);
-  border-top: 1px solid var(--glass-border-hover);
-  border-radius: 36px;
+  max-width: 450px;
+  height: 68px;
+  background: linear-gradient(135deg, rgba(59, 7, 100, 0.96) 0%, rgba(76, 29, 149, 0.96) 52%, rgba(91, 33, 182, 0.96) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
   z-index: 1000;
-  justify-content: space-around;
+  justify-content: space-between;
   align-items: center;
-  padding: 0 0.5rem;
-  box-shadow: var(--glass-shadow);
+  padding: 0 0.45rem;
+  box-shadow: 0 14px 36px rgba(76, 29, 149, 0.42), 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .mobile-nav-item {
