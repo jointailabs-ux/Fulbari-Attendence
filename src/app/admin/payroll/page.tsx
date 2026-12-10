@@ -66,7 +66,7 @@ function AuditModal({ r, pfEnabled, onClose }: { r: any; pfEnabled: boolean; onC
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div
-        style={{ background: "rgba(10,10,20,0.98)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "24px", width: "100%", maxWidth: "540px", maxHeight: "92vh", display: "flex", flexDirection: "column", boxShadow: "0 40px 100px rgba(0,0,0,0.85)", animation: "popIn 0.28s cubic-bezier(0.34,1.56,0.64,1)", overflow: "hidden" }}
+        style={{ background: "rgba(10,10,20,0.98)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "24px", width: "100%", maxWidth: "680px", maxHeight: "92vh", display: "flex", flexDirection: "column", boxShadow: "0 40px 100px rgba(0,0,0,0.85)", animation: "popIn 0.28s cubic-bezier(0.34,1.56,0.64,1)", overflow: "hidden" }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -75,32 +75,26 @@ function AuditModal({ r, pfEnabled, onClose }: { r: any; pfEnabled: boolean; onC
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
               <div style={{ width: "42px", height: "42px", borderRadius: "12px", background: "linear-gradient(135deg, #10b981, #06b6d4)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.25rem", boxShadow: "0 4px 14px rgba(16,185,129,0.3)" }}>🧾</div>
               <div>
-                <p style={{ fontSize: "0.62rem", color: "#34d399", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", margin: 0 }}>How Pay Is Calculated</p>
-                <h3 style={{ fontSize: "1.05rem", fontWeight: 900, margin: 0, color: "#fff" }}>{r.name}</h3>
+                <p style={{ fontSize: "0.8rem", color: "#34d399", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", margin: 0 }}>How pay is calculated</p>
+                <h3 style={{ fontSize: "1.25rem", fontWeight: 900, margin: 0, color: "#fff" }}>{r.name}</h3>
               </div>
             </div>
             <button onClick={onClose} style={{ background: "rgba(255,255,255,0.08)", border: "none", color: "var(--text-muted)", cursor: "pointer", width: "28px", height: "28px", borderRadius: "8px", fontSize: "0.85rem", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
           </div>
 
           {/* Quick Summary Pill Bar */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "0.4rem", marginTop: "0.9rem", padding: "0.6rem 0.8rem", background: "rgba(0,0,0,0.3)", borderRadius: "12px", border: "1px solid rgba(255,255,255,0.04)" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.4rem", marginTop: "0.9rem", padding: "0.7rem 0.8rem", background: "rgba(0,0,0,0.3)", borderRadius: "12px", border: "1px solid rgba(255,255,255,0.04)" }}>
             <div style={{ textAlign: "center" }}>
-              <span style={{ fontSize: "0.55rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase", display: "block" }}>Days Worked</span>
-              <span style={{ fontSize: "0.85rem", fontWeight: 900, color: "#10b981" }}>{daysPresent} d</span>
+              <span style={{ fontSize: "0.8rem", color: "#cbd5e1", fontWeight: 700, display: "block" }}>Worked</span>
+              <span style={{ fontSize: "1.1rem", fontWeight: 900, color: "#10b981" }}>{daysPresent} days</span>
             </div>
             <div style={{ textAlign: "center", borderLeft: "1px solid rgba(255,255,255,0.08)" }}>
-              <span style={{ fontSize: "0.55rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase", display: "block" }}>Leave Earned</span>
-              <span style={{ fontSize: "0.85rem", fontWeight: 900, color: "#a78bfa" }}>{freeLeaves} of 4</span>
+              <span style={{ fontSize: "0.8rem", color: "#cbd5e1", fontWeight: 700, display: "block" }}>Leave earned</span>
+              <span style={{ fontSize: "1.1rem", fontWeight: 900, color: "#a78bfa" }}>{freeLeaves} of 4 days</span>
             </div>
             <div style={{ textAlign: "center", borderLeft: "1px solid rgba(255,255,255,0.08)" }}>
-              <span style={{ fontSize: "0.55rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase", display: "block" }}>Gross</span>
-              <span style={{ fontSize: "0.85rem", fontWeight: 900, color: earnedGross >= 0 ? "#38bdf8" : "#fb7185" }}>
-                {earnedGross < 0 ? "-" : ""}₹{Math.abs(earnedGross).toLocaleString("en-IN")}
-              </span>
-            </div>
-            <div style={{ textAlign: "center", borderLeft: "1px solid rgba(255,255,255,0.08)" }}>
-              <span style={{ fontSize: "0.55rem", color: "#fb923c", fontWeight: 800, textTransform: "uppercase", display: "block" }}>To Pay</span>
-              <span style={{ fontSize: "0.85rem", fontWeight: 900, color: netPayable >= 0 ? "#34d399" : "#fb7185" }}>
+              <span style={{ fontSize: "0.8rem", color: "#fb923c", fontWeight: 800, display: "block" }}>To pay</span>
+              <span style={{ fontSize: "1.1rem", fontWeight: 900, color: netPayable >= 0 ? "#34d399" : "#fb7185" }}>
                 {netPayable < 0 ? "-" : ""}₹{Math.abs(netPayable).toLocaleString("en-IN")}
               </span>
             </div>

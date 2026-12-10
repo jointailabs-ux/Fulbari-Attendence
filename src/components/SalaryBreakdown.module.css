@@ -1,0 +1,270 @@
+.breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: #f8fafc;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.summaryItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.summaryItem + .summaryItem {
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.summaryItem span,
+.eyebrow {
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.summaryItem strong {
+  color: #fff;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.rate,
+.section {
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.rate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: rgba(139, 92, 246, 0.08);
+  border-color: rgba(167, 139, 250, 0.28);
+}
+
+.rate > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rateValue {
+  color: #c4b5fd;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.rate p {
+  margin: 0;
+  color: #e2e8f0;
+  font-size: 14px;
+  text-align: right;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sectionTitle {
+  margin: 0 0 2px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.lineText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.lineLabel {
+  color: #f1f5f9;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.detail,
+.note {
+  color: #cbd5e1;
+  font-size: 14px;
+}
+
+.lineValue {
+  flex: 0 0 auto;
+  color: #f8fafc;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.positive {
+  color: #6ee7b7;
+}
+
+.negative {
+  color: #fda4af;
+}
+
+.gross,
+.final {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+  padding: 12px 14px;
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.09);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.gross strong {
+  color: #7dd3fc;
+  font-size: 19px;
+}
+
+.leaveSummary {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: #e2e8f0;
+}
+
+.leaveSummary strong {
+  color: #d8b4fe;
+  font-size: 16px;
+}
+
+.note,
+.pending {
+  margin: 0;
+}
+
+.pending {
+  color: #fcd34d;
+  font-size: 14px;
+}
+
+.details {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 8px;
+}
+
+.details summary {
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  color: #93c5fd;
+  font-size: 15px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.detailList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 0 8px;
+}
+
+.detailLine {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #e2e8f0;
+  font-size: 14px;
+}
+
+.detailLine strong {
+  flex: 0 0 auto;
+  color: #fff;
+  text-align: right;
+}
+
+.final {
+  margin-top: 6px;
+  padding: 14px;
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.13);
+  font-size: 17px;
+}
+
+.final strong {
+  color: #6ee7b7;
+  font-size: 24px;
+}
+
+@media (max-width: 520px) {
+  .breakdown {
+    gap: 10px;
+    font-size: 14px;
+  }
+
+  .rate,
+  .section {
+    padding: 13px;
+  }
+
+  .rate {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .rate p {
+    text-align: left;
+  }
+
+  .summaryItem strong {
+    font-size: 16px;
+  }
+
+  .summaryItem span,
+  .eyebrow {
+    font-size: 12px;
+  }
+
+  .lineLabel,
+  .details summary {
+    font-size: 14px;
+  }
+
+  .lineValue {
+    font-size: 15px;
+  }
+
+  .final strong {
+    font-size: 21px;
+  }
+}

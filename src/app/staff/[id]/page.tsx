@@ -398,11 +398,11 @@ export default function StaffProfilePage() {
                 <p style={{ fontSize: "1.45rem", fontWeight: 900, color: "#fff", margin: "0.1rem 0" }}>₹{staff.monthlySalary.toLocaleString("en-IN")}</p>
               </div>
               <div style={{ background: "linear-gradient(135deg, rgba(16,185,129,0.18), rgba(6,182,212,0.12))", border: "1px solid rgba(16,185,129,0.4)", padding: "0.75rem 1rem", borderRadius: "14px", boxShadow: "0 0 20px rgba(16,185,129,0.15)" }}>
-                <p style={{ fontSize: "0.65rem", color: "#34d399", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", margin: 0 }}>ESTIMATED PAY THIS MONTH</p>
-                <p style={{ fontSize: "1.65rem", fontWeight: 900, color: "#10b981", margin: "0.1rem 0", fontFamily: "monospace" }}>
+                <p style={{ fontSize: "0.8rem", color: "#34d399", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.04em", margin: 0 }}>Estimated pay this month</p>
+                <p style={{ fontSize: "1.9rem", fontWeight: 900, color: "#10b981", margin: "0.1rem 0", fontFamily: "monospace" }}>
                   ₹{netPayable.toLocaleString("en-IN")}
                 </p>
-                <p style={{ fontSize: "0.68rem", color: "var(--text-muted)", margin: 0 }}>
+                <p style={{ fontSize: "0.82rem", color: "#cbd5e1", margin: 0 }}>
                   Gross earned (₹{earnedGross.toLocaleString("en-IN")}) − advance repayment (₹{advanceDeducted.toLocaleString("en-IN")})
                 </p>
               </div>
@@ -441,8 +441,8 @@ export default function StaffProfilePage() {
         {tab === "audit" && (
           <div className="animate-slide-up" style={{ display: "flex", flexDirection: "column", gap: "0.85rem" }}>
             <div className="glass" style={{ padding: "1rem 1.2rem", borderRadius: "16px", border: "1px solid var(--glass-border)" }}>
-              <h2 style={{ fontSize: "1rem", fontWeight: 900, color: "#fff", margin: 0 }}>This month&apos;s pay, explained</h2>
-              <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", margin: "0.25rem 0 0" }}>{formatMonth(staff.currentMonth.month)}</p>
+              <h2 style={{ fontSize: "1.2rem", fontWeight: 900, color: "#fff", margin: 0 }}>This month&apos;s pay</h2>
+              <p style={{ fontSize: "0.9rem", color: "#cbd5e1", margin: "0.25rem 0 0" }}>{formatMonth(staff.currentMonth.month)}</p>
             </div>
             <SalaryBreakdown
               viewer="staff"
