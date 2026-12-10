@@ -96,12 +96,34 @@ export default function SlotManagement() {
 
   return (
     <div className="animate-slide-up" style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
-        <div>
-          <h1 className="text-gradient" style={{ fontSize: '2.5rem', marginBottom: '0.25rem' }}>Staff Slots</h1>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>Manage slots and terminal designations for the attendance roster.</p>
+      <header className="violet-banner" style={{
+        borderRadius: "22px",
+        background: "linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%)",
+        padding: "1.25rem 1.45rem",
+        boxShadow: "0 12px 28px rgba(109, 40, 217, 0.24)",
+        position: "relative", overflow: "hidden",
+        display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem"
+      }}>
+        <div style={{ position: "absolute", right: "-20px", top: "-25px", width: "140px", height: "140px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", pointerEvents: "none" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: "0.85rem", position: "relative", zIndex: 1 }}>
+          <div style={{ width: "46px", height: "46px", borderRadius: "14px", background: "rgba(255,255,255,0.16)", border: "1px solid rgba(255,255,255,0.28)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.35rem", flexShrink: 0 }}>
+            📍
+          </div>
+          <div>
+            <h1 style={{ fontSize: "1.55rem", fontWeight: 900, margin: 0, color: "#ffffff", fontFamily: "var(--font-heading)" }}>Staff Slots</h1>
+            <p style={{ color: "rgba(255,255,255,0.86)", fontSize: "0.82rem", margin: "0.15rem 0 0 0" }}>Manage slots and terminal designations for the attendance roster.</p>
+          </div>
         </div>
-        <button className="btn-modern btn-primary" onClick={() => setIsSlotModalOpen(true)} style={{ padding: "0.7rem 1.5rem", fontSize: "0.9rem" }}>
+        <button
+          onClick={() => setIsSlotModalOpen(true)}
+          style={{
+            position: "relative", zIndex: 1,
+            padding: "0.55rem 1.15rem", fontSize: "0.84rem", fontWeight: 900, whiteSpace: "nowrap",
+            borderRadius: "999px", border: "none", cursor: "pointer",
+            background: "rgba(255,255,255,0.95)", color: "#4c1d95",
+            boxShadow: "0 4px 12px rgba(0,0,0,0.16)"
+          }}
+        >
           + Add Slot
         </button>
       </header>
@@ -142,13 +164,13 @@ export default function SlotManagement() {
               <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "3px", background: `linear-gradient(90deg, ${c1}, ${c2})` }} />
 
               {/* Upper Section: Icon + Edit */}
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginTop: "0.25rem" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
                 <div style={{
-                  width: "42px", height: "42px", borderRadius: "12px",
-                  background: `linear-gradient(135deg, ${c1}15, ${c2}15)`,
-                  border: `1px solid ${c1}25`, color: "var(--brand-primary-light)",
+                  width: "46px", height: "46px", borderRadius: "50%",
+                  background: `linear-gradient(135deg, ${c1}, ${c2})`,
+                  color: "#ffffff",
                   display: "flex", alignItems: "center", justifyContent: "center",
-                  boxShadow: `0 4px 10px ${c1}10`
+                  boxShadow: `0 6px 14px ${c1}38`
                 }}>
                   <TerminalIcon />
                 </div>
@@ -156,21 +178,19 @@ export default function SlotManagement() {
                 <button 
                   onClick={() => { setEditingSlot(slot); setIsEditModalOpen(true); }}
                   style={{
-                    background: "var(--glass-hover)", border: "1px solid var(--glass-border)",
-                    color: "var(--text-muted)", borderRadius: "8px", padding: "0.35rem 0.6rem",
-                    cursor: "pointer", fontSize: "0.65rem", fontWeight: "700", transition: "all 0.2s"
+                    background: "var(--bg-elevated)", border: "1px solid var(--glass-border)",
+                    color: "var(--brand-primary-light)", borderRadius: "999px", padding: "0.35rem 0.85rem",
+                    cursor: "pointer", fontSize: "0.7rem", fontWeight: "800", transition: "all 0.2s"
                   }}
-                  onMouseEnter={e => { e.currentTarget.style.background = "var(--bg-elevated)"; e.currentTarget.style.color = "var(--text-main)"; }}
-                  onMouseLeave={e => { e.currentTarget.style.background = "var(--glass-hover)"; e.currentTarget.style.color = "var(--text-muted)"; }}
                 >
-                  EDIT
+                  ✏️ Edit
                 </button>
               </div>
 
               {/* Designation Name */}
-              <div style={{ marginTop: "0.25rem" }}>
-                <h3 style={{ fontSize: "1.1rem", fontWeight: 800 }}>{slot.name}</h3>
-                <code style={{ fontSize: "0.65rem", color: "var(--text-muted)", background: "rgba(255,255,255,0.02)", padding: "0.1rem 0.3rem", borderRadius: "4px" }}>
+              <div style={{ background: "var(--bg-elevated)", padding: "0.75rem 0.9rem", borderRadius: "14px", border: "1px solid var(--glass-border)" }}>
+                <h3 style={{ fontSize: "1.05rem", fontWeight: 900, margin: 0, color: "var(--text-main)" }}>{slot.name}</h3>
+                <code style={{ fontSize: "0.68rem", color: "var(--text-muted)", fontWeight: 700 }}>
                   ID: {slot.id.slice(0, 8)}
                 </code>
               </div>
@@ -178,15 +198,15 @@ export default function SlotManagement() {
               {/* Assignment Status Pill */}
               <div style={{ 
                 display: "inline-flex", alignItems: "center", gap: "0.4rem",
-                padding: "0.3rem 0.7rem", borderRadius: "8px", width: "fit-content",
-                background: hasActiveStaff ? "rgba(16,185,129,0.1)" : "rgba(255,255,255,0.03)",
-                border: `1px solid ${hasActiveStaff ? "rgba(16,185,129,0.2)" : "rgba(255,255,255,0.08)"}`
+                padding: "0.32rem 0.8rem", borderRadius: "999px", width: "fit-content",
+                background: hasActiveStaff ? "rgba(16,185,129,0.12)" : "var(--bg-elevated)",
+                border: `1px solid ${hasActiveStaff ? "rgba(16,185,129,0.28)" : "var(--glass-border)"}`
               }}>
                 <div style={{
-                  width: "6px", height: "6px", borderRadius: "50%",
-                  background: hasActiveStaff ? "#10b981" : "rgba(255,255,255,0.2)"
+                  width: "7px", height: "7px", borderRadius: "50%",
+                  background: hasActiveStaff ? "#10b981" : "var(--text-muted)"
                 }} />
-                <span style={{ fontSize: "0.75rem", fontWeight: 700, color: hasActiveStaff ? "#10b981" : "var(--text-muted)" }}>
+                <span style={{ fontSize: "0.74rem", fontWeight: 800, color: hasActiveStaff ? "var(--status-success)" : "var(--text-muted)" }}>
                   {hasActiveStaff ? `Assigned: ${assignedStaffName}` : "Unassigned"}
                 </span>
               </div>

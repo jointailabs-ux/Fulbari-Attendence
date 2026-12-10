@@ -108,11 +108,47 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [pinEntry, setPinEntry] = useState("");
   const [error, setError] = useState("");
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [notifications, setNotifications] = useState<Array<{ id: string; type: string; title: string; detail: string; time: string; href: string }>>([]);
+  const [isNotifOpen, setIsNotifOpen] = useState(false);
+  const [lastSeenAt, setLastSeenAt] = useState<string>("");
 
   useEffect(() => {
     const auth = sessionStorage.getItem("admin_auth");
     if (auth === "true") setIsAuthenticated(true);
+    const saved = localStorage.getItem("admin_notif_seen_at") || "";
+    setLastSeenAt(saved);
   }, []);
+
+  const fetchNotifications = async () => {
+    try {
+      const res = await fetch("/api/v1/admin/notifications");
+      if (res.ok) {
+        const data = await res.json();
+        setNotifications(data.notifications || []);
+      }
+    } catch {
+      // ignore background poll errors
+    }
+  };
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    fetchNotifications();
+    const timer = setInterval(fetchNotifications, 30000);
+    return () => clearInterval(timer);
+  }, [isAuthenticated]);
+
+  const unreadCount = lastSeenAt
+    ? notifications.filter((n) => new Date(n.time).getTime() > new Date(lastSeenAt).getTime()).length
+    : notifications.length;
+
+  const openNotifications = () => {
+    setIsNotifOpen(true);
+    fetchNotifications();
+    const nowIso = new Date().toISOString();
+    setLastSeenAt(nowIso);
+    localStorage.setItem("admin_notif_seen_at", nowIso);
+  };
 
   useEffect(() => {
     if (isAuthenticated) return;
@@ -354,7 +390,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           onClick={() => setIsMobileMenuOpen(false)}
           style={{
             position: "fixed", top: 0, left: 0, width: "100vw", height: "100vh",
-            background: "rgba(0, 0, 0, 0.8)", backdropFilter: "blur(16px)",
+            background: "rgba(15, 10, 30, 0.75)", backdropFilter: "blur(16px)",
             zIndex: 9999, display: "flex", alignItems: "center", justifyContent: "center",
             padding: "1rem",
             animation: "fadeIn 0.25s ease-out"
@@ -364,103 +400,207 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <div 
             onClick={(e) => e.stopPropagation()}
             style={{
-              width: "100%", maxWidth: "400px",
+              width: "100%", maxWidth: "410px",
               background: "var(--surface-overlay)",
               border: "1px solid var(--glass-border)",
-              borderRadius: "28px", padding: "1.75rem 1.4rem",
-              boxShadow: "var(--glass-shadow)",
-              display: "flex", flexDirection: "column", gap: "1.35rem"
+              borderRadius: "26px",
+              overflow: "hidden",
+              boxShadow: "0 24px 64px rgba(15, 10, 30, 0.45)",
+              display: "flex", flexDirection: "column"
             }}
           >
-            {/* Header */}
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
-                <div style={{ width: "38px", height: "38px", borderRadius: "12px", background: "var(--brand-primary)", color: "var(--text-on-primary)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.1rem" }}>
+            {/* Deep Violet Header Banner */}
+            <div className="violet-banner" style={{
+              background: "linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%)",
+              padding: "1.15rem 1.3rem",
+              display: "flex", justifyContent: "space-between", alignItems: "center",
+              position: "relative", overflow: "hidden"
+            }}>
+              <div style={{ position: "absolute", right: "-18px", top: "-22px", width: "110px", height: "110px", borderRadius: "50%", background: "rgba(255,255,255,0.08)", pointerEvents: "none" }} />
+              <div style={{ display: "flex", alignItems: "center", gap: "0.7rem", position: "relative", zIndex: 1 }}>
+                <div style={{ width: "40px", height: "40px", borderRadius: "12px", background: "rgba(255,255,255,0.18)", border: "1px solid rgba(255,255,255,0.28)", color: "#ffffff", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.15rem" }}>
                   ⚡
                 </div>
                 <div>
-                  <h2 style={{ fontSize: "1.35rem", fontWeight: 900, color: "var(--text-main)", margin: 0, letterSpacing: "-0.01em" }}>
+                  <h2 style={{ fontSize: "1.2rem", fontWeight: 900, color: "#ffffff", margin: 0, letterSpacing: "-0.01em" }}>
                     ADMIN MENU
                   </h2>
-                  <p style={{ fontSize: "0.65rem", color: "var(--text-muted)", margin: 0, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em" }}>
+                  <p style={{ fontSize: "0.64rem", color: "rgba(255,255,255,0.84)", margin: 0, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em" }}>
                     Quick Navigation
                   </p>
                 </div>
               </div>
               
-              {/* Close Button */}
               <button 
                 onClick={() => setIsMobileMenuOpen(false)}
                 style={{
-                  width: "34px", height: "34px", borderRadius: "50%",
-                  background: "var(--glass-hover)", border: "1px solid var(--glass-border)",
-                  color: "var(--text-main)", display: "flex", alignItems: "center", justifyContent: "center",
-                  cursor: "pointer", transition: "all 0.2s"
+                  position: "relative", zIndex: 1,
+                  width: "32px", height: "32px", borderRadius: "50%",
+                  background: "rgba(255,255,255,0.16)", border: "1px solid rgba(255,255,255,0.28)",
+                  color: "#ffffff", display: "flex", alignItems: "center", justifyContent: "center",
+                  cursor: "pointer"
                 }}
               >
                 <Icons.Close />
               </button>
             </div>
 
-            {/* Grid Menu Content */}
-            <div style={{
-              display: "grid", gridTemplateColumns: "repeat(3, 1fr)",
-              gap: "1rem 0.5rem"
+            {/* Body */}
+            <div style={{ padding: "1.25rem 1.25rem 1.35rem", display: "flex", flexDirection: "column", gap: "1.1rem" }}>
+              {/* 3x3 Grid for 9 Admin Sections */}
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.85rem 0.6rem" }}>
+                {navLinks.filter(l => l.name !== "Kiosk").map((link) => {
+                  const isActive = isLinkActive(link.href);
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      style={{
+                        display: "flex", flexDirection: "column", alignItems: "center",
+                        gap: "0.4rem", textDecoration: "none", color: "inherit"
+                      }}
+                    >
+                      <div style={{
+                        width: "60px", height: "60px", borderRadius: "18px",
+                        display: "flex", alignItems: "center", justifyContent: "center",
+                        background: isActive ? "linear-gradient(135deg, #6d28d9, #7c3aed)" : "var(--bg-elevated)",
+                        border: isActive ? "1px solid transparent" : "1px solid var(--glass-border)",
+                        color: isActive ? "#ffffff" : link.color,
+                        boxShadow: isActive ? "0 8px 20px rgba(109, 40, 217, 0.35)" : "var(--glass-shadow)",
+                        transition: "all 0.2s ease"
+                      }}>
+                        <link.icon />
+                      </div>
+                      <span style={{
+                        fontSize: "0.62rem", fontWeight: 800,
+                        textTransform: "uppercase", letterSpacing: "0.05em",
+                        color: isActive ? "var(--brand-primary)" : "var(--text-main)"
+                      }}>
+                        {link.short}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+
+              {/* Featured Kiosk Terminal Pill */}
+              <Link
+                href="/kiosk?from=admin"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="violet-banner"
+                style={{
+                  display: "flex", alignItems: "center", justifyContent: "space-between",
+                  padding: "0.75rem 1rem", borderRadius: "16px",
+                  background: "linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%)",
+                  color: "#ffffff", textDecoration: "none",
+                  boxShadow: "0 6px 18px rgba(109, 40, 217, 0.28)"
+                }}
+              >
+                <span style={{ display: "flex", alignItems: "center", gap: "0.6rem", fontWeight: 800, fontSize: "0.84rem" }}>
+                  <Icons.Kiosk /> Open Attendance Kiosk
+                </span>
+                <span style={{ fontWeight: 900, fontSize: "0.9rem" }}>→</span>
+              </Link>
+
+              {/* Sign Out Footer Pill */}
+              <button
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  handleLogout();
+                }}
+                style={{
+                  width: "100%", display: "flex", alignItems: "center", justifyContent: "center",
+                  gap: "0.55rem", padding: "0.75rem", borderRadius: "999px",
+                  border: "1px solid rgba(244,63,94,0.28)",
+                  background: "rgba(244,63,94,0.08)", color: "var(--status-danger)",
+                  cursor: "pointer", fontWeight: 800, fontSize: "0.8rem",
+                  textTransform: "uppercase", letterSpacing: "0.07em"
+                }}
+              >
+                <Icons.Logout />
+                Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* ── Live App Notifications Modal ── */}
+      {isNotifOpen && (
+        <div className="modal-overlay" onClick={() => setIsNotifOpen(false)}>
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: "100%", maxWidth: "460px", maxHeight: "86vh",
+              background: "var(--surface-overlay)", border: "1px solid var(--glass-border)",
+              borderRadius: "24px", overflow: "hidden",
+              boxShadow: "0 24px 64px rgba(15, 10, 30, 0.45)",
+              display: "flex", flexDirection: "column"
+            }}
+          >
+            <div className="violet-banner" style={{
+              background: "linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%)",
+              padding: "1.15rem 1.35rem", display: "flex", alignItems: "center", justifyContent: "space-between", flexShrink: 0
             }}>
-              {navLinks.map((link) => {
-                const isActive = isLinkActive(link.href);
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    style={{
-                      display: "flex", flexDirection: "column", alignItems: "center",
-                      gap: "0.45rem", textDecoration: "none", color: "inherit"
-                    }}
-                  >
-                    <div style={{
-                      width: "64px", height: "64px", borderRadius: "20px",
-                      display: "flex", alignItems: "center", justifyContent: "center",
-                      background: isActive ? "var(--brand-primary)" : link.bg,
-                      border: `1px solid ${isActive ? "rgba(255,255,255,0.4)" : `${link.color}40`}`,
-                      color: isActive ? "var(--text-on-primary)" : link.color,
-                      boxShadow: isActive ? `0 8px 24px ${link.shadow}` : "var(--glass-shadow)",
-                      transition: "all 0.2s ease"
-                    }}>
-                      <link.icon />
-                    </div>
-                    <span style={{
-                      fontSize: "0.62rem", fontWeight: 800,
-                      textTransform: "uppercase", letterSpacing: "0.05em",
-                      color: isActive ? "var(--brand-primary)" : link.color
-                    }}>
-                      {link.short}
-                    </span>
-                  </Link>
-                );
-              })}
+              <div style={{ display: "flex", alignItems: "center", gap: "0.7rem" }}>
+                <div style={{ width: "38px", height: "38px", borderRadius: "12px", background: "rgba(255,255,255,0.18)", border: "1px solid rgba(255,255,255,0.28)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.15rem" }}>🔔</div>
+                <div>
+                  <h3 style={{ fontSize: "1.1rem", fontWeight: 900, margin: 0, color: "#ffffff" }}>Live Notifications</h3>
+                  <p style={{ fontSize: "0.7rem", color: "rgba(255,255,255,0.84)", margin: 0, fontWeight: 600 }}>Punches, advances, leaves & payroll activity</p>
+                </div>
+              </div>
+              <button onClick={() => setIsNotifOpen(false)} style={{ width: "30px", height: "30px", borderRadius: "50%", border: "1px solid rgba(255,255,255,0.28)", background: "rgba(255,255,255,0.16)", color: "#ffffff", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800 }}>✕</button>
             </div>
 
-            {/* Terminate Session Footer Button */}
-            <button
-              onClick={() => {
-                setIsMobileMenuOpen(false);
-                handleLogout();
-              }}
-              style={{
-                width: "100%", display: "flex", alignItems: "center", justifyContent: "center",
-                gap: "0.6rem", padding: "0.85rem", borderRadius: "16px",
-                border: "1px solid rgba(244,63,94,0.25)",
-                background: "rgba(244,63,94,0.08)", color: "#fb7185",
-                cursor: "pointer", fontWeight: 800, fontSize: "0.8rem",
-                textTransform: "uppercase", letterSpacing: "0.08em",
-                transition: "all 0.2s"
-              }}
-            >
-              <Icons.Logout />
-              Sign Out
-            </button>
+            <div style={{ flex: 1, overflowY: "auto", padding: "1rem 1.2rem", display: "flex", flexDirection: "column", gap: "0.6rem" }}>
+              {notifications.length === 0 ? (
+                <div style={{ textAlign: "center", padding: "2.5rem 1rem", color: "var(--text-muted)", fontSize: "0.85rem" }}>
+                  No recent activity notifications yet.
+                </div>
+              ) : (
+                notifications.map((n) => {
+                  const badgeMap: Record<string, { icon: string; color: string; bg: string }> = {
+                    ATTENDANCE: { icon: "🕒", color: "#059669", bg: "rgba(16,185,129,0.12)" },
+                    BREAK:      { icon: "☕", color: "#d97706", bg: "rgba(245,158,11,0.14)" },
+                    ADVANCE:    { icon: "💳", color: "#e11d48", bg: "rgba(244,63,94,0.12)" },
+                    LEAVE:      { icon: "📝", color: "#4f46e5", bg: "rgba(79,70,229,0.12)" },
+                    PAYROLL:    { icon: "💸", color: "#7c3aed", bg: "rgba(124,58,237,0.14)" },
+                    AUDIT:      { icon: "✏️", color: "#0891b2", bg: "rgba(8,145,178,0.12)" },
+                  };
+                  const s = badgeMap[n.type] || badgeMap.ATTENDANCE;
+                  const timeStr = new Date(n.time).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" });
+                  return (
+                    <Link
+                      key={n.id}
+                      href={n.href}
+                      onClick={() => setIsNotifOpen(false)}
+                      style={{
+                        display: "flex", alignItems: "center", gap: "0.75rem",
+                        padding: "0.7rem 0.85rem", borderRadius: "14px",
+                        background: "var(--bg-elevated)", border: "1px solid var(--glass-border)",
+                        textDecoration: "none", transition: "transform 0.15s ease"
+                      }}
+                    >
+                      <div style={{ width: "36px", height: "36px", borderRadius: "10px", background: s.bg, color: s.color, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1rem", flexShrink: 0 }}>
+                        {s.icon}
+                      </div>
+                      <div style={{ flex: 1, minWidth: 0 }}>
+                        <p style={{ margin: 0, fontSize: "0.82rem", fontWeight: 800, color: "var(--text-main)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{n.title}</p>
+                        <p style={{ margin: "0.1rem 0 0", fontSize: "0.72rem", color: "var(--text-muted)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{n.detail}</p>
+                      </div>
+                      <span style={{ fontSize: "0.66rem", color: "var(--text-muted)", fontWeight: 700, whiteSpace: "nowrap", flexShrink: 0 }}>{timeStr}</span>
+                    </Link>
+                  );
+                })
+              )}
+            </div>
+
+            <div style={{ padding: "0.8rem 1.2rem", borderTop: "1px solid var(--glass-border)", background: "var(--bg-card)", display: "flex", justifyContent: "flex-end" }}>
+              <button onClick={() => setIsNotifOpen(false)} style={{ padding: "0.55rem 1.35rem", borderRadius: "999px", border: "none", background: "linear-gradient(135deg, #6d28d9, #7c3aed)", color: "#ffffff", fontWeight: 800, fontSize: "0.8rem", cursor: "pointer" }}>
+                Close
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -469,6 +609,66 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       {/* ── Main Content ── */}
       <main className="main-content animate-slide-up">
         <div style={{ maxWidth: "1400px", margin: "0 auto" }}>
+          {/* Top Website Header with Notification Bell */}
+          <div className="violet-banner" style={{
+            display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.75rem",
+            padding: "0.75rem 1.15rem", marginBottom: "1.35rem",
+            borderRadius: "18px",
+            background: "linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%)",
+            boxShadow: "0 10px 26px rgba(109, 40, 217, 0.22)",
+            position: "relative", overflow: "hidden"
+          }}>
+            <div style={{ position: "absolute", right: "-15px", top: "-20px", width: "100px", height: "100px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", pointerEvents: "none" }} />
+            <div style={{ display: "flex", alignItems: "center", gap: "0.65rem", position: "relative", zIndex: 1 }}>
+              <div style={{ width: "34px", height: "34px", borderRadius: "10px", background: "rgba(255,255,255,0.18)", border: "1px solid rgba(255,255,255,0.28)", display: "flex", alignItems: "center", justifyContent: "center", color: "#ffffff", fontWeight: 900, fontSize: "0.95rem" }}>
+                F
+              </div>
+              <div>
+                <p style={{ margin: 0, fontSize: "0.92rem", fontWeight: 900, color: "#ffffff", lineHeight: 1.1 }}>
+                  {navLinks.find(l => isLinkActive(l.href))?.name || "Fulbari"}
+                </p>
+                <p style={{ margin: 0, fontSize: "0.66rem", color: "rgba(255,255,255,0.82)", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase" }}>
+                  Fulbari Control Center
+                </p>
+              </div>
+            </div>
+
+            <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", position: "relative", zIndex: 1 }}>
+              <button
+                type="button"
+                onClick={openNotifications}
+                aria-label="Open notifications"
+                style={{
+                  position: "relative",
+                  height: "38px", padding: "0 0.85rem",
+                  borderRadius: "999px",
+                  background: "rgba(255,255,255,0.18)",
+                  border: "1px solid rgba(255,255,255,0.3)",
+                  color: "#ffffff",
+                  cursor: "pointer",
+                  display: "inline-flex", alignItems: "center", gap: "0.4rem",
+                  fontWeight: 800, fontSize: "0.78rem"
+                }}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+                <span>Alerts</span>
+                {unreadCount > 0 && (
+                  <span style={{
+                    minWidth: "18px", height: "18px", padding: "0 5px",
+                    borderRadius: "999px", background: "#f43f5e", color: "#ffffff",
+                    fontSize: "0.66rem", fontWeight: 900,
+                    display: "inline-flex", alignItems: "center", justifyContent: "center"
+                  }}>
+                    {unreadCount > 99 ? "99+" : unreadCount}
+                  </span>
+                )}
+              </button>
+            </div>
+          </div>
+
           {children}
         </div>
       </main>

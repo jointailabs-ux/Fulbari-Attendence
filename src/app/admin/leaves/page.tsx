@@ -94,12 +94,25 @@ export default function AdminLeavesManagement() {
   return (
     <div className="animate-slide-up" style={{ display: "flex", flexDirection: "column", gap: "1.75rem" }}>
       
-      {/* ── Header ── */}
-      <header>
-        <h1 className="text-gradient" style={{ fontSize: "2.5rem", marginBottom: "0.25rem" }}>Leave Requests</h1>
-        <p style={{ color: "var(--text-muted)", fontSize: "0.9rem" }}>
-          Review, approve, or reject employee leave applications. Approved leaves are treated as paid days in the payroll engine.
-        </p>
+      {/* ── Deep Violet Header Banner ── */}
+      <header className="violet-banner" style={{
+        borderRadius: "22px",
+        background: "linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%)",
+        padding: "1.25rem 1.45rem",
+        boxShadow: "0 12px 28px rgba(109, 40, 217, 0.24)",
+        position: "relative", overflow: "hidden",
+        display: "flex", alignItems: "center", gap: "0.85rem"
+      }}>
+        <div style={{ position: "absolute", right: "-20px", top: "-25px", width: "140px", height: "140px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", pointerEvents: "none" }} />
+        <div style={{ width: "46px", height: "46px", borderRadius: "14px", background: "rgba(255,255,255,0.16)", border: "1px solid rgba(255,255,255,0.28)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.35rem", flexShrink: 0, position: "relative", zIndex: 1 }}>
+          📝
+        </div>
+        <div style={{ position: "relative", zIndex: 1 }}>
+          <h1 style={{ fontSize: "1.55rem", fontWeight: 900, margin: 0, color: "#ffffff", fontFamily: "var(--font-heading)" }}>Leave Requests</h1>
+          <p style={{ color: "rgba(255,255,255,0.86)", fontSize: "0.82rem", margin: "0.15rem 0 0 0" }}>
+            Review, approve, or reject employee leave applications. Approved leaves are treated as paid days in payroll.
+          </p>
+        </div>
       </header>
 
       {/* ── Search + Filter Pills ── */}
@@ -107,26 +120,26 @@ export default function AdminLeavesManagement() {
         
         {/* Search */}
         <div style={{ position: "relative", flex: "1", minWidth: "220px" }}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ position: "absolute", left: "0.85rem", top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)", pointerEvents: "none" }}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ position: "absolute", left: "1rem", top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)", pointerEvents: "none" }}>
             <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
           </svg>
           <input
             type="text"
             className="input-modern"
-            placeholder="Search personnel by name…"
+            placeholder="Search personnel by name..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            style={{ paddingLeft: "2.3rem", paddingTop: "0.55rem", paddingBottom: "0.55rem", fontSize: "0.85rem" }}
+            style={{ paddingLeft: "2.5rem", paddingTop: "0.58rem", paddingBottom: "0.58rem", fontSize: "0.85rem", borderRadius: "999px" }}
           />
         </div>
 
         {/* Filter Pills */}
-        <div style={{ display: "flex", gap: "0.3rem", background: "rgba(255,255,255,0.02)", padding: "0.2rem", borderRadius: "10px", border: "1px solid var(--glass-border)", flexWrap: "wrap" }}>
+        <div style={{ display: "flex", gap: "0.45rem", flexWrap: "wrap" }}>
           {[
-            { id: "ALL", label: "All", color: "var(--text-main)", bg: "transparent" },
-            { id: "PENDING", label: "Pending", color: "#fb923c", bg: "rgba(251,146,60,0.12)" },
-            { id: "APPROVED", label: "Approved", color: "#10b981", bg: "rgba(16,185,129,0.12)" },
-            { id: "REJECTED", label: "Rejected", color: "#f43f5e", bg: "rgba(244,63,94,0.12)" },
+            { id: "ALL", label: "All", color: "#ffffff", bg: "linear-gradient(135deg, #6d28d9, #7c3aed)", border: "transparent" },
+            { id: "PENDING", label: "Pending", color: "var(--status-warning)", bg: "rgba(245,158,11,0.14)", border: "rgba(245,158,11,0.35)" },
+            { id: "APPROVED", label: "Approved", color: "var(--status-success)", bg: "rgba(16,185,129,0.14)", border: "rgba(16,185,129,0.35)" },
+            { id: "REJECTED", label: "Rejected", color: "var(--status-danger)", bg: "rgba(244,63,94,0.14)", border: "rgba(244,63,94,0.35)" },
           ].map((tab) => {
             const isActive = filterStatus === tab.id;
             return (
@@ -135,10 +148,12 @@ export default function AdminLeavesManagement() {
                 type="button"
                 onClick={() => setFilterStatus(tab.id as any)}
                 style={{
-                  padding: "0.4rem 0.85rem", borderRadius: "8px", border: "none", cursor: "pointer",
-                  fontWeight: 800, fontSize: "0.75rem", fontFamily: "var(--font-heading)",
-                  background: isActive ? tab.bg || "rgba(255,255,255,0.05)" : "transparent",
+                  padding: "0.42rem 0.9rem", borderRadius: "999px",
+                  border: isActive ? `1px solid ${tab.border}` : "1px solid var(--glass-border)",
+                  cursor: "pointer", fontWeight: 800, fontSize: "0.78rem", fontFamily: "var(--font-heading)",
+                  background: isActive ? tab.bg : "var(--bg-card)",
                   color: isActive ? tab.color : "var(--text-muted)",
+                  boxShadow: isActive && tab.id === "ALL" ? "0 4px 12px rgba(109, 40, 217, 0.28)" : "var(--glass-shadow)",
                   transition: "all 0.2s ease",
                 }}
               >
@@ -214,31 +229,31 @@ export default function AdminLeavesManagement() {
                 {/* Date range details */}
                 <div style={{
                   display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.5rem",
-                  background: "rgba(0,0,0,0.2)", padding: "0.65rem 0.85rem", borderRadius: "12px",
-                  border: "1px solid rgba(255,255,255,0.03)"
+                  background: "var(--bg-elevated)", padding: "0.7rem 0.85rem", borderRadius: "14px",
+                  border: "1px solid var(--glass-border)"
                 }}>
                   <div>
                     <span style={{ display: "block", fontSize: "0.6rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Start Date</span>
-                    <span style={{ fontSize: "0.8rem", fontWeight: 700, fontFamily: "monospace" }}>{startStr}</span>
+                    <span style={{ fontSize: "0.8rem", fontWeight: 800, fontFamily: "monospace", color: "var(--text-main)" }}>{startStr}</span>
                   </div>
                   <div>
                     <span style={{ display: "block", fontSize: "0.6rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>End Date</span>
-                    <span style={{ fontSize: "0.8rem", fontWeight: 700, fontFamily: "monospace" }}>{endStr}</span>
+                    <span style={{ fontSize: "0.8rem", fontWeight: 800, fontFamily: "monospace", color: "var(--text-main)" }}>{endStr}</span>
                   </div>
                 </div>
 
                 {/* Reason description box */}
-                <div style={{ background: "rgba(255,255,255,0.02)", padding: "0.65rem 0.75rem", borderRadius: "12px", border: "1px solid var(--glass-border)" }}>
+                <div style={{ background: "var(--bg-elevated)", padding: "0.7rem 0.85rem", borderRadius: "14px", border: "1px solid var(--glass-border)" }}>
                   <span style={{ display: "block", fontSize: "0.6rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.2rem" }}>
                     Reason & Duration ({req.type === "FULL" ? "Full Day" : "Half Day"})
                   </span>
-                  <p style={{ fontSize: "0.78rem", color: "var(--text-main)", margin: 0 }}>{req.reason}</p>
+                  <p style={{ fontSize: "0.8rem", color: "var(--text-main)", margin: 0 }}>{req.reason}</p>
                 </div>
 
                 {/* Footer status / review buttons */}
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.5rem", marginTop: "0.25rem" }}>
                   <span style={{
-                    padding: "0.25rem 0.6rem", borderRadius: "6px",
+                    padding: "0.28rem 0.7rem", borderRadius: "999px",
                     background: statusColors.bg, border: `1px solid ${statusColors.border}`,
                     fontSize: "0.7rem", fontWeight: 800, color: statusColors.text
                   }}>
@@ -246,28 +261,25 @@ export default function AdminLeavesManagement() {
                   </span>
 
                   {req.status === "PENDING" && (
-                    <div style={{ display: "flex", gap: "0.4rem" }}>
+                    <div style={{ display: "flex", gap: "0.45rem" }}>
                       <button
                         onClick={() => handleReview(req.id, "REJECTED")}
                         style={{
-                          padding: "0.4rem 0.8rem", borderRadius: "8px",
-                          border: "1px solid rgba(244,63,94,0.25)", background: "rgba(244,63,94,0.05)",
-                          color: "#f43f5e", cursor: "pointer", fontSize: "0.75rem", fontWeight: 800, transition: "all 0.2s"
+                          padding: "0.45rem 0.9rem", borderRadius: "999px",
+                          border: "1px solid rgba(244,63,94,0.28)", background: "rgba(244,63,94,0.08)",
+                          color: "var(--status-danger)", cursor: "pointer", fontSize: "0.75rem", fontWeight: 800
                         }}
-                        onMouseEnter={e => e.currentTarget.style.background = "rgba(244,63,94,0.12)"}
-                        onMouseLeave={e => e.currentTarget.style.background = "rgba(244,63,94,0.05)"}
                       >
                         Reject
                       </button>
                       <button
                         onClick={() => handleReview(req.id, "APPROVED")}
                         style={{
-                          padding: "0.4rem 0.8rem", borderRadius: "8px",
-                          border: "1px solid rgba(16,185,129,0.3)", background: "rgba(16,185,129,0.1)",
-                          color: "#10b981", cursor: "pointer", fontSize: "0.75rem", fontWeight: 800, transition: "all 0.2s"
+                          padding: "0.45rem 0.95rem", borderRadius: "999px",
+                          border: "none", background: "linear-gradient(135deg, #059669, #10b981)",
+                          color: "#ffffff", cursor: "pointer", fontSize: "0.75rem", fontWeight: 800,
+                          boxShadow: "0 4px 12px rgba(5, 150, 105, 0.25)"
                         }}
-                        onMouseEnter={e => e.currentTarget.style.background = "rgba(16,185,129,0.18)"}
-                        onMouseLeave={e => e.currentTarget.style.background = "rgba(16,185,129,0.1)"}
                       >
                         Approve
                       </button>

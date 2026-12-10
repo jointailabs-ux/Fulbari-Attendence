@@ -152,19 +152,44 @@ export default function FinancialsManagement() {
   return (
     <div className="animate-slide-up" style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
       
-      {/* ── Header ── */}
-      <header style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
-        <div>
-          <h1 className="text-gradient" style={{ fontSize: '2.5rem', marginBottom: '0.25rem' }}>Advance Ledger</h1>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem' }}>
-            Outstanding: <span style={{ color: 'var(--brand-secondary)', fontWeight: 800 }}>₹{totalOutstanding.toLocaleString("en-IN")}</span> across {activeAdvances.length} active settlements
-          </p>
+      {/* ── Deep Violet Header Banner ── */}
+      <header className="violet-banner" style={{
+        borderRadius: "22px",
+        background: "linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%)",
+        padding: "1.25rem 1.45rem",
+        boxShadow: "0 12px 28px rgba(109, 40, 217, 0.24)",
+        position: "relative", overflow: "hidden",
+        display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem"
+      }}>
+        <div style={{ position: "absolute", right: "-20px", top: "-25px", width: "140px", height: "140px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", pointerEvents: "none" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: "0.85rem", position: "relative", zIndex: 1 }}>
+          <div style={{ width: "46px", height: "46px", borderRadius: "14px", background: "rgba(255,255,255,0.16)", border: "1px solid rgba(255,255,255,0.28)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.35rem", flexShrink: 0 }}>
+            💳
+          </div>
+          <div>
+            <h1 style={{ fontSize: "1.55rem", fontWeight: 900, margin: 0, color: "#ffffff", fontFamily: "var(--font-heading)" }}>Advance Ledger</h1>
+            <p style={{ color: "rgba(255,255,255,0.88)", fontSize: "0.82rem", margin: "0.15rem 0 0 0", fontWeight: 600 }}>
+              Outstanding: <strong style={{ color: "#fecdd3" }}>₹{totalOutstanding.toLocaleString("en-IN")}</strong> across {activeAdvances.length} active settlements
+            </p>
+          </div>
         </div>
-        <div style={{ display: 'flex', gap: '0.75rem' }}>
-          <Link href="/admin/payroll" className="btn-modern btn-secondary" style={{ padding: '0.6rem 1.25rem', fontSize: '0.85rem' }}>
-             Payroll Engine
+        <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap", position: "relative", zIndex: 1 }}>
+          <Link href="/admin/payroll" style={{
+            padding: "0.52rem 1rem", fontSize: "0.82rem", fontWeight: 800,
+            borderRadius: "999px", border: "1px solid rgba(255,255,255,0.32)",
+            background: "rgba(255,255,255,0.16)", color: "#ffffff"
+          }}>
+            Payroll Engine
           </Link>
-          <button className="btn-modern btn-primary" onClick={() => setIsModalOpen(true)} style={{ padding: '0.6rem 1.25rem', fontSize: '0.85rem' }}>
+          <button
+            onClick={() => setIsModalOpen(true)}
+            style={{
+              padding: "0.52rem 1.15rem", fontSize: "0.82rem", fontWeight: 900,
+              borderRadius: "999px", border: "none", cursor: "pointer",
+              background: "rgba(255,255,255,0.95)", color: "#4c1d95",
+              boxShadow: "0 4px 12px rgba(0,0,0,0.16)"
+            }}
+          >
             + Log Advance
           </button>
         </div>
@@ -172,16 +197,16 @@ export default function FinancialsManagement() {
 
       {/* ── Global Search Filter Bar ── */}
       <div style={{ position: "relative", width: "100%", maxWidth: "450px" }}>
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ position: "absolute", left: "0.85rem", top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)", pointerEvents: "none" }}>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ position: "absolute", left: "1rem", top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)", pointerEvents: "none" }}>
           <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
         </svg>
         <input
           type="text"
           className="input-modern"
-          placeholder="Search personnel by name…"
+          placeholder="Search personnel by name..."
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          style={{ paddingLeft: "2.3rem", paddingTop: "0.55rem", paddingBottom: "0.55rem", fontSize: "0.85rem" }}
+          style={{ paddingLeft: "2.5rem", paddingTop: "0.58rem", paddingBottom: "0.58rem", fontSize: "0.85rem", borderRadius: "999px" }}
         />
       </div>
 
@@ -244,9 +269,9 @@ export default function FinancialsManagement() {
                   </div>
 
                   {/* Deduction Target Month Display */}
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.4rem 0.65rem", background: "rgba(255,255,255,0.02)", borderRadius: "8px", border: "1px solid rgba(255,255,255,0.05)", fontSize: "0.72rem" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.5rem 0.75rem", background: "var(--bg-elevated)", borderRadius: "12px", border: "1px solid var(--glass-border)", fontSize: "0.72rem" }}>
                     <span style={{ color: "var(--text-muted)", fontWeight: 700 }}>CUTS FROM PAYSLIP:</span>
-                    <span style={{ fontWeight: 800, color: adv.targetMonthYear ? "var(--brand-primary-light)" : "var(--status-info)", background: adv.targetMonthYear ? "var(--glass-hover)" : "rgba(56,189,248,0.12)", padding: "0.2rem 0.5rem", borderRadius: "6px" }}>
+                    <span style={{ fontWeight: 800, color: adv.targetMonthYear ? "var(--brand-primary-light)" : "var(--status-info)", background: adv.targetMonthYear ? "rgba(124,58,237,0.12)" : "rgba(56,189,248,0.12)", padding: "0.2rem 0.55rem", borderRadius: "999px" }}>
                       {adv.targetMonthYear ? formatYM(adv.targetMonthYear) : `Auto (${new Date(adv.date).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })})`}
                     </span>
                   </div>
@@ -255,24 +280,20 @@ export default function FinancialsManagement() {
                     <button
                       onClick={() => { setEditingAdv(adv); setIsEditModalOpen(true); }}
                       style={{
-                        flex: 1, padding: "0.45rem", borderRadius: "8px", border: "1px solid var(--glass-border-hover)",
-                        background: "var(--glass-hover)", color: "var(--brand-primary-light)", cursor: "pointer",
-                        fontSize: "0.75rem", fontWeight: 700, transition: "all 0.2s"
+                        flex: 1, padding: "0.5rem", borderRadius: "999px", border: "none",
+                        background: "linear-gradient(135deg, #6d28d9, #7c3aed)", color: "#ffffff", cursor: "pointer",
+                        fontSize: "0.75rem", fontWeight: 800, boxShadow: "0 4px 12px rgba(109, 40, 217, 0.25)"
                       }}
-                      onMouseEnter={e => { e.currentTarget.style.background = "rgba(139,92,246,0.2)"; }}
-                      onMouseLeave={e => { e.currentTarget.style.background = "rgba(139,92,246,0.1)"; }}
                     >
                       ✏️ Adjust / Change Month
                     </button>
                     <button
                       onClick={() => toggleActive(adv)}
                       style={{
-                        padding: "0.45rem 0.75rem", borderRadius: "8px", border: "1px solid rgba(244,63,94,0.15)",
-                        background: "rgba(244,63,94,0.05)", color: "var(--brand-secondary)", cursor: "pointer",
-                        fontSize: "0.75rem", fontWeight: 700, transition: "all 0.2s"
+                        padding: "0.5rem 0.9rem", borderRadius: "999px", border: "1px solid rgba(244,63,94,0.25)",
+                        background: "rgba(244,63,94,0.08)", color: "var(--status-danger)", cursor: "pointer",
+                        fontSize: "0.75rem", fontWeight: 800
                       }}
-                      onMouseEnter={e => e.currentTarget.style.background = "rgba(244,63,94,0.12)"}
-                      onMouseLeave={e => e.currentTarget.style.background = "rgba(244,63,94,0.05)"}
                     >
                       Void
                     </button>

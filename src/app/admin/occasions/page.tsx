@@ -328,28 +328,34 @@ export default function OccasionsCalendarPage() {
         }
       `}</style>
 
-      {/* ── Page Header ── */}
-      <header className="occasion-header">
-        <div>
-          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.25rem" }}>
-            <span style={{ fontSize: "1.3rem" }}>🌟</span>
-            <span style={{ fontSize: "0.72rem", fontWeight: 800, color: "var(--brand-primary-light)", letterSpacing: "0.08em", textTransform: "uppercase" }}>
-              Peak Attendance Policy
-            </span>
+      {/* ── Deep Violet Header Banner ── */}
+      <header className="violet-banner occasion-header" style={{
+        borderRadius: "22px",
+        background: "linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%)",
+        padding: "1.25rem 1.45rem",
+        boxShadow: "0 12px 28px rgba(109, 40, 217, 0.24)",
+        position: "relative", overflow: "hidden",
+        alignItems: "center"
+      }}>
+        <div style={{ position: "absolute", right: "-20px", top: "-25px", width: "140px", height: "140px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", pointerEvents: "none" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: "0.85rem", position: "relative", zIndex: 1 }}>
+          <div style={{ width: "46px", height: "46px", borderRadius: "14px", background: "rgba(255,255,255,0.16)", border: "1px solid rgba(255,255,255,0.28)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.35rem", flexShrink: 0 }}>
+            🌟
           </div>
-          <h1 className="text-gradient" style={{ fontSize: "2.4rem", margin: 0, fontWeight: 900, letterSpacing: "-0.02em" }}>
-            Occasions & Weekend Rules
-          </h1>
-          <p style={{ color: "var(--text-muted)", fontSize: "0.82rem", marginTop: "0.3rem", maxWidth: "650px", lineHeight: 1.45 }}>
-            Absences on <strong style={{ color: "var(--text-main)" }}>Saturdays, Sundays</strong>, and marked <strong style={{ color: "var(--text-main)" }}>Occasion Days</strong> cut <strong style={{ color: "var(--brand-primary-light)" }}>1.5 days</strong> of leave instead of 1 day.
-          </p>
+          <div>
+            <h1 style={{ fontSize: "1.55rem", margin: 0, fontWeight: 900, color: "#ffffff", fontFamily: "var(--font-heading)" }}>
+              Occasions & Weekend Rules
+            </h1>
+            <p style={{ color: "rgba(255,255,255,0.86)", fontSize: "0.8rem", margin: "0.2rem 0 0 0", maxWidth: "620px", lineHeight: 1.4 }}>
+              Absences on Saturdays, Sundays, and marked Occasion Days count as <strong>1.5 days</strong> of leave.
+            </p>
+          </div>
         </div>
 
         {/* Month Selector */}
-        <div style={{ display: "flex", gap: "0.4rem", alignItems: "center", background: "rgba(255,255,255,0.03)", padding: "0.35rem", borderRadius: "12px", border: "1px solid var(--glass-border)" }}>
+        <div style={{ display: "flex", gap: "0.35rem", alignItems: "center", background: "rgba(255,255,255,0.16)", padding: "0.35rem 0.45rem", borderRadius: "999px", border: "1px solid rgba(255,255,255,0.28)", position: "relative", zIndex: 1 }}>
           <button
-            className="btn-modern btn-secondary"
-            style={{ padding: "0.4rem 0.75rem", minWidth: "auto", borderRadius: "8px", fontWeight: 800 }}
+            style={{ padding: "0.32rem 0.65rem", borderRadius: "999px", border: "none", background: "rgba(255,255,255,0.18)", color: "#ffffff", fontWeight: 900, cursor: "pointer" }}
             onClick={() => {
               const d = new Date(year, month - 2);
               setCurrentMonth(d.toISOString().slice(0, 7));
@@ -359,14 +365,12 @@ export default function OccasionsCalendarPage() {
           </button>
           <input
             type="month"
-            className="input-modern"
-            style={{ width: "auto", padding: "0.4rem 0.6rem", border: "none", background: "transparent", fontWeight: "800", fontSize: "0.9rem", color: "var(--text-main)" }}
+            style={{ width: "auto", padding: "0.3rem 0.5rem", border: "none", background: "transparent", fontWeight: "800", fontSize: "0.86rem", color: "#ffffff", outline: "none", colorScheme: "dark" }}
             value={currentMonth}
             onChange={(e) => setCurrentMonth(e.target.value)}
           />
           <button
-            className="btn-modern btn-secondary"
-            style={{ padding: "0.4rem 0.75rem", minWidth: "auto", borderRadius: "8px", fontWeight: 800 }}
+            style={{ padding: "0.32rem 0.65rem", borderRadius: "999px", border: "none", background: "rgba(255,255,255,0.18)", color: "#ffffff", fontWeight: 900, cursor: "pointer" }}
             onClick={() => {
               const d = new Date(year, month);
               setCurrentMonth(d.toISOString().slice(0, 7));
