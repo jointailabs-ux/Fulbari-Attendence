@@ -42,18 +42,18 @@
   --brand-primary: #694b91;
   --brand-primary-light: #5d427f;
   --brand-secondary: #b84d58;
-  --brand-accent: #694b91;
-  --bg-dark: #f5f4f6;
+  --brand-accent: #28796f;
+  --bg-dark: #f3f5f8;
   --bg-surface: #ffffff;
   --bg-card: #ffffff;
-  --bg-elevated: #f0eef2;
-  --text-main: #262329;
-  --text-muted: #625e67;
+  --bg-elevated: #edf1f6;
+  --text-main: #252b36;
+  --text-muted: #5d6674;
   --text-on-primary: #ffffff;
-  --glass-hover: rgba(38, 35, 41, 0.035);
-  --glass-border: rgba(38, 35, 41, 0.1);
+  --glass-hover: rgba(44, 59, 80, 0.035);
+  --glass-border: rgba(50, 65, 88, 0.12);
   --glass-border-hover: rgba(105, 75, 145, 0.26);
-  --glass-shadow: 0 6px 20px rgba(30, 25, 35, 0.06);
+  --glass-shadow: 0 6px 20px rgba(33, 50, 73, 0.07);
   --surface-overlay: #ffffff;
   --input-background: #ffffff;
   --table-background: #ffffff;
@@ -64,6 +64,58 @@
   --status-danger: #ad3f49;
   --status-warning: #986421;
   --status-info: #4c6287;
+}
+
+.dashboard-stat {
+  --stat-accent: var(--brand-primary-light);
+  --stat-soft: var(--glass-hover);
+  --stat-border: var(--glass-border);
+}
+
+:root[data-theme="light"] .dashboard-stat[data-tone="teal"] {
+  --stat-accent: #2e766e;
+  --stat-soft: #e9f4f1;
+  --stat-border: #c9e2dc;
+}
+
+:root[data-theme="light"] .dashboard-stat[data-tone="amber"] {
+  --stat-accent: #95611e;
+  --stat-soft: #fbf2e3;
+  --stat-border: #ebd7b7;
+}
+
+:root[data-theme="light"] .dashboard-stat[data-tone="green"] {
+  --stat-accent: #34764f;
+  --stat-soft: #edf5ef;
+  --stat-border: #cfdfd2;
+}
+
+:root[data-theme="light"] .dashboard-stat[data-tone="blue"] {
+  --stat-accent: #416b93;
+  --stat-soft: #edf3f9;
+  --stat-border: #d0deec;
+}
+
+:root[data-theme="light"] .dashboard-stat[data-tone="violet"] {
+  --stat-accent: #694b91;
+  --stat-soft: #f3eef8;
+  --stat-border: #ddd0eb;
+}
+
+:root[data-theme="light"] .dashboard-stat[data-tone="rose"] {
+  --stat-accent: #99515e;
+  --stat-soft: #f8edef;
+  --stat-border: #ebd4d9;
+}
+
+.dashboard-stat-accent {
+  background: var(--stat-accent);
+}
+
+.dashboard-stat-icon {
+  background: var(--stat-soft);
+  border-color: var(--stat-border);
+  color: var(--stat-accent);
 }
 
 * {

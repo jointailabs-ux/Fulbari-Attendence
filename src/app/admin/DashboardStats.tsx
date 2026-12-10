@@ -82,18 +82,21 @@ export default function DashboardStats({
       count: activeStaff.length,
       data: activeStaff,
       icon: SVGIcons.Active,
+      tone: "teal",
     },
     {
       label: "On Break Today",
       count: onBreakStaff.length,
       data: onBreakStaff,
       icon: SVGIcons.Break,
+      tone: "amber",
     },
     {
       label: "Salary Paid This Month",
       count: `₹${totalMonthlyExpense.toLocaleString("en-IN")}`,
       data: [],
       icon: SVGIcons.Paid,
+      tone: "green",
       noModal: true
     },
     {
@@ -101,6 +104,7 @@ export default function DashboardStats({
       count: `₹${totalAdvancesThisMonth.toLocaleString("en-IN")}`,
       data: [],
       icon: SVGIcons.AdvanceMonth,
+      tone: "blue",
       noModal: true
     },
     {
@@ -108,6 +112,7 @@ export default function DashboardStats({
       count: `₹${Math.max(0, totalExpectedSalary - (totalPendingAdvancesAmount || 0)).toLocaleString("en-IN")}`,
       data: [],
       icon: SVGIcons.NetPay,
+      tone: "violet",
       noModal: true
     },
     {
@@ -115,6 +120,7 @@ export default function DashboardStats({
       count: `₹${(totalPendingAdvancesAmount || 0).toLocaleString("en-IN")}`,
       data: pendingAdvances,
       icon: SVGIcons.Debt,
+      tone: "rose",
     },
   ];
 
@@ -125,15 +131,13 @@ export default function DashboardStats({
           return (
             <div
               key={stat.label}
-              className="glass"
+              className="glass dashboard-stat"
+              data-tone={stat.tone}
               style={{
                 cursor: stat.noModal ? "default" : "pointer",
                 position: "relative",
                 overflow: "hidden",
                 borderRadius: "18px",
-                background: "rgba(12,12,18,0.7)",
-                border: "1px solid rgba(255,255,255,0.07)",
-                backdropFilter: "blur(20px)",
                 padding: "1.25rem 1.4rem",
                 display: "flex",
                 flexDirection: "column",
@@ -156,8 +160,7 @@ export default function DashboardStats({
               {/* Colored top accent bar */}
               <div style={{
                 position: "absolute", top: 0, left: 0, right: 0, height: "3px",
-                background: "var(--brand-primary)"
-              }} />
+              }} className="dashboard-stat-accent" />
 
               {/* Upper row: Label + Icon */}
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginTop: "0.25rem" }}>
@@ -169,12 +172,10 @@ export default function DashboardStats({
                 </span>
                 
                 {/* SVG Icon Box */}
-                <div style={{
+                <div className="dashboard-stat-icon" style={{
                   width: "36px", height: "36px", borderRadius: "10px",
-                  background: "var(--glass-hover)",
-                  border: "1px solid var(--glass-border)", color: "var(--brand-primary-light)",
+                  border: "1px solid",
                   display: "flex", alignItems: "center", justifyContent: "center",
-                  boxShadow: "none"
                 }}>
                   <stat.icon />
                 </div>
