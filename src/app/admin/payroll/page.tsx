@@ -701,22 +701,22 @@ export default function PayrollCalculationPage() {
                             <strong style={{ color: "var(--brand-primary-light)" }}> = {weightedLeaves}w | {freeLeavesUsedCount}w covered free ({freeLeaves} earned), {unpaidAbsences}w excess</strong>
                           </div>
                         ) : (
-                          <div style={{ fontSize: "0.65rem", color: "#10b981", padding: "0.25rem 0.5rem", background: "rgba(16,185,129,0.04)", borderRadius: "6px" }}>
+                          <div style={{ fontSize: "0.65rem", color: "var(--status-success)", padding: "0.25rem 0.5rem", background: "rgba(16,185,129,0.08)", borderRadius: "6px" }}>
                             ✨ <strong>0 absences</strong> — Perfect attendance across completed days!
                           </div>
                         )}
 
                         {/* Row 1: Shift Pay */}
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.4rem 0.7rem", background: "rgba(16,185,129,0.07)", border: "1px solid rgba(16,185,129,0.2)", borderRadius: "8px", fontSize: "0.72rem" }}>
-                          <span style={{ color: "var(--text-muted)" }}>⚡ <strong style={{ color: "#10b981" }}>Shift Pay</strong> — {daysPresent} days worked × ₹{dailyWage}</span>
-                          <span style={{ fontWeight: 900, color: "#10b981", fontFamily: "monospace" }}>+ ₹{workedGross.toLocaleString("en-IN")}</span>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.4rem 0.7rem", background: "rgba(16,185,129,0.08)", border: "1px solid rgba(16,185,129,0.28)", borderRadius: "8px", fontSize: "0.72rem" }}>
+                          <span style={{ color: "var(--text-muted)" }}>⚡ <strong style={{ color: "var(--status-success)" }}>Shift Pay</strong> — {daysPresent} days worked × ₹{dailyWage}</span>
+                          <span style={{ fontWeight: 900, color: "var(--status-success)", fontFamily: "monospace" }}>+ ₹{workedGross.toLocaleString("en-IN")}</span>
                         </div>
 
                         {/* Row 2: Paid Leave Pay (if any leaves covered) */}
                         {freeLeavesUsedCount > 0 && (
-                          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.4rem 0.7rem", background: "rgba(52,211,153,0.07)", border: "1px solid rgba(52,211,153,0.2)", borderRadius: "8px", fontSize: "0.72rem" }}>
-                            <span style={{ color: "var(--text-muted)" }}>🎁 <strong style={{ color: "#34d399" }}>Paid Leave Pay</strong> — {freeLeavesUsedCount} absent days covered by earned leave × ₹{dailyWage}</span>
-                            <span style={{ fontWeight: 900, color: "#34d399", fontFamily: "monospace" }}>+ ₹{freeLeaveAmount.toLocaleString("en-IN")}</span>
+                          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.4rem 0.7rem", background: "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.28)", borderRadius: "8px", fontSize: "0.72rem" }}>
+                            <span style={{ color: "var(--text-muted)" }}>🎁 <strong style={{ color: "var(--status-success)" }}>Paid Leave Pay</strong> — {freeLeavesUsedCount} absent days covered by earned leave × ₹{dailyWage}</span>
+                            <span style={{ fontWeight: 900, color: "var(--status-success)", fontFamily: "monospace" }}>+ ₹{freeLeaveAmount.toLocaleString("en-IN")}</span>
                           </div>
                         )}
 
@@ -756,10 +756,10 @@ export default function PayrollCalculationPage() {
                                 ⏳ Today is the last day (Shift: {r.todayShiftStatus.shiftHours}) · {unusedFreeLeaves} earned leaves available
                               </div>
                               <div style={{ marginBottom: "0.15rem" }}>
-                                • If staff works today: <strong>₹{workShiftPay.toLocaleString("en-IN")}</strong> shift pay ({daysPresent + 1}d) {freeLeaveAmount > 0 ? `+ <strong>₹${freeLeaveAmount.toLocaleString("en-IN")}</strong> paid leave (${freeLeavesUsedCount}d) ` : ""}+ <strong>₹{workUnusedPay.toLocaleString("en-IN")}</strong> unused leave pay ({unusedFreeLeaves}d) = <strong style={{ color: "#38bdf8" }}>₹{workGross.toLocaleString("en-IN")} Gross</strong>
+                                • If staff works today: <strong>₹{workShiftPay.toLocaleString("en-IN")}</strong> shift pay ({daysPresent + 1}d) {freeLeaveAmount > 0 ? `+ <strong>₹${freeLeaveAmount.toLocaleString("en-IN")}</strong> paid leave (${freeLeavesUsedCount}d) ` : ""}+ <strong>₹{workUnusedPay.toLocaleString("en-IN")}</strong> unused leave pay ({unusedFreeLeaves}d) = <strong style={{ color: "var(--status-info)" }}>₹{workGross.toLocaleString("en-IN")} Gross</strong>
                               </div>
                               <div>
-                                • If staff takes leave on 31st: <strong>₹{leaveShiftPay.toLocaleString("en-IN")}</strong> shift pay ({daysPresent}d) + <strong>₹{leavePaidLeaveAmt.toLocaleString("en-IN")}</strong> paid leave ({totalPaidLeavesCount}d) {remUnusedLeaves > 0 ? `+ <strong>₹${leaveUnusedPay.toLocaleString("en-IN")}</strong> unused leave pay (${remUnusedLeaves}d) ` : ""}= <strong style={{ color: "#38bdf8" }}>₹{leaveGross.toLocaleString("en-IN")} Gross</strong>
+                                • If staff takes leave on 31st: <strong>₹{leaveShiftPay.toLocaleString("en-IN")}</strong> shift pay ({daysPresent}d) + <strong>₹{leavePaidLeaveAmt.toLocaleString("en-IN")}</strong> paid leave ({totalPaidLeavesCount}d) {remUnusedLeaves > 0 ? `+ <strong>₹${leaveUnusedPay.toLocaleString("en-IN")}</strong> unused leave pay (${remUnusedLeaves}d) ` : ""}= <strong style={{ color: "var(--status-info)" }}>₹{leaveGross.toLocaleString("en-IN")} Gross</strong>
                               </div>
                               <div style={{ color: "var(--text-muted)", fontSize: "0.62rem", marginTop: "0.25rem" }}>
                                 ℹ️ Unused leave pay activates once the last day shift starts.
@@ -769,14 +769,14 @@ export default function PayrollCalculationPage() {
                         })()}
 
                         {/* Result */}
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.5rem 0.7rem", background: "rgba(56,189,248,0.06)", border: "1px solid rgba(56,189,248,0.2)", borderRadius: "8px" }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.5rem 0.7rem", background: "rgba(37,99,235,0.08)", border: "1px solid rgba(37,99,235,0.28)", borderRadius: "8px" }}>
                           <div>
-                            <span style={{ fontSize: "0.62rem", color: "#38bdf8", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.05em" }}>= Gross Salary Earned</span>
+                            <span style={{ fontSize: "0.62rem", color: "var(--status-info)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.05em" }}>= Gross Salary Earned</span>
                             <span style={{ fontSize: "0.58rem", color: "var(--text-muted)", marginLeft: "0.4rem" }}>
                               ₹{workedGross.toLocaleString("en-IN")} {freeLeaveAmount > 0 ? `+ ₹${freeLeaveAmount.toLocaleString("en-IN")}` : ""} {unusedLeaveAmount > 0 ? `+ ₹${unusedLeaveAmount.toLocaleString("en-IN")}` : ""} − ₹{absencePenaltyAmount.toLocaleString("en-IN")}
                             </span>
                           </div>
-                          <span style={{ fontSize: "1.05rem", fontWeight: 900, color: earnedGross >= 0 ? "#38bdf8" : "#fb7185", fontFamily: "monospace" }}>
+                          <span style={{ fontSize: "1.05rem", fontWeight: 900, color: earnedGross >= 0 ? "var(--status-info)" : "var(--status-danger)", fontFamily: "monospace" }}>
                             {earnedGross < 0 ? "-" : ""}₹{Math.abs(earnedGross).toLocaleString("en-IN")}
                           </span>
                         </div>
@@ -790,7 +790,7 @@ export default function PayrollCalculationPage() {
                         </div>
                         <div style={{ padding: "0.35rem 0.55rem", background: "var(--glass-hover)", borderRadius: "7px", border: "1px solid var(--glass-border)" }}>
                           <span style={{ display: "block", fontSize: "0.55rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Days Worked</span>
-                          <span style={{ fontWeight: 800, color: "#10b981" }}>{daysPresent} / {totalDays}</span>
+                          <span style={{ fontWeight: 800, color: "var(--status-success)" }}>{daysPresent} / {totalDays}</span>
                         </div>
                         <div style={{ padding: "0.35rem 0.55rem", background: "var(--glass-hover)", borderRadius: "7px", border: "1px solid var(--glass-border)" }}>
                           <span style={{ display: "block", fontSize: "0.55rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Leave Earned</span>
@@ -843,15 +843,15 @@ export default function PayrollCalculationPage() {
                               <span style={{ fontSize: "0.85rem", fontWeight: 800, color: "#fb7185" }}>−₹{r.simplePf}</span>
                             </div>
                           )}
-                          {!pfEnabled && <span style={{ fontSize: "0.75rem", color: "rgba(16,185,129,0.7)", fontWeight: 700 }}>✓ Zero advance debt</span>}
+                          {!pfEnabled && <span style={{ fontSize: "0.75rem", color: "var(--status-success)", fontWeight: 700 }}>✓ Zero advance debt</span>}
                         </div>
                       )}
 
                       {/* Net Payable by Owner + Release Action */}
                       <div style={{ display: "flex", alignItems: "center", gap: "0.85rem", marginLeft: "auto" }}>
-                        <div style={{ textAlign: "right", padding: "0.35rem 0.75rem", background: "rgba(16,185,129,0.08)", border: "1px solid rgba(16,185,129,0.3)", borderRadius: "10px" }}>
-                          <span style={{ display: "block", fontSize: "0.58rem", color: "#10b981", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em" }}>Owner Has to Pay</span>
-                          <span style={{ fontSize: "1.45rem", fontWeight: 900, color: netToPay > 0 ? "#10b981" : "#fb7185", fontFamily: "monospace" }}>₹{netToPay.toLocaleString("en-IN")}</span>
+                        <div style={{ textAlign: "right", padding: "0.35rem 0.75rem", background: "rgba(16,185,129,0.09)", border: "1px solid rgba(16,185,129,0.35)", borderRadius: "10px" }}>
+                          <span style={{ display: "block", fontSize: "0.58rem", color: "var(--status-success)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em" }}>Owner Has to Pay</span>
+                          <span style={{ fontSize: "1.45rem", fontWeight: 900, color: netToPay > 0 ? "var(--status-success)" : "var(--status-danger)", fontFamily: "monospace" }}>₹{netToPay.toLocaleString("en-IN")}</span>
                         </div>
                         <button className="btn-modern btn-primary" onClick={() => handleRelease(r)} style={{ padding: "0.65rem 1.4rem", fontSize: "0.82rem", fontWeight: 800, whiteSpace: "nowrap" }}>
                           Release →
