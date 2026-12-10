@@ -3,7 +3,12 @@
 import React, { useEffect, useState } from "react";
 
 const GRAD_PALETTES = [
-  ["#685d76", "#51485c"],
+  ["#7c3aed", "#4c1d95"],
+  ["#2563eb", "#1d4ed8"],
+  ["#059669", "#047857"],
+  ["#db2777", "#9d174d"],
+  ["#d97706", "#b45309"],
+  ["#0891b2", "#0e7490"],
 ];
 
 export default function LeavesTab({ staffId }: { staffId: string }) {

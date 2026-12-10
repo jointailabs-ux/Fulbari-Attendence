@@ -5,7 +5,12 @@ import Link from "next/link";
 import SalaryBreakdown from "../../../components/SalaryBreakdown";
 
 const GRAD_PALETTES = [
-  ["#685d76", "#51485c"],
+  ["#7c3aed", "#4c1d95"],
+  ["#2563eb", "#1d4ed8"],
+  ["#059669", "#047857"],
+  ["#db2777", "#9d174d"],
+  ["#d97706", "#b45309"],
+  ["#0891b2", "#0e7490"],
 ];
 
 function Avatar({ name, index }: { name: string; index: number }) {
@@ -211,35 +216,35 @@ function AuditModal({ r, pfEnabled, onClose }: { r: any; pfEnabled: boolean; onC
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div
-        style={{ background: "rgba(10,10,20,0.98)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "24px", width: "100%", maxWidth: "680px", maxHeight: "92vh", display: "flex", flexDirection: "column", boxShadow: "0 40px 100px rgba(0,0,0,0.85)", animation: "popIn 0.28s cubic-bezier(0.34,1.56,0.64,1)", overflow: "hidden" }}
+        style={{ background: "var(--surface-overlay)", border: "1px solid var(--glass-border)", borderRadius: "24px", width: "100%", maxWidth: "680px", maxHeight: "92vh", display: "flex", flexDirection: "column", boxShadow: "0 24px 64px rgba(15, 10, 30, 0.35)", animation: "popIn 0.28s cubic-bezier(0.34,1.56,0.64,1)", overflow: "hidden" }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div style={{ padding: "1.25rem 1.4rem 1rem", borderBottom: "1px solid rgba(255,255,255,0.07)", background: "rgba(255,255,255,0.02)", flexShrink: 0 }}>
+        <div style={{ padding: "1.25rem 1.4rem 1rem", borderBottom: "1px solid var(--glass-border)", background: "var(--bg-elevated)", flexShrink: 0 }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-              <div style={{ width: "42px", height: "42px", borderRadius: "12px", background: "var(--glass-hover)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.25rem" }}>🧾</div>
+              <div style={{ width: "42px", height: "42px", borderRadius: "12px", background: "rgba(124, 58, 237, 0.14)", border: "1px solid rgba(124, 58, 237, 0.25)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.25rem" }}>🧾</div>
               <div>
-                <p style={{ fontSize: "0.8rem", color: "var(--brand-primary-light)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", margin: 0 }}>How pay is calculated</p>
+                <p style={{ fontSize: "0.75rem", color: "var(--brand-primary-light)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", margin: 0 }}>How pay is calculated</p>
                 <h3 style={{ fontSize: "1.25rem", fontWeight: 900, margin: 0, color: "var(--text-main)" }}>{r.name}</h3>
               </div>
             </div>
-            <button onClick={onClose} style={{ background: "rgba(255,255,255,0.08)", border: "none", color: "var(--text-muted)", cursor: "pointer", width: "28px", height: "28px", borderRadius: "8px", fontSize: "0.85rem", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
+            <button onClick={onClose} className="modal-close" aria-label="Close">✕</button>
           </div>
 
           {/* Quick Summary Pill Bar */}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.4rem", marginTop: "0.9rem", padding: "0.7rem 0.8rem", background: "rgba(0,0,0,0.3)", borderRadius: "12px", border: "1px solid rgba(255,255,255,0.04)" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.4rem", marginTop: "0.9rem", padding: "0.75rem 0.8rem", background: "var(--bg-card)", borderRadius: "14px", border: "1px solid var(--glass-border)" }}>
             <div style={{ textAlign: "center" }}>
-              <span style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: 700, display: "block" }}>Worked</span>
-              <span style={{ fontSize: "1.1rem", fontWeight: 900, color: "#10b981" }}>{daysPresent} days</span>
+              <span style={{ fontSize: "0.75rem", color: "var(--text-muted)", fontWeight: 700, display: "block" }}>Worked</span>
+              <span style={{ fontSize: "1.1rem", fontWeight: 900, color: "var(--status-success)" }}>{daysPresent} days</span>
             </div>
-            <div style={{ textAlign: "center", borderLeft: "1px solid rgba(255,255,255,0.08)" }}>
-              <span style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: 700, display: "block" }}>Leave earned</span>
-              <span style={{ fontSize: "1.1rem", fontWeight: 900, color: "#a78bfa" }}>{freeLeaves} of 4 days</span>
+            <div style={{ textAlign: "center", borderLeft: "1px solid var(--glass-border)" }}>
+              <span style={{ fontSize: "0.75rem", color: "var(--text-muted)", fontWeight: 700, display: "block" }}>Leave earned</span>
+              <span style={{ fontSize: "1.1rem", fontWeight: 900, color: "var(--brand-primary-light)" }}>{freeLeaves} of 4 days</span>
             </div>
-            <div style={{ textAlign: "center", borderLeft: "1px solid rgba(255,255,255,0.08)" }}>
-              <span style={{ fontSize: "0.8rem", color: "var(--text-muted)", fontWeight: 800, display: "block" }}>To pay</span>
-              <span style={{ fontSize: "1.1rem", fontWeight: 900, color: netPayable >= 0 ? "#34d399" : "#fb7185" }}>
+            <div style={{ textAlign: "center", borderLeft: "1px solid var(--glass-border)" }}>
+              <span style={{ fontSize: "0.75rem", color: "var(--text-muted)", fontWeight: 800, display: "block" }}>To pay</span>
+              <span style={{ fontSize: "1.1rem", fontWeight: 900, color: netPayable >= 0 ? "var(--status-success)" : "var(--status-danger)" }}>
                 {netPayable < 0 ? "-" : ""}₹{Math.abs(netPayable).toLocaleString("en-IN")}
               </span>
             </div>
@@ -351,20 +356,20 @@ function ActivityModal({ staffId, staffName, month, onClose }: { staffId: string
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <div
-        style={{ background: "rgba(9,9,18,0.98)", border: "1px solid rgba(255,255,255,0.07)", borderRadius: "24px", width: "100%", maxWidth: "440px", maxHeight: "88vh", display: "flex", flexDirection: "column", boxShadow: "0 40px 100px rgba(0,0,0,0.8)", animation: "popIn 0.28s cubic-bezier(0.34,1.56,0.64,1)", overflow: "hidden" }}
+        style={{ background: "var(--surface-overlay)", border: "1px solid var(--glass-border)", borderRadius: "24px", width: "100%", maxWidth: "440px", maxHeight: "88vh", display: "flex", flexDirection: "column", boxShadow: "0 24px 64px rgba(15, 10, 30, 0.35)", animation: "popIn 0.28s cubic-bezier(0.34,1.56,0.64,1)", overflow: "hidden" }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div style={{ padding: "1.3rem 1.4rem 0.9rem", flexShrink: 0 }}>
+        <div style={{ padding: "1.3rem 1.4rem 0.9rem", flexShrink: 0, borderBottom: "1px solid var(--glass-border)", background: "var(--bg-elevated)" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-              <div style={{ width: "44px", height: "44px", borderRadius: "12px", background: "var(--glass-hover)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.3rem" }}>📋</div>
+              <div style={{ width: "44px", height: "44px", borderRadius: "12px", background: "rgba(124, 58, 237, 0.14)", border: "1px solid rgba(124, 58, 237, 0.25)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.3rem" }}>📋</div>
               <div>
-                <p style={{ fontSize: "0.62rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", margin: 0 }}>Monthly Activity</p>
-                <h3 style={{ fontSize: "1rem", fontWeight: 900, margin: 0 }}>{staffName}</h3>
+                <p style={{ fontSize: "0.62rem", color: "var(--brand-primary-light)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.1em", margin: 0 }}>Monthly Activity</p>
+                <h3 style={{ fontSize: "1rem", fontWeight: 900, margin: 0, color: "var(--text-main)" }}>{staffName}</h3>
               </div>
             </div>
-            <button onClick={onClose} style={{ background: "rgba(255,255,255,0.07)", border: "none", color: "var(--text-muted)", cursor: "pointer", width: "28px", height: "28px", borderRadius: "7px", fontSize: "0.85rem", display: "flex", alignItems: "center", justifyContent: "center" }}>✕</button>
+            <button onClick={onClose} className="modal-close" aria-label="Close">✕</button>
           </div>
           <p style={{ fontSize: "0.72rem", color: "var(--text-muted)", margin: "0.6rem 0 0 0" }}>📅 {month} — Shift logs with break details</p>
         </div>
@@ -552,9 +557,9 @@ export default function PayrollCalculationPage() {
 
           {/* Month picker */}
           <div className="glass dashboard-stat" data-tone="blue" style={{ position: "relative", overflow: "hidden", borderRadius: "18px", background: "var(--bg-card)", border: "1px solid var(--glass-border)", padding: "1.1rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.4rem", justifyContent: "space-between" }}>
-            <div className="dashboard-stat-accent" style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px" }} />
+            <div className="dashboard-stat-accent" style={{ position: "absolute", top: 0, left: 0, right: 0, height: "3px" }} />
             <span style={{ color: "var(--text-muted)", fontSize: "0.7rem", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.06em", marginTop: "0.25rem" }}>Select Cycle</span>
-            <input type="month" className="input-modern" style={{ width: "100%", padding: "0.45rem 0.75rem", fontSize: "0.85rem", background: "rgba(0,0,0,0.3)", border: "1px solid rgba(255,255,255,0.08)", marginTop: "0.2rem" }} value={month} onChange={(e) => setMonth(e.target.value)} />
+            <input type="month" className="input-modern" style={{ width: "100%", padding: "0.45rem 0.75rem", fontSize: "0.85rem", background: "var(--bg-elevated)", border: "1px solid var(--glass-border)", marginTop: "0.2rem" }} value={month} onChange={(e) => setMonth(e.target.value)} />
           </div>
 
           {/* PF toggle */}
@@ -635,24 +640,49 @@ export default function PayrollCalculationPage() {
 
                 return (
                   <div key={r.staffId}
-                    style={{ borderRadius: "20px", overflow: "hidden", background: "rgba(12,12,22,0.85)", border: "1px solid rgba(255,255,255,0.08)", backdropFilter: "blur(20px)", padding: "1.35rem 1.5rem", display: "flex", flexDirection: "column", gap: "1rem", position: "relative", transition: "transform 0.2s, box-shadow 0.2s" }}
-                    onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = `0 12px 30px ${c1}15, 0 4px 18px rgba(0,0,0,0.5)`; }}
-                    onMouseLeave={e => { e.currentTarget.style.transform = ""; e.currentTarget.style.boxShadow = ""; }}
+                    style={{
+                      borderRadius: "22px",
+                      overflow: "hidden",
+                      background: "var(--bg-card)",
+                      border: "1px solid var(--glass-border)",
+                      boxShadow: "var(--glass-shadow)",
+                      padding: "1.35rem 1.5rem",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "1.1rem",
+                      position: "relative",
+                      transition: "transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease"
+                    }}
+                    onMouseEnter={e => {
+                      e.currentTarget.style.transform = "translateY(-2px)";
+                      e.currentTarget.style.borderColor = `${c1}55`;
+                      e.currentTarget.style.boxShadow = `0 14px 32px ${c1}1c, var(--glass-shadow)`;
+                    }}
+                    onMouseLeave={e => {
+                      e.currentTarget.style.transform = "";
+                      e.currentTarget.style.borderColor = "var(--glass-border)";
+                      e.currentTarget.style.boxShadow = "var(--glass-shadow)";
+                    }}
                   >
-                    <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "3px", background: `linear-gradient(90deg, ${c1}, ${c2})` }} />
+                    <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "4px", background: `linear-gradient(90deg, ${c1}, ${c2})` }} />
 
                     {/* Header Row */}
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem" }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "0.85rem" }}>
                         <Avatar name={r.name} index={idx} />
                         <div>
-                          <p style={{ fontWeight: 900, fontSize: "1.05rem", margin: 0, color: "var(--text-main)" }}>{r.name}</p>
-                          <p style={{ fontSize: "0.75rem", color: "var(--text-muted)", margin: "0.15rem 0 0 0" }}>
-                            {r.slotName || "Standard Slot"} &nbsp;•&nbsp; Monthly Base: <strong style={{ color: "var(--text-main)" }}>₹{r.monthlySalary.toLocaleString("en-IN")}</strong>
+                          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", flexWrap: "wrap" }}>
+                            <p style={{ fontWeight: 900, fontSize: "1.1rem", margin: 0, color: "var(--text-main)", fontFamily: "var(--font-heading)" }}>{r.name}</p>
+                            <span style={{ fontSize: "0.68rem", fontWeight: 700, padding: "0.15rem 0.55rem", borderRadius: "999px", background: `${c1}18`, color: c1, border: `1px solid ${c1}35` }}>
+                              {r.slotName || "Standard Slot"}
+                            </span>
+                          </div>
+                          <p style={{ fontSize: "0.78rem", color: "var(--text-muted)", margin: "0.2rem 0 0 0" }}>
+                            Monthly Base: <strong style={{ color: "var(--text-main)" }}>₹{r.monthlySalary.toLocaleString("en-IN")}</strong>
                           </p>
                         </div>
                       </div>
-                      <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", alignItems: "center" }}>
+                      <div style={{ display: "flex", gap: "0.45rem", flexWrap: "wrap", alignItems: "center" }}>
                         {/* Earned leave count */}
                         <button
                           type="button"
@@ -664,221 +694,215 @@ export default function PayrollCalculationPage() {
                             automaticFreeLeaves: r.automaticFreeLeaves ?? r.metrics.automaticFreeLeaves ?? freeLeaves,
                             adjustment: r.leaveBalanceAdjustment ?? null,
                           })}
-                          style={{ fontSize: "0.68rem", color: "var(--brand-primary-light)", background: "rgba(168,85,247,0.12)", border: "1px solid rgba(168,85,247,0.28)", padding: "0.25rem 0.6rem", borderRadius: "8px", fontWeight: 800, cursor: "pointer" }}
+                          style={{ fontSize: "0.72rem", color: "var(--brand-primary)", background: "rgba(124, 58, 237, 0.12)", border: "1px solid rgba(124, 58, 237, 0.28)", padding: "0.3rem 0.7rem", borderRadius: "999px", fontWeight: 800, cursor: "pointer", transition: "all 0.2s" }}
                         >
                           🎁 Leave Earned: {freeLeaves} of 4 · {r.leaveBalanceAdjustment ? "Adjusted" : "Edit"}
                         </button>
                         {r.todayShiftStatus?.isLastDay && (
                           !r.todayShiftStatus.shiftStarted ? (
-                            <span style={{ fontSize: "0.68rem", color: "#38bdf8", background: "rgba(56,189,248,0.12)", border: "1px solid rgba(56,189,248,0.3)", padding: "0.25rem 0.6rem", borderRadius: "8px", fontWeight: 800 }}>
-                              ⏳ Last Day: Shift starts {r.todayShiftStatus.shiftHours.split('–')[0]?.trim()}
+                            <span style={{ fontSize: "0.7rem", color: "var(--status-info)", background: "rgba(37, 99, 235, 0.1)", border: "1px solid rgba(37, 99, 235, 0.28)", padding: "0.28rem 0.65rem", borderRadius: "999px", fontWeight: 800 }}>
+                              ⏳ Last Day: {r.todayShiftStatus.shiftHours.split('–')[0]?.trim()}
                             </span>
                           ) : (
-                            <span style={{ fontSize: "0.68rem", color: "#10b981", background: "rgba(16,185,129,0.12)", border: "1px solid rgba(16,185,129,0.3)", padding: "0.25rem 0.6rem", borderRadius: "8px", fontWeight: 800 }}>
-                              ⚡ Last Day Shift Active
+                            <span style={{ fontSize: "0.7rem", color: "var(--status-success)", background: "rgba(16, 185, 129, 0.1)", border: "1px solid rgba(16, 185, 129, 0.28)", padding: "0.28rem 0.65rem", borderRadius: "999px", fontWeight: 800 }}>
+                              ⚡ Last Day Active
                             </span>
                           )
                         )}
-                        {r.warnings.highAdvance && <span style={{ fontSize: "0.65rem", color: "#fb7185", background: "rgba(244,63,94,0.12)", border: "1px solid rgba(244,63,94,0.25)", padding: "0.2rem 0.55rem", borderRadius: "6px", fontWeight: 800 }}>⚠️ HIGH ADVANCE</span>}
-                        {r.warnings.lowWork && <span style={{ fontSize: "0.65rem", color: "#fb923c", background: "rgba(251,146,60,0.12)", border: "1px solid rgba(251,146,60,0.25)", padding: "0.2rem 0.55rem", borderRadius: "6px", fontWeight: 800 }}>⚠️ NO SHIFTS</span>}
+                        {r.warnings.highAdvance && <span style={{ fontSize: "0.68rem", color: "var(--status-danger)", background: "rgba(225, 29, 72, 0.1)", border: "1px solid rgba(225, 29, 72, 0.28)", padding: "0.25rem 0.6rem", borderRadius: "999px", fontWeight: 800 }}>⚠️ HIGH ADVANCE</span>}
+                        {r.warnings.lowWork && <span style={{ fontSize: "0.68rem", color: "var(--status-warning)", background: "rgba(217, 119, 6, 0.1)", border: "1px solid rgba(217, 119, 6, 0.28)", padding: "0.25rem 0.6rem", borderRadius: "999px", fontWeight: 800 }}>⚠️ NO SHIFTS</span>}
                       </div>
                     </div>
 
-                    {/* Step-by-Step Salary Calculation Formula Box */}
-                    <div style={{ background: "rgba(0,0,0,0.3)", borderRadius: "14px", border: "1px solid rgba(255,255,255,0.05)", padding: "0.9rem 1.1rem", display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-                      
-                      {/* Salary Ledger: Shift Pay + Paid Leave Pay + Unused Leave Pay − Excess Penalty = Gross */}
-                      <div style={{ display: "flex", flexDirection: "column", gap: "0.3rem" }}>
-
-                        {/* Absence context */}
-                        {rawAbsentDays > 0 ? (
-                          <div style={{ fontSize: "0.65rem", color: "var(--text-muted)", padding: "0.25rem 0.5rem", background: "var(--glass-hover)", borderRadius: "6px", lineHeight: 1.4 }}>
-                            📋 <strong style={{ color: "var(--text-main)" }}>{rawAbsentDays} absent</strong>:
-                            {normalAbsences > 0 && <span> {normalAbsences}×1.0</span>}
-                            {satCount > 0 && <span>, {satCount} Sat×1.5</span>}
-                            {sunCount > 0 && <span>, {sunCount} Sun×1.5</span>}
-                            {occCount > 0 && <span>, {occCount} Occ×1.5</span>}
-                            <strong style={{ color: "var(--brand-primary-light)" }}> = {weightedLeaves}w | {freeLeavesUsedCount}w covered free ({freeLeaves} earned), {unpaidAbsences}w excess</strong>
-                          </div>
-                        ) : (
-                          <div style={{ fontSize: "0.65rem", color: "var(--status-success)", padding: "0.25rem 0.5rem", background: "rgba(16,185,129,0.08)", borderRadius: "6px" }}>
-                            ✨ <strong>0 absences</strong> — Perfect attendance across completed days!
-                          </div>
-                        )}
-
-                        {/* Row 1: Shift Pay */}
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.4rem 0.7rem", background: "rgba(16,185,129,0.08)", border: "1px solid rgba(16,185,129,0.28)", borderRadius: "8px", fontSize: "0.72rem" }}>
-                          <span style={{ color: "var(--text-muted)" }}>⚡ <strong style={{ color: "var(--status-success)" }}>Shift Pay</strong> — {daysPresent} days worked × ₹{dailyWage}</span>
-                          <span style={{ fontWeight: 900, color: "var(--status-success)", fontFamily: "monospace" }}>+ ₹{workedGross.toLocaleString("en-IN")}</span>
-                        </div>
-
-                        {/* Row 2: Paid Leave Pay (if any leaves covered) */}
-                        {freeLeavesUsedCount > 0 && (
-                          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.4rem 0.7rem", background: "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.28)", borderRadius: "8px", fontSize: "0.72rem" }}>
-                            <span style={{ color: "var(--text-muted)" }}>🎁 <strong style={{ color: "var(--status-success)" }}>Paid Leave Pay</strong> — {freeLeavesUsedCount} absent days covered by earned leave × ₹{dailyWage}</span>
-                            <span style={{ fontWeight: 900, color: "var(--status-success)", fontFamily: "monospace" }}>+ ₹{freeLeaveAmount.toLocaleString("en-IN")}</span>
-                          </div>
-                        )}
-
-                        {/* Row 3: Unused Earned Leave Pay */}
-                        {unusedLeaveAmount > 0 ? (
-                          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.4rem 0.7rem", background: "rgba(168,85,247,0.08)", border: "1px solid rgba(168,85,247,0.25)", borderRadius: "8px", fontSize: "0.72rem" }}>
-                            <span style={{ color: "var(--text-muted)" }}>🌟 <strong style={{ color: "var(--brand-primary-light)" }}>Unused Earned Leave Pay</strong> — {unusedFreeLeaves}d unused earned leave × ₹{dailyWage}</span>
-                            <span style={{ fontWeight: 900, color: "var(--brand-primary-light)", fontFamily: "monospace" }}>+ ₹{unusedLeaveAmount.toLocaleString("en-IN")}</span>
-                          </div>
-                        ) : null}
-
-                        {/* Row 4: Excess Penalty */}
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.4rem 0.7rem", background: unpaidAbsences > 0 ? "rgba(244,63,94,0.07)" : "rgba(255,255,255,0.02)", border: `1px solid ${unpaidAbsences > 0 ? "rgba(244,63,94,0.2)" : "rgba(255,255,255,0.04)"}`, borderRadius: "8px", fontSize: "0.72rem" }}>
-                          <span style={{ color: "var(--text-muted)" }}>✂️ <strong style={{ color: unpaidAbsences > 0 ? "#fb7185" : "var(--text-muted)" }}>Excess Leave Cut</strong> — {unpaidAbsences}w × ₹{dailyWage}</span>
-                          <span style={{ fontWeight: 900, color: unpaidAbsences > 0 ? "#fb7185" : "var(--text-muted)", fontFamily: "monospace" }}>
-                            {unpaidAbsences > 0 ? `− ₹${absencePenaltyAmount.toLocaleString("en-IN")}` : "₹0"}
-                          </span>
-                        </div>
-
-                        {/* Last Day Projection Info Box (when shift not started yet) */}
-                        {!showUnusedLeavePay && r.todayShiftStatus?.isLastDay && (() => {
-                          const workShiftPay = parseFloat(((daysPresent + 1) * dailyWage).toFixed(2));
-                          const workUnusedPay = potentialUnusedLeaveAmount;
-                          const workGross = parseFloat((workShiftPay + freeLeaveAmount + workUnusedPay - absencePenaltyAmount).toFixed(2));
-
-                          const leaveShiftPay = workedGross;
-                          const totalPaidLeavesCount = freeLeavesUsedCount + (unusedFreeLeaves > 0 ? 1 : 0);
-                          const leavePaidLeaveAmt = parseFloat((freeLeaveAmount + (unusedFreeLeaves > 0 ? dailyWage : 0)).toFixed(2));
-                          const remUnusedLeaves = Math.max(0, unusedFreeLeaves - 1);
-                          const leaveUnusedPay = parseFloat((remUnusedLeaves * dailyWage).toFixed(2));
-                          const leaveExcessCut = unusedFreeLeaves > 0 ? absencePenaltyAmount : parseFloat((absencePenaltyAmount + dailyWage).toFixed(2));
-                          const leaveGross = parseFloat((leaveShiftPay + leavePaidLeaveAmt + leaveUnusedPay - leaveExcessCut).toFixed(2));
-
-                          return (
-                            <div style={{ fontSize: "0.66rem", padding: "0.5rem 0.7rem", background: "rgba(168,85,247,0.07)", border: "1px dashed rgba(168,85,247,0.35)", borderRadius: "10px", color: "var(--text-muted)", lineHeight: 1.55 }}>
-                              <div style={{ color: "var(--brand-primary-light)", fontWeight: 800, marginBottom: "0.2rem", fontSize: "0.7rem" }}>
-                                ⏳ Today is the last day (Shift: {r.todayShiftStatus.shiftHours}) · {unusedFreeLeaves} earned leaves available
-                              </div>
-                              <div style={{ marginBottom: "0.15rem" }}>
-                                • If staff works today: <strong>₹{workShiftPay.toLocaleString("en-IN")}</strong> shift pay ({daysPresent + 1}d) {freeLeaveAmount > 0 ? `+ <strong>₹${freeLeaveAmount.toLocaleString("en-IN")}</strong> paid leave (${freeLeavesUsedCount}d) ` : ""}+ <strong>₹{workUnusedPay.toLocaleString("en-IN")}</strong> unused leave pay ({unusedFreeLeaves}d) = <strong style={{ color: "var(--status-info)" }}>₹{workGross.toLocaleString("en-IN")} Gross</strong>
-                              </div>
-                              <div>
-                                • If staff takes leave on 31st: <strong>₹{leaveShiftPay.toLocaleString("en-IN")}</strong> shift pay ({daysPresent}d) + <strong>₹{leavePaidLeaveAmt.toLocaleString("en-IN")}</strong> paid leave ({totalPaidLeavesCount}d) {remUnusedLeaves > 0 ? `+ <strong>₹${leaveUnusedPay.toLocaleString("en-IN")}</strong> unused leave pay (${remUnusedLeaves}d) ` : ""}= <strong style={{ color: "var(--status-info)" }}>₹{leaveGross.toLocaleString("en-IN")} Gross</strong>
-                              </div>
-                              <div style={{ color: "var(--text-muted)", fontSize: "0.62rem", marginTop: "0.25rem" }}>
-                                ℹ️ Unused leave pay activates once the last day shift starts.
-                              </div>
+                    {/* 2-Column Executive Split Body */}
+                    <div className="payroll-card-grid">
+                      {/* Left Column: Earnings & Attendance Ledger */}
+                      <div style={{ background: "var(--bg-elevated)", borderRadius: "16px", border: "1px solid var(--glass-border)", padding: "1rem 1.15rem", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "0.65rem" }}>
+                        <div style={{ display: "flex", flexDirection: "column", gap: "0.45rem" }}>
+                          {/* Absence context pill */}
+                          {rawAbsentDays > 0 ? (
+                            <div style={{ fontSize: "0.7rem", color: "var(--text-muted)", padding: "0.4rem 0.65rem", background: "var(--bg-card)", border: "1px solid var(--glass-border)", borderRadius: "10px", lineHeight: 1.4 }}>
+                              📋 <strong style={{ color: "var(--text-main)" }}>{rawAbsentDays} absent</strong>:
+                              {normalAbsences > 0 && <span> {normalAbsences}×1.0</span>}
+                              {satCount > 0 && <span>, {satCount} Sat×1.5</span>}
+                              {sunCount > 0 && <span>, {sunCount} Sun×1.5</span>}
+                              {occCount > 0 && <span>, {occCount} Occ×1.5</span>}
+                              <strong style={{ color: "var(--brand-primary-light)" }}> · {weightedLeaves}w ({freeLeavesUsedCount}w covered, {unpaidAbsences}w excess)</strong>
                             </div>
-                          );
-                        })()}
+                          ) : (
+                            <div style={{ fontSize: "0.7rem", color: "var(--status-success)", padding: "0.4rem 0.65rem", background: "rgba(16, 185, 129, 0.1)", border: "1px solid rgba(16, 185, 129, 0.22)", borderRadius: "10px", fontWeight: 700 }}>
+                              ✨ 0 absences — Perfect attendance across completed days
+                            </div>
+                          )}
 
-                        {/* Result */}
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.5rem 0.7rem", background: "rgba(37,99,235,0.08)", border: "1px solid rgba(37,99,235,0.28)", borderRadius: "8px" }}>
+                          {/* Itemized Ledger Rows */}
+                          <div style={{ display: "flex", flexDirection: "column" }}>
+                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.5rem 0", borderBottom: "1px solid var(--glass-border)", fontSize: "0.78rem" }}>
+                              <span style={{ color: "var(--text-muted)" }}>⚡ <strong style={{ color: "var(--text-main)" }}>Shift Pay</strong> <span style={{ fontSize: "0.72rem" }}>({daysPresent}d × ₹{dailyWage})</span></span>
+                              <span style={{ fontWeight: 800, color: "var(--status-success)", fontFamily: "monospace", fontSize: "0.85rem" }}>+ ₹{workedGross.toLocaleString("en-IN")}</span>
+                            </div>
+
+                            {freeLeavesUsedCount > 0 && (
+                              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.5rem 0", borderBottom: "1px solid var(--glass-border)", fontSize: "0.78rem" }}>
+                                <span style={{ color: "var(--text-muted)" }}>🎁 <strong style={{ color: "var(--text-main)" }}>Paid Leave</strong> <span style={{ fontSize: "0.72rem" }}>({freeLeavesUsedCount}d × ₹{dailyWage})</span></span>
+                                <span style={{ fontWeight: 800, color: "var(--status-success)", fontFamily: "monospace", fontSize: "0.85rem" }}>+ ₹{freeLeaveAmount.toLocaleString("en-IN")}</span>
+                              </div>
+                            )}
+
+                            {unusedLeaveAmount > 0 && (
+                              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.5rem 0", borderBottom: "1px solid var(--glass-border)", fontSize: "0.78rem" }}>
+                                <span style={{ color: "var(--text-muted)" }}>🌟 <strong style={{ color: "var(--text-main)" }}>Unused Leave Pay</strong> <span style={{ fontSize: "0.72rem" }}>({unusedFreeLeaves}d × ₹{dailyWage})</span></span>
+                                <span style={{ fontWeight: 800, color: "var(--brand-primary-light)", fontFamily: "monospace", fontSize: "0.85rem" }}>+ ₹{unusedLeaveAmount.toLocaleString("en-IN")}</span>
+                              </div>
+                            )}
+
+                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.5rem 0", fontSize: "0.78rem" }}>
+                              <span style={{ color: "var(--text-muted)" }}>✂️ <strong style={{ color: unpaidAbsences > 0 ? "var(--status-danger)" : "var(--text-muted)" }}>Excess Leave Cut</strong> <span style={{ fontSize: "0.72rem" }}>({unpaidAbsences}w × ₹{dailyWage})</span></span>
+                              <span style={{ fontWeight: 800, color: unpaidAbsences > 0 ? "var(--status-danger)" : "var(--text-muted)", fontFamily: "monospace", fontSize: "0.85rem" }}>
+                                {unpaidAbsences > 0 ? `− ₹${absencePenaltyAmount.toLocaleString("en-IN")}` : "₹0"}
+                              </span>
+                            </div>
+                          </div>
+
+                          {/* Last Day Projection Info Box (when shift not started yet) */}
+                          {!showUnusedLeavePay && r.todayShiftStatus?.isLastDay && (() => {
+                            const workShiftPay = parseFloat(((daysPresent + 1) * dailyWage).toFixed(2));
+                            const workUnusedPay = potentialUnusedLeaveAmount;
+                            const workGross = parseFloat((workShiftPay + freeLeaveAmount + workUnusedPay - absencePenaltyAmount).toFixed(2));
+
+                            const leaveShiftPay = workedGross;
+                            const totalPaidLeavesCount = freeLeavesUsedCount + (unusedFreeLeaves > 0 ? 1 : 0);
+                            const leavePaidLeaveAmt = parseFloat((freeLeaveAmount + (unusedFreeLeaves > 0 ? dailyWage : 0)).toFixed(2));
+                            const remUnusedLeaves = Math.max(0, unusedFreeLeaves - 1);
+                            const leaveUnusedPay = parseFloat((remUnusedLeaves * dailyWage).toFixed(2));
+                            const leaveExcessCut = unusedFreeLeaves > 0 ? absencePenaltyAmount : parseFloat((absencePenaltyAmount + dailyWage).toFixed(2));
+                            const leaveGross = parseFloat((leaveShiftPay + leavePaidLeaveAmt + leaveUnusedPay - leaveExcessCut).toFixed(2));
+
+                            return (
+                              <div style={{ fontSize: "0.68rem", padding: "0.55rem 0.75rem", background: "rgba(124, 58, 237, 0.08)", border: "1px dashed rgba(124, 58, 237, 0.35)", borderRadius: "10px", color: "var(--text-muted)", lineHeight: 1.5 }}>
+                                <div style={{ color: "var(--brand-primary-light)", fontWeight: 800, marginBottom: "0.2rem", fontSize: "0.72rem" }}>
+                                  ⏳ Last day ({r.todayShiftStatus.shiftHours}) · {unusedFreeLeaves} earned leaves available
+                                </div>
+                                <div>
+                                  • Works today: <strong>₹{workShiftPay.toLocaleString("en-IN")}</strong> + {freeLeaveAmount > 0 ? <><strong>₹{freeLeaveAmount.toLocaleString("en-IN")}</strong> + </> : null}<strong>₹{workUnusedPay.toLocaleString("en-IN")}</strong> = <strong style={{ color: "var(--status-info)" }}>₹{workGross.toLocaleString("en-IN")}</strong>
+                                </div>
+                                <div>
+                                  • Leave today: <strong>₹{leaveShiftPay.toLocaleString("en-IN")}</strong> + <strong>₹{leavePaidLeaveAmt.toLocaleString("en-IN")}</strong> ({totalPaidLeavesCount}d){remUnusedLeaves > 0 ? <> + <strong>₹{leaveUnusedPay.toLocaleString("en-IN")}</strong></> : null} = <strong style={{ color: "var(--status-info)" }}>₹{leaveGross.toLocaleString("en-IN")}</strong>
+                                </div>
+                              </div>
+                            );
+                          })()}
+                        </div>
+
+                        {/* Gross Salary Footer Bar */}
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.65rem 0.85rem", background: "linear-gradient(135deg, rgba(124, 58, 237, 0.14) 0%, rgba(79, 70, 229, 0.08) 100%)", border: "1px solid rgba(124, 58, 237, 0.28)", borderRadius: "12px" }}>
                           <div>
-                            <span style={{ fontSize: "0.62rem", color: "var(--status-info)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.05em" }}>= Gross Salary Earned</span>
-                            <span style={{ fontSize: "0.58rem", color: "var(--text-muted)", marginLeft: "0.4rem" }}>
+                            <span style={{ fontSize: "0.66rem", color: "var(--brand-primary-light)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em", display: "block" }}>Gross Salary Earned</span>
+                            <span style={{ fontSize: "0.64rem", color: "var(--text-muted)" }}>
                               ₹{workedGross.toLocaleString("en-IN")} {freeLeaveAmount > 0 ? `+ ₹${freeLeaveAmount.toLocaleString("en-IN")}` : ""} {unusedLeaveAmount > 0 ? `+ ₹${unusedLeaveAmount.toLocaleString("en-IN")}` : ""} − ₹{absencePenaltyAmount.toLocaleString("en-IN")}
                             </span>
                           </div>
-                          <span style={{ fontSize: "1.05rem", fontWeight: 900, color: earnedGross >= 0 ? "var(--status-info)" : "var(--status-danger)", fontFamily: "monospace" }}>
+                          <span style={{ fontSize: "1.15rem", fontWeight: 900, color: earnedGross >= 0 ? "var(--brand-primary-light)" : "var(--status-danger)", fontFamily: "monospace" }}>
                             {earnedGross < 0 ? "-" : ""}₹{Math.abs(earnedGross).toLocaleString("en-IN")}
                           </span>
                         </div>
                       </div>
 
-                      {/* Secondary stats row */}
-                      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.4rem", fontSize: "0.72rem" }}>
-                        <div style={{ padding: "0.35rem 0.55rem", background: "var(--glass-hover)", borderRadius: "7px", border: "1px solid var(--glass-border)" }}>
-                          <span style={{ display: "block", fontSize: "0.55rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Daily Wage</span>
-                          <span style={{ fontWeight: 800, color: "var(--text-main)" }}>₹{dailyWage}</span>
+                      {/* Right Column: Metrics, Deductions & Net Payout */}
+                      <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "0.75rem" }}>
+                        {/* Mini-KPI Strip */}
+                        <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.5rem" }}>
+                          <div style={{ padding: "0.55rem 0.65rem", background: "var(--bg-elevated)", borderRadius: "12px", border: "1px solid var(--glass-border)" }}>
+                            <span style={{ display: "block", fontSize: "0.58rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em" }}>Daily Wage</span>
+                            <span style={{ fontWeight: 800, fontSize: "0.9rem", color: "var(--text-main)" }}>₹{dailyWage}</span>
+                          </div>
+                          <div style={{ padding: "0.55rem 0.65rem", background: "var(--bg-elevated)", borderRadius: "12px", border: "1px solid var(--glass-border)" }}>
+                            <span style={{ display: "block", fontSize: "0.58rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em" }}>Days Worked</span>
+                            <span style={{ fontWeight: 800, fontSize: "0.9rem", color: "var(--status-success)" }}>{daysPresent} / {totalDays}</span>
+                          </div>
+                          <div style={{ padding: "0.55rem 0.65rem", background: "var(--bg-elevated)", borderRadius: "12px", border: "1px solid var(--glass-border)" }}>
+                            <span style={{ display: "block", fontSize: "0.58rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.04em" }}>Leave Earned</span>
+                            <span style={{ fontWeight: 800, fontSize: "0.9rem", color: "var(--brand-primary-light)" }}>{freeLeaves} / 4</span>
+                          </div>
                         </div>
-                        <div style={{ padding: "0.35rem 0.55rem", background: "var(--glass-hover)", borderRadius: "7px", border: "1px solid var(--glass-border)" }}>
-                          <span style={{ display: "block", fontSize: "0.55rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Days Worked</span>
-                          <span style={{ fontWeight: 800, color: "var(--status-success)" }}>{daysPresent} / {totalDays}</span>
-                        </div>
-                        <div style={{ padding: "0.35rem 0.55rem", background: "var(--glass-hover)", borderRadius: "7px", border: "1px solid var(--glass-border)" }}>
-                          <span style={{ display: "block", fontSize: "0.55rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Leave Earned</span>
-                          <span style={{ fontWeight: 800, color: "var(--brand-primary-light)" }}>{freeLeaves} / 4 earned</span>
-                        </div>
-                      </div>
-                    </div>
 
-                    {/* Advance / Deductions & What Owner Pays Bar */}
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.75rem", flexWrap: "wrap", padding: "0.75rem 1rem", background: "rgba(0,0,0,0.2)", borderRadius: "14px", border: "1px solid rgba(255,255,255,0.04)" }}>
-                      {/* Advance info */}
-                      {advanceDebt > 0 ? (
-                        <div style={{ display: "flex", gap: "1.1rem", flex: 1, flexWrap: "wrap" }}>
-                          <div>
-                            <span style={{ display: "block", fontSize: "0.58rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Advance Debt</span>
-                            <span style={{ fontSize: "0.85rem", fontWeight: 800, color: "#fb923c" }}>₹{advanceDebt.toLocaleString("en-IN")}</span>
-                            {r.advanceDetails && r.advanceDetails.length > 0 && (
-                              <div style={{ marginTop: "0.2rem", display: "flex", flexDirection: "column", gap: "0.1rem" }}>
-                                {r.advanceDetails.map((adv: any, i: number) => (
-                                  <span key={adv.id || i} style={{ fontSize: "0.62rem", color: "var(--status-warning)", fontWeight: 700 }}>
-                                    📅 Taken: {adv.formattedDate} {r.advanceDetails.length > 1 ? `(₹${adv.amount.toLocaleString("en-IN")})` : ""}
-                                    {adv.targetMonthYear && <span style={{ color: "var(--brand-primary-light)", marginLeft: "0.35rem" }}>• Cuts: {adv.targetMonthYear}</span>}
-                                  </span>
-                                ))}
+                        {/* Advance / Deductions Panel */}
+                        <div style={{ padding: "0.75rem 0.9rem", background: "var(--bg-elevated)", borderRadius: "14px", border: "1px solid var(--glass-border)", flex: 1, display: "flex", alignItems: "center" }}>
+                          {advanceDebt > 0 ? (
+                            <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", width: "100%" }}>
+                              <div>
+                                <span style={{ display: "block", fontSize: "0.6rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Advance Debt</span>
+                                <span style={{ fontSize: "0.9rem", fontWeight: 800, color: "var(--status-warning)" }}>₹{advanceDebt.toLocaleString("en-IN")}</span>
+                                {r.advanceDetails && r.advanceDetails.length > 0 && (
+                                  <div style={{ marginTop: "0.2rem", display: "flex", flexDirection: "column", gap: "0.1rem" }}>
+                                    {r.advanceDetails.map((adv: any, i: number) => (
+                                      <span key={adv.id || i} style={{ fontSize: "0.64rem", color: "var(--status-warning)", fontWeight: 700 }}>
+                                        📅 {adv.formattedDate} {r.advanceDetails.length > 1 ? `(₹${adv.amount.toLocaleString("en-IN")})` : ""}
+                                        {adv.targetMonthYear && <span style={{ color: "var(--brand-primary-light)", marginLeft: "0.3rem" }}>• {adv.targetMonthYear}</span>}
+                                      </span>
+                                    ))}
+                                  </div>
+                                )}
                               </div>
-                            )}
-                          </div>
-                          <div>
-                            <span style={{ display: "block", fontSize: "0.58rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Deducted Now</span>
-                            <span style={{ fontSize: "0.85rem", fontWeight: 800, color: "#fb7185" }}>−₹{advanceDeducted.toLocaleString("en-IN")}</span>
-                          </div>
-                          {remainingAdvance > 0 && (
-                            <div>
-                              <span style={{ display: "block", fontSize: "0.58rem", color: "#f59e0b", fontWeight: 700, textTransform: "uppercase" }}>Carry Forward</span>
-                              <span style={{ fontSize: "0.85rem", fontWeight: 800, color: "#f59e0b" }}>₹{remainingAdvance.toLocaleString("en-IN")}</span>
+                              <div>
+                                <span style={{ display: "block", fontSize: "0.6rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Deducted Now</span>
+                                <span style={{ fontSize: "0.9rem", fontWeight: 800, color: "var(--status-danger)" }}>−₹{advanceDeducted.toLocaleString("en-IN")}</span>
+                              </div>
+                              {remainingAdvance > 0 && (
+                                <div>
+                                  <span style={{ display: "block", fontSize: "0.6rem", color: "var(--status-warning)", fontWeight: 700, textTransform: "uppercase" }}>Carry Forward</span>
+                                  <span style={{ fontSize: "0.9rem", fontWeight: 800, color: "var(--status-warning)" }}>₹{remainingAdvance.toLocaleString("en-IN")}</span>
+                                </div>
+                              )}
+                              {pfEnabled && (
+                                <div>
+                                  <span style={{ display: "block", fontSize: "0.6rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>PF (12%)</span>
+                                  <span style={{ fontSize: "0.9rem", fontWeight: 800, color: "var(--status-danger)" }}>−₹{r.simplePf}</span>
+                                </div>
+                              )}
                             </div>
-                          )}
-                          {pfEnabled && (
-                            <div>
-                              <span style={{ display: "block", fontSize: "0.58rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>PF (12%)</span>
-                              <span style={{ fontSize: "0.85rem", fontWeight: 800, color: "#fb7185" }}>−₹{r.simplePf}</span>
+                          ) : (
+                            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", flexWrap: "wrap", gap: "0.5rem" }}>
+                              <span style={{ fontSize: "0.78rem", color: "var(--status-success)", fontWeight: 700, display: "inline-flex", alignItems: "center", gap: "0.35rem" }}>
+                                ✓ Zero advance debt
+                              </span>
+                              {pfEnabled && (
+                                <span style={{ fontSize: "0.78rem", fontWeight: 800, color: "var(--status-danger)" }}>PF (12%): −₹{r.simplePf}</span>
+                              )}
                             </div>
                           )}
                         </div>
-                      ) : (
-                        <div style={{ flex: 1 }}>
-                          {pfEnabled && (
-                            <div style={{ display: "inline-flex", gap: "0.5rem", alignItems: "center" }}>
-                              <span style={{ fontSize: "0.6rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>PF (12%)</span>
-                              <span style={{ fontSize: "0.85rem", fontWeight: 800, color: "#fb7185" }}>−₹{r.simplePf}</span>
-                            </div>
-                          )}
-                          {!pfEnabled && <span style={{ fontSize: "0.75rem", color: "var(--status-success)", fontWeight: 700 }}>✓ Zero advance debt</span>}
-                        </div>
-                      )}
 
-                      {/* Net Payable by Owner + Release Action */}
-                      <div style={{ display: "flex", alignItems: "center", gap: "0.85rem", marginLeft: "auto" }}>
-                        <div style={{ textAlign: "right", padding: "0.35rem 0.75rem", background: "rgba(16,185,129,0.09)", border: "1px solid rgba(16,185,129,0.35)", borderRadius: "10px" }}>
-                          <span style={{ display: "block", fontSize: "0.58rem", color: "var(--status-success)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.06em" }}>Owner Has to Pay</span>
-                          <span style={{ fontSize: "1.45rem", fontWeight: 900, color: netToPay > 0 ? "var(--status-success)" : "var(--status-danger)", fontFamily: "monospace" }}>₹{netToPay.toLocaleString("en-IN")}</span>
+                        {/* Net Payable Highlight Box + Release CTA */}
+                        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.85rem", padding: "0.85rem 1rem", background: "linear-gradient(135deg, rgba(16, 185, 129, 0.13) 0%, rgba(5, 150, 105, 0.06) 100%)", border: "1px solid rgba(16, 185, 129, 0.32)", borderRadius: "16px", flexWrap: "wrap" }}>
+                          <div>
+                            <span style={{ display: "block", fontSize: "0.62rem", color: "var(--status-success)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.07em" }}>Owner Has to Pay</span>
+                            <span style={{ fontSize: "1.6rem", fontWeight: 900, color: netToPay > 0 ? "var(--status-success)" : "var(--status-danger)", fontFamily: "monospace", lineHeight: 1.15 }}>₹{netToPay.toLocaleString("en-IN")}</span>
+                          </div>
+                          <button className="btn-modern btn-primary" onClick={() => handleRelease(r)} style={{ padding: "0.7rem 1.45rem", fontSize: "0.85rem", fontWeight: 800, whiteSpace: "nowrap", borderRadius: "12px" }}>
+                            Release →
+                          </button>
                         </div>
-                        <button className="btn-modern btn-primary" onClick={() => handleRelease(r)} style={{ padding: "0.65rem 1.4rem", fontSize: "0.82rem", fontWeight: 800, whiteSpace: "nowrap" }}>
-                          Release →
-                        </button>
                       </div>
                     </div>
 
-                    {/* Action Buttons Row */}
-                    <div style={{ display: "flex", gap: "0.5rem" }}>
-                      {/* Audit Trail */}
+                    {/* Refined Footer Action Strip */}
+                    <div style={{ display: "flex", gap: "0.6rem", flexWrap: "wrap", paddingTop: "0.75rem", borderTop: "1px solid var(--glass-border)" }}>
                       <button
                         type="button"
                         onClick={() => setAuditModal(r)}
-                        style={{ flex: 1, padding: "0.55rem 0.6rem", background: "var(--glass-hover)", border: "1px solid var(--glass-border)", borderRadius: "10px", cursor: "pointer", fontSize: "0.74rem", fontWeight: 800, color: "var(--brand-primary-light)", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.35rem", transition: "all 0.2s" }}
+                        style={{ padding: "0.48rem 0.95rem", background: "var(--bg-elevated)", border: "1px solid var(--glass-border)", borderRadius: "10px", cursor: "pointer", fontSize: "0.75rem", fontWeight: 800, color: "var(--brand-primary-light)", display: "inline-flex", alignItems: "center", gap: "0.4rem", transition: "all 0.2s" }}
                       >🧾 Pay Breakdown</button>
 
-                      {/* Activity */}
                       <button
                         type="button"
                         onClick={() => setActivityModal({ id: r.staffId, name: r.name })}
-                        style={{ flex: 1, padding: "0.55rem 0.6rem", background: "var(--glass-hover)", border: "1px solid var(--glass-border)", borderRadius: "10px", cursor: "pointer", fontSize: "0.74rem", fontWeight: 800, color: "var(--brand-primary-light)", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.35rem", transition: "all 0.2s" }}
+                        style={{ padding: "0.48rem 0.95rem", background: "var(--bg-elevated)", border: "1px solid var(--glass-border)", borderRadius: "10px", cursor: "pointer", fontSize: "0.75rem", fontWeight: 800, color: "var(--brand-primary-light)", display: "inline-flex", alignItems: "center", gap: "0.4rem", transition: "all 0.2s" }}
                       >📋 Monthly Activity</button>
 
-                      {/* Profile */}
                       <Link href={`/admin/staff/${r.staffId}`}
-                        style={{ flex: 1, padding: "0.55rem 0.6rem", background: `linear-gradient(135deg, ${c1}15, ${c2}15)`, border: `1px solid ${c1}25`, borderRadius: "10px", fontSize: "0.74rem", fontWeight: 800, color: "var(--brand-primary-light)", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.35rem", transition: "all 0.2s" }}
-                      >👤 Profile</Link>
+                        style={{ marginLeft: "auto", padding: "0.48rem 1rem", background: `${c1}14`, border: `1px solid ${c1}33`, borderRadius: "10px", fontSize: "0.75rem", fontWeight: 800, color: c1, display: "inline-flex", alignItems: "center", gap: "0.4rem", transition: "all 0.2s" }}
+                      >👤 View Profile →</Link>
                     </div>
                   </div>
                 );

@@ -4,7 +4,12 @@ import React, { useEffect, useState, useMemo } from "react";
 import Link from "next/link";
 
 const GRAD_PALETTES = [
-  ["#685d76", "#51485c"],
+  ["#7c3aed", "#4c1d95"],
+  ["#2563eb", "#1d4ed8"],
+  ["#059669", "#047857"],
+  ["#db2777", "#9d174d"],
+  ["#d97706", "#b45309"],
+  ["#0891b2", "#0e7490"],
 ];
 
 function Avatar({ name, index }: { name: string; index: number }) {
@@ -185,17 +190,16 @@ export default function StaffManagement() {
               <div
                 key={staff.id}
                 style={{
-                  borderRadius: "18px", overflow: "hidden",
-                  background: "rgba(12,12,18,0.7)",
-                  border: "1px solid rgba(255,255,255,0.07)",
-                  backdropFilter: "blur(20px)",
-                  boxShadow: "0 4px 20px rgba(0,0,0,0.4)",
+                  borderRadius: "20px", overflow: "hidden",
+                  background: "var(--bg-card)",
+                  border: "1px solid var(--glass-border)",
+                  boxShadow: "var(--glass-shadow)",
                   opacity: staff.isActive ? 1 : 0.55,
-                  transition: "transform 0.2s ease, box-shadow 0.2s ease",
+                  transition: "transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease",
                   position: "relative",
                 }}
-                onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.transform = "translateY(-3px)"; (e.currentTarget as HTMLDivElement).style.boxShadow = `0 12px 35px ${c1}22, 0 4px 20px rgba(0,0,0,0.5)`; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.transform = ""; (e.currentTarget as HTMLDivElement).style.boxShadow = "0 4px 20px rgba(0,0,0,0.4)"; }}
+                onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.transform = "translateY(-3px)"; (e.currentTarget as HTMLDivElement).style.borderColor = `${c1}55`; (e.currentTarget as HTMLDivElement).style.boxShadow = `0 14px 32px ${c1}1f, var(--glass-shadow)`; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.transform = ""; (e.currentTarget as HTMLDivElement).style.borderColor = "var(--glass-border)"; (e.currentTarget as HTMLDivElement).style.boxShadow = "var(--glass-shadow)"; }}
               >
                 {/* Colored top accent bar */}
                 <div style={{ height: "3px", background: `linear-gradient(90deg, ${c1}, ${c2})` }} />

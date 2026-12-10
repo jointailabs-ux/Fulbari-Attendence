@@ -88,16 +88,16 @@ const Icons = {
 };
 
 const navLinks = [
-  { name: "Dashboard", short: "HUB", href: "/admin", icon: Icons.Dashboard, color: "var(--brand-primary-light)", bg: "var(--glass-hover)", shadow: "transparent" },
-  { name: "Staff", short: "STAFF", href: "/admin/staff", icon: Icons.Staff, color: "var(--brand-primary-light)", bg: "var(--glass-hover)", shadow: "transparent" },
-  { name: "Attendance", short: "ATTEND", href: "/admin/attendance", icon: Icons.Attendance, color: "var(--brand-primary-light)", bg: "var(--glass-hover)", shadow: "transparent" },
-  { name: "Payroll", short: "PAYROLL", href: "/admin/payroll", icon: Icons.Payroll, color: "var(--brand-primary-light)", bg: "var(--glass-hover)", shadow: "transparent" },
-  { name: "Occasions", short: "OCCASIONS", href: "/admin/occasions", icon: Icons.Occasions, color: "var(--brand-primary-light)", bg: "var(--glass-hover)", shadow: "transparent" },
-  { name: "Slots", short: "SLOTS", href: "/admin/qr", icon: Icons.Slots, color: "var(--brand-primary-light)", bg: "var(--glass-hover)", shadow: "transparent" },
-  { name: "Advance", short: "ADVANCE", href: "/admin/advance", icon: Icons.Finance, color: "var(--brand-primary-light)", bg: "var(--glass-hover)", shadow: "transparent" },
-  { name: "Leaves", short: "LEAVES", href: "/admin/leaves", icon: Icons.Leaves, color: "var(--brand-primary-light)", bg: "var(--glass-hover)", shadow: "transparent" },
-  { name: "Settings", short: "SETTINGS", href: "/admin/settings", icon: Icons.Settings, color: "var(--brand-primary-light)", bg: "var(--glass-hover)", shadow: "transparent" },
-  { name: "Kiosk", short: "KIOSK", href: "/kiosk?from=admin", icon: Icons.Kiosk, color: "var(--brand-primary-light)", bg: "var(--glass-hover)", shadow: "transparent" },
+  { name: "Dashboard", short: "HUB", href: "/admin", icon: Icons.Dashboard, color: "#7c3aed", bg: "rgba(124, 58, 237, 0.12)", shadow: "rgba(124, 58, 237, 0.35)" },
+  { name: "Staff", short: "STAFF", href: "/admin/staff", icon: Icons.Staff, color: "#2563eb", bg: "rgba(37, 99, 235, 0.12)", shadow: "rgba(37, 99, 235, 0.35)" },
+  { name: "Attendance", short: "ATTEND", href: "/admin/attendance", icon: Icons.Attendance, color: "#059669", bg: "rgba(5, 150, 105, 0.12)", shadow: "rgba(5, 150, 105, 0.35)" },
+  { name: "Payroll", short: "PAYROLL", href: "/admin/payroll", icon: Icons.Payroll, color: "#9333ea", bg: "rgba(147, 51, 234, 0.12)", shadow: "rgba(147, 51, 234, 0.35)" },
+  { name: "Occasions", short: "OCCASIONS", href: "/admin/occasions", icon: Icons.Occasions, color: "#d97706", bg: "rgba(217, 119, 6, 0.12)", shadow: "rgba(217, 119, 6, 0.35)" },
+  { name: "Slots", short: "SLOTS", href: "/admin/qr", icon: Icons.Slots, color: "#0891b2", bg: "rgba(8, 145, 178, 0.12)", shadow: "rgba(8, 145, 178, 0.35)" },
+  { name: "Advance", short: "ADVANCE", href: "/admin/advance", icon: Icons.Finance, color: "#e11d48", bg: "rgba(225, 29, 72, 0.12)", shadow: "rgba(225, 29, 72, 0.35)" },
+  { name: "Leaves", short: "LEAVES", href: "/admin/leaves", icon: Icons.Leaves, color: "#4f46e5", bg: "rgba(79, 70, 229, 0.12)", shadow: "rgba(79, 70, 229, 0.35)" },
+  { name: "Settings", short: "SETTINGS", href: "/admin/settings", icon: Icons.Settings, color: "#64748b", bg: "rgba(100, 116, 139, 0.12)", shadow: "rgba(100, 116, 139, 0.3)" },
+  { name: "Kiosk", short: "KIOSK", href: "/kiosk?from=admin", icon: Icons.Kiosk, color: "#7c3aed", bg: "rgba(124, 58, 237, 0.14)", shadow: "rgba(124, 58, 237, 0.4)" },
 ];
 
 
@@ -218,24 +218,36 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
       {/* ── Desktop Sidebar ── */}
       <aside className="sidebar-modern glass" style={{ borderRadius: 0, borderTop: "none", borderBottom: "none", borderLeft: "none", position: "sticky", top: 0, height: "100vh", overflowY: "auto" }}>
-        <div style={{ padding: "0 0.5rem 2rem 0.5rem" }}>
-          <h2 className="text-gradient" style={{ fontSize: "1.75rem", fontWeight: "800" }}>Fulbari</h2>
-          <p style={{ fontSize: "0.7rem", color: "var(--text-muted)", fontWeight: "600", letterSpacing: "0.12em" }}>CONTROL CENTER</p>
+        <div style={{ padding: "0 0.35rem 1.75rem 0.35rem", display: "flex", alignItems: "center", gap: "0.75rem" }}>
+          <div style={{ width: "40px", height: "40px", borderRadius: "13px", background: "linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontWeight: 900, fontSize: "1.2rem", fontFamily: "var(--font-heading)", boxShadow: "0 6px 16px rgba(109, 40, 217, 0.35)", flexShrink: 0 }}>
+            F
+          </div>
+          <div>
+            <h2 className="text-gradient" style={{ fontSize: "1.55rem", fontWeight: "800", lineHeight: 1.05, margin: 0 }}>Fulbari</h2>
+            <p style={{ fontSize: "0.66rem", color: "var(--text-muted)", fontWeight: "700", letterSpacing: "0.14em", margin: "0.15rem 0 0" }}>CONTROL CENTER</p>
+          </div>
         </div>
 
-        <nav style={{ display: "flex", flexDirection: "column", gap: "0.2rem" }}>
+        <nav style={{ display: "flex", flexDirection: "column", gap: "0.25rem" }}>
           {navLinks.map((link) => {
             const isActive = isLinkActive(link.href);
             const isKiosk = link.name === "Kiosk";
             return (
               <Link key={link.href} href={link.href}
                 className={`sidebar-link ${isActive ? "active" : ""}`}
-                style={isKiosk ? { background: "rgba(139,92,246,0.1)", border: "1px solid rgba(139,92,246,0.25)", borderRadius: "12px", marginTop: "1rem" } : undefined}
+                style={isKiosk ? { background: "linear-gradient(135deg, rgba(124, 58, 237, 0.14) 0%, rgba(147, 51, 234, 0.08) 100%)", border: "1px solid rgba(124, 58, 237, 0.28)", borderRadius: "14px", marginTop: "0.85rem", color: "var(--brand-primary-light)" } : undefined}
               >
-                <span style={{ opacity: isActive ? 1 : 0.6, transition: "opacity 0.2s", color: isActive ? "var(--brand-primary-light)" : "inherit" }}>
+                <span style={{
+                  width: "32px", height: "32px", borderRadius: "10px",
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  background: isActive ? link.color : link.bg,
+                  color: isActive ? "#ffffff" : link.color,
+                  boxShadow: isActive ? `0 4px 12px ${link.shadow}` : "none",
+                  transition: "all 0.2s ease", flexShrink: 0
+                }}>
                   <link.icon />
                 </span>
-                <span style={{ fontWeight: isKiosk ? "800" : 700, fontSize: "0.9rem" }}>{link.name}</span>
+                <span style={{ fontWeight: isKiosk || isActive ? 800 : 700, fontSize: "0.9rem" }}>{link.name}</span>
               </Link>
             );
           })}

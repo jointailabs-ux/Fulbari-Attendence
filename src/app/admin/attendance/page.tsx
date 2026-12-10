@@ -18,7 +18,12 @@ interface RosterItem {
 }
 
 const GRAD_PALETTES = [
-  ["#685d76", "#51485c"],
+  ["#7c3aed", "#4c1d95"],
+  ["#2563eb", "#1d4ed8"],
+  ["#059669", "#047857"],
+  ["#db2777", "#9d174d"],
+  ["#d97706", "#b45309"],
+  ["#0891b2", "#0e7490"],
 ];
 
 function Avatar({ name, index }: { name: string; index: number }) {
@@ -397,16 +402,16 @@ export default function AttendanceHistoryPage() {
         </select>
 
         {/* Tab Filters */}
-        <div style={{ display: "flex", gap: "0.3rem", background: "rgba(255,255,255,0.02)", padding: "0.2rem", borderRadius: "10px", border: "1px solid var(--glass-border)", flexWrap: "wrap" }}>
+        <div style={{ display: "flex", gap: "0.3rem", background: "var(--bg-card)", padding: "0.28rem", borderRadius: "12px", border: "1px solid var(--glass-border)", boxShadow: "var(--glass-shadow)", flexWrap: "wrap" }}>
           {[
-            { id: "ALL", label: "All", color: "var(--text-main)" },
-            { id: "PRESENT", label: "Present", color: "var(--brand-accent)" },
-            { id: "BREAK", label: "Break", color: "#f59e0b" },
-            { id: "ENDED", label: "Ended", color: "var(--brand-secondary)" },
+            { id: "ALL", label: "All", color: "var(--brand-primary)" },
+            { id: "PRESENT", label: "Present", color: "var(--status-success)" },
+            { id: "BREAK", label: "Break", color: "var(--status-warning)" },
+            { id: "ENDED", label: "Ended", color: "var(--status-danger)" },
             { id: "ABSENT", label: "Absent", color: "var(--text-muted)" },
           ].map((tab) => {
             const isActive = statusFilter === tab.id;
-            const statusStyle = STATUS_MAP[tab.id === "PRESENT" ? "SHIFT_STARTED" : tab.id === "BREAK" ? "ON_BREAK" : tab.id === "ENDED" ? "SHIFT_ENDED" : tab.id === "ABSENT" ? "NOT_STARTED" : "NOT_STARTED"];
+            const statusStyle = STATUS_MAP[tab.id === "PRESENT" ? "SHIFT_STARTED" : tab.id === "BREAK" ? "ON_BREAK" : tab.id === "ENDED" ? "SHIFT_ENDED" : "NOT_STARTED"];
             const activeColor = tab.id === "ALL" ? "var(--brand-primary-light)" : statusStyle.color;
             
             return (
@@ -415,14 +420,14 @@ export default function AttendanceHistoryPage() {
                 type="button"
                 onClick={() => setStatusFilter(tab.id as any)}
                 style={{
-                  padding: "0.35rem 0.75rem",
+                  padding: "0.38rem 0.8rem",
                   fontSize: "0.75rem",
-                  borderRadius: "8px",
-                  border: "none",
+                  borderRadius: "9px",
+                  border: isActive ? `1px solid ${tab.id === "ALL" ? "rgba(124, 58, 237, 0.35)" : `${activeColor}40`}` : "1px solid transparent",
                   cursor: "pointer",
                   fontFamily: "var(--font-heading)",
                   fontWeight: isActive ? 800 : 600,
-                  background: isActive ? "rgba(255,255,255,0.05)" : "transparent",
+                  background: isActive ? (tab.id === "ALL" ? "rgba(124, 58, 237, 0.14)" : `${activeColor}18`) : "transparent",
                   color: isActive ? activeColor : "var(--text-muted)",
                   transition: "all 0.2s ease",
                 }}
@@ -519,26 +524,28 @@ export default function AttendanceHistoryPage() {
               <div
                 key={item.id}
                 style={{
-                  borderRadius: "18px", overflow: "hidden",
-                  background: "rgba(12,12,18,0.7)",
-                  border: "1px solid rgba(255,255,255,0.07)",
-                  backdropFilter: "blur(20px)",
-                  padding: "1.1rem 1.25rem",
-                  display: "flex", flexDirection: "column", gap: "0.75rem",
+                  borderRadius: "20px", overflow: "hidden",
+                  background: "var(--bg-card)",
+                  border: "1px solid var(--glass-border)",
+                  boxShadow: "var(--glass-shadow)",
+                  padding: "1.15rem 1.25rem",
+                  display: "flex", flexDirection: "column", gap: "0.8rem",
                   position: "relative",
-                  transition: "transform 0.2s, box-shadow 0.2s"
+                  transition: "transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease"
                 }}
                 onMouseEnter={e => {
                   e.currentTarget.style.transform = "translateY(-3px)";
-                  e.currentTarget.style.boxShadow = `0 12px 30px ${c1}18, 0 4px 20px rgba(0,0,0,0.5)`;
+                  e.currentTarget.style.borderColor = `${c1}55`;
+                  e.currentTarget.style.boxShadow = `0 14px 30px ${c1}1f, var(--glass-shadow)`;
                 }}
                 onMouseLeave={e => {
                   e.currentTarget.style.transform = "";
-                  e.currentTarget.style.boxShadow = "";
+                  e.currentTarget.style.borderColor = "var(--glass-border)";
+                  e.currentTarget.style.boxShadow = "var(--glass-shadow)";
                 }}
               >
                 {/* Top border accent line */}
-                <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "3px", background: `linear-gradient(90deg, ${c1}, ${c2})` }} />
+                <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "3.5px", background: `linear-gradient(90deg, ${c1}, ${c2})` }} />
 
                 {/* Avatar + Profile Title Row */}
                 <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
@@ -578,27 +585,27 @@ export default function AttendanceHistoryPage() {
 
                 {/* Grid stats: Check-in, Out, Break & Work Duration */}
                 <div style={{
-                  display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.5rem",
-                  background: "rgba(0,0,0,0.2)", padding: "0.65rem 0.85rem", borderRadius: "12px",
-                  border: "1px solid rgba(255,255,255,0.03)"
+                  display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.55rem",
+                  background: "var(--bg-elevated)", padding: "0.75rem 0.9rem", borderRadius: "14px",
+                  border: "1px solid var(--glass-border)"
                 }}>
                   <div>
                     <span style={{ display: "block", fontSize: "0.6rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Clock In</span>
-                    <span style={{ fontSize: "0.8rem", fontWeight: 700, fontFamily: "monospace" }}>{formatTime(item.startTime)}</span>
+                    <span style={{ fontSize: "0.82rem", fontWeight: 700, fontFamily: "monospace", color: "var(--text-main)" }}>{formatTime(item.startTime)}</span>
                   </div>
                   <div>
                     <span style={{ display: "block", fontSize: "0.6rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Clock Out</span>
-                    <span style={{ fontSize: "0.8rem", fontWeight: 700, fontFamily: "monospace" }}>{formatTime(item.endTime)}</span>
+                    <span style={{ fontSize: "0.82rem", fontWeight: 700, fontFamily: "monospace", color: "var(--text-main)" }}>{formatTime(item.endTime)}</span>
                   </div>
-                  <div style={{ borderTop: "1px solid rgba(255,255,255,0.05)", paddingTop: "0.4rem", marginTop: "0.1rem" }}>
+                  <div style={{ borderTop: "1px solid var(--glass-border)", paddingTop: "0.45rem", marginTop: "0.1rem" }}>
                     <span style={{ display: "block", fontSize: "0.6rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Break</span>
-                    <span style={{ fontSize: "0.8rem", fontWeight: 800, fontFamily: "monospace", color: item.breakTimeStr !== "--" ? "#f59e0b" : "var(--text-muted)" }}>
+                    <span style={{ fontSize: "0.82rem", fontWeight: 800, fontFamily: "monospace", color: item.breakTimeStr !== "--" ? "var(--status-warning)" : "var(--text-muted)" }}>
                       {item.breakTimeStr}
                     </span>
                   </div>
-                  <div style={{ borderTop: "1px solid rgba(255,255,255,0.05)", paddingTop: "0.4rem", marginTop: "0.1rem" }}>
+                  <div style={{ borderTop: "1px solid var(--glass-border)", paddingTop: "0.45rem", marginTop: "0.1rem" }}>
                     <span style={{ display: "block", fontSize: "0.6rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Worked</span>
-                    <span style={{ fontSize: "0.8rem", fontWeight: 900, fontFamily: "monospace", color: item.workTimeStr !== "--" ? "var(--brand-accent)" : "var(--text-muted)" }}>
+                    <span style={{ fontSize: "0.82rem", fontWeight: 900, fontFamily: "monospace", color: item.workTimeStr !== "--" ? "var(--status-success)" : "var(--text-muted)" }}>
                       {item.workTimeStr}
                     </span>
                   </div>
@@ -607,14 +614,12 @@ export default function AttendanceHistoryPage() {
                 {/* Footer Actions Row */}
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "0.5rem" }}>
                   <Link href={`/admin/staff/${item.id}`} style={{
-                    textAlign: "center", padding: "0.45rem",
-                    background: "rgba(255,255,255,0.03)",
-                    border: "1px solid rgba(255,255,255,0.06)", borderRadius: "10px",
+                    textAlign: "center", padding: "0.48rem",
+                    background: "var(--bg-elevated)",
+                    border: "1px solid var(--glass-border)", borderRadius: "10px",
                     fontSize: "0.75rem", fontWeight: 700, color: "var(--text-muted)",
                     display: "block", transition: "all 0.2s"
                   }}
-                  onMouseEnter={e => { e.currentTarget.style.background = "rgba(255,255,255,0.08)"; }}
-                  onMouseLeave={e => { e.currentTarget.style.background = "rgba(255,255,255,0.03)"; }}
                   >
                     Profile 👤
                   </Link>
@@ -622,10 +627,10 @@ export default function AttendanceHistoryPage() {
                     type="button"
                     onClick={() => openCorrection(item)}
                     style={{
-                      textAlign: "center", padding: "0.45rem",
-                      background: "rgba(124, 58, 237, 0.12)",
-                      border: "1px solid rgba(124, 58, 237, 0.25)", borderRadius: "10px",
-                      fontSize: "0.72rem", fontWeight: 700, color: "var(--brand-primary-light)",
+                      textAlign: "center", padding: "0.48rem",
+                      background: "rgba(124, 58, 237, 0.14)",
+                      border: "1px solid rgba(124, 58, 237, 0.3)", borderRadius: "10px",
+                      fontSize: "0.73rem", fontWeight: 800, color: "var(--brand-primary-light)",
                       cursor: "pointer", transition: "all 0.2s"
                     }}
                   >

@@ -3,7 +3,12 @@
 import React, { useEffect, useState } from "react";
 
 const GRAD_PALETTES = [
-  ["#685d76", "#51485c"],
+  ["#7c3aed", "#4c1d95"],
+  ["#2563eb", "#1d4ed8"],
+  ["#059669", "#047857"],
+  ["#db2777", "#9d174d"],
+  ["#d97706", "#b45309"],
+  ["#0891b2", "#0e7490"],
 ];
 
 const TerminalIcon = () => (
@@ -111,24 +116,26 @@ export default function SlotManagement() {
             <div 
               key={slot.id} 
               style={{
-                borderRadius: "18px", overflow: "hidden",
-                background: "rgba(12,12,18,0.7)",
-                border: "1px solid rgba(255,255,255,0.07)",
-                backdropFilter: "blur(20px)",
+                borderRadius: "20px", overflow: "hidden",
+                background: "var(--bg-card)",
+                border: "1px solid var(--glass-border)",
+                boxShadow: "var(--glass-shadow)",
                 padding: "1.25rem 1.4rem",
                 display: "flex",
                 flexDirection: "column",
                 gap: "0.75rem",
                 position: "relative",
-                transition: "transform 0.2s, box-shadow 0.2s",
+                transition: "transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease",
               }}
               onMouseEnter={e => {
                 e.currentTarget.style.transform = "translateY(-3px)";
-                e.currentTarget.style.boxShadow = `0 12px 30px ${c1}18, 0 4px 20px rgba(0,0,0,0.5)`;
+                e.currentTarget.style.borderColor = `${c1}55`;
+                e.currentTarget.style.boxShadow = `0 14px 32px ${c1}1f, var(--glass-shadow)`;
               }}
               onMouseLeave={e => {
                 e.currentTarget.style.transform = "";
-                e.currentTarget.style.boxShadow = "";
+                e.currentTarget.style.borderColor = "var(--glass-border)";
+                e.currentTarget.style.boxShadow = "var(--glass-shadow)";
               }}
             >
               {/* Colored top accent bar */}
