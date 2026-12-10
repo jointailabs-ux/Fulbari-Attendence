@@ -24,17 +24,26 @@ interface RosterItem {
   breaks: BreakLog[];
 }
 
-function Avatar({ name }: { name: string }) {
+function Avatar({ name, dotColor }: { name: string; dotColor: string }) {
   const initials = name.split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase();
   return (
-    <div style={{
-      width: "44px", height: "44px", borderRadius: "12px", flexShrink: 0,
-      background: "var(--glass-hover)",
-      display: "flex", alignItems: "center", justifyContent: "center",
-      fontWeight: 900, fontSize: "0.95rem", color: "var(--brand-primary-light)",
-      border: "1px solid var(--glass-border)",
-    }}>
-      {initials}
+    <div style={{ position: "relative", width: "48px", height: "48px", flexShrink: 0 }}>
+      <div style={{
+        width: "48px", height: "48px", borderRadius: "50%",
+        background: "linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%)",
+        display: "flex", alignItems: "center", justifyContent: "center",
+        fontWeight: 900, fontSize: "1rem", color: "#ffffff",
+        boxShadow: "0 6px 14px rgba(109, 40, 217, 0.28)",
+      }}>
+        {initials}
+      </div>
+      <span style={{
+        position: "absolute", right: 0, bottom: 0,
+        width: "13px", height: "13px", borderRadius: "50%",
+        background: dotColor,
+        border: "2.5px solid var(--bg-card)",
+        boxShadow: `0 0 0 1px ${dotColor}40`
+      }} />
     </div>
   );
 }
@@ -361,51 +370,110 @@ export default function DailyRosterMonitor({ roster }: { roster: RosterItem[] })
 
   return (
     <>
-      <section style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "1rem" }}>
-          <div>
-            <h2 style={{ fontSize: "1.5rem", margin: 0 }} className="text-gradient">Daily Attendance Monitor</h2>
-            <p style={{ fontSize: "0.8rem", color: "var(--text-muted)", margin: "0.2rem 0 0 0" }}>Real-time status roster of all active personnel.</p>
+      <section style={{ display: "flex", flexDirection: "column", gap: "1.15rem" }}>
+        {/* Deep Violet Header Banner */}
+        <div style={{
+          borderRadius: "22px",
+          background: "linear-gradient(135deg, #4c1d95 0%, #6d28d9 55%, #7c3aed 100%)",
+          padding: "1.2rem 1.4rem",
+          boxShadow: "0 12px 28px rgba(109, 40, 217, 0.24)",
+          position: "relative",
+          overflow: "hidden",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: "1rem"
+        }}>
+          <div style={{ position: "absolute", right: "-20px", top: "-25px", width: "140px", height: "140px", borderRadius: "50%", background: "rgba(255,255,255,0.07)", pointerEvents: "none" }} />
+          <div style={{ display: "flex", alignItems: "center", gap: "0.85rem", position: "relative", zIndex: 1 }}>
+            <div style={{ width: "44px", height: "44px", borderRadius: "14px", background: "rgba(255,255,255,0.16)", border: "1px solid rgba(255,255,255,0.28)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.3rem", flexShrink: 0 }}>
+              📅
+            </div>
+            <div>
+              <h2 style={{ fontSize: "1.4rem", fontWeight: 900, margin: 0, color: "#ffffff", fontFamily: "var(--font-heading)" }}>Daily Attendance Monitor</h2>
+              <p style={{ fontSize: "0.8rem", color: "rgba(255,255,255,0.86)", margin: "0.15rem 0 0 0" }}>Real-time status roster of all active personnel</p>
+            </div>
           </div>
+
+          <input
+            type="date"
+            value={selectedDate}
+            onChange={e => setSelectedDate(e.target.value)}
+            style={{
+              position: "relative", zIndex: 1,
+              padding: "0.48rem 0.95rem",
+              borderRadius: "999px",
+              background: "rgba(255,255,255,0.18)",
+              border: "1px solid rgba(255,255,255,0.32)",
+              color: "#ffffff",
+              fontSize: "0.84rem",
+              fontWeight: 700,
+              cursor: "pointer",
+              outline: "none",
+              colorScheme: "dark",
+              fontFamily: "var(--font-body)"
+            }}
+          />
         </div>
 
-        {/* Controls */}
+        {/* Search & Filter Dropdowns */}
         <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", alignItems: "center" }}>
           <div style={{ position: "relative", flex: "1", minWidth: "220px" }}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ position: "absolute", left: "0.85rem", top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)", pointerEvents: "none" }}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" style={{ position: "absolute", left: "1rem", top: "50%", transform: "translateY(-50%)", color: "var(--text-muted)", pointerEvents: "none" }}>
               <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
             </svg>
-            <input type="text" className="input-modern" placeholder="Search staff, location, slot…" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} style={{ paddingLeft: "2.3rem", paddingTop: "0.5rem", paddingBottom: "0.5rem", fontSize: "0.85rem" }} />
+            <input type="text" className="input-modern" placeholder="Search staff, location, slot..." value={searchQuery} onChange={e => setSearchQuery(e.target.value)} style={{ paddingLeft: "2.5rem", paddingTop: "0.58rem", paddingBottom: "0.58rem", fontSize: "0.85rem", borderRadius: "999px" }} />
           </div>
 
-          <input type="date" className="input-modern" value={selectedDate} onChange={e => setSelectedDate(e.target.value)} style={{ width: "150px", paddingTop: "0.5rem", paddingBottom: "0.5rem", fontSize: "0.85rem", cursor: "pointer" }} />
-
-          <select className="input-modern" value={selectedOutlet} onChange={e => setSelectedOutlet(e.target.value)} style={{ width: "150px", paddingTop: "0.5rem", paddingBottom: "0.5rem", fontSize: "0.85rem", cursor: "pointer" }}>
+          <select className="input-modern" value={selectedOutlet} onChange={e => setSelectedOutlet(e.target.value)} style={{ width: "160px", paddingTop: "0.58rem", paddingBottom: "0.58rem", fontSize: "0.85rem", cursor: "pointer", borderRadius: "999px" }}>
             <option value="ALL">All Outlets</option>
             {uniqueOutlets.map(o => <option key={o} value={o}>{o}</option>)}
           </select>
 
-          <select className="input-modern" value={selectedSlot} onChange={e => setSelectedSlot(e.target.value)} style={{ width: "150px", paddingTop: "0.5rem", paddingBottom: "0.5rem", fontSize: "0.85rem", cursor: "pointer" }}>
+          <select className="input-modern" value={selectedSlot} onChange={e => setSelectedSlot(e.target.value)} style={{ width: "155px", paddingTop: "0.58rem", paddingBottom: "0.58rem", fontSize: "0.85rem", cursor: "pointer", borderRadius: "999px" }}>
             <option value="ALL">All Slots</option>
             {uniqueSlots.map(s => <option key={s} value={s}>{s}</option>)}
           </select>
+        </div>
 
-          <div style={{ display: "flex", gap: "0.3rem", background: "rgba(255,255,255,0.02)", padding: "0.2rem", borderRadius: "10px", border: "1px solid var(--glass-border)", flexWrap: "wrap" }}>
-            {([
-              { id: "ALL",     label: "All",     activeColor: "var(--brand-primary-light)" },
-              { id: "PRESENT", label: "Present", activeColor: "#10b981" },
-              { id: "BREAK",   label: "Break",   activeColor: "#f59e0b" },
-              { id: "ENDED",   label: "Ended",   activeColor: "#f43f5e" },
-              { id: "ABSENT",  label: "Absent",  activeColor: "#94a3b8" },
-            ] as const).map(tab => {
-              const isActive = filter === tab.id;
-              return (
-                <button key={tab.id} type="button" onClick={() => setFilter(tab.id as any)} style={{ padding: "0.35rem 0.75rem", fontSize: "0.75rem", borderRadius: "8px", border: "none", cursor: "pointer", fontFamily: "var(--font-heading)", fontWeight: isActive ? 800 : 600, background: isActive ? "rgba(255,255,255,0.05)" : "transparent", color: isActive ? tab.activeColor : "var(--text-muted)", transition: "all 0.2s ease" }}>
-                  {tab.label} ({counts[tab.id as keyof typeof counts]})
-                </button>
-              );
-            })}
-          </div>
+        {/* Status Filter Pills */}
+        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", alignItems: "center" }}>
+          {([
+            { id: "ALL",     label: "All",     icon: "👥", activeBg: "linear-gradient(135deg, #6d28d9, #7c3aed)", activeColor: "#ffffff", dotColor: "#7c3aed" },
+            { id: "PRESENT", label: "Present", icon: "✓",  activeBg: "rgba(16, 185, 129, 0.14)", activeColor: "var(--status-success)", dotColor: "#10b981" },
+            { id: "BREAK",   label: "Break",   icon: "☕", activeBg: "rgba(245, 158, 11, 0.14)", activeColor: "var(--status-warning)", dotColor: "#f59e0b" },
+            { id: "ENDED",   label: "Ended",   icon: "🏁", activeBg: "rgba(244, 63, 94, 0.14)",  activeColor: "var(--status-danger)",  dotColor: "#f43f5e" },
+            { id: "ABSENT",  label: "Absent",  icon: "✕",  activeBg: "rgba(148, 163, 184, 0.16)", activeColor: "var(--text-main)",   dotColor: "#94a3b8" },
+          ] as const).map(tab => {
+            const isActive = filter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setFilter(tab.id as any)}
+                style={{
+                  padding: "0.42rem 0.9rem",
+                  fontSize: "0.78rem",
+                  borderRadius: "999px",
+                  border: isActive ? (tab.id === "ALL" ? "1px solid transparent" : `1px solid ${tab.dotColor}50`) : "1px solid var(--glass-border)",
+                  cursor: "pointer",
+                  fontFamily: "var(--font-heading)",
+                  fontWeight: 800,
+                  background: isActive ? tab.activeBg : "var(--bg-card)",
+                  color: isActive ? tab.activeColor : "var(--text-muted)",
+                  boxShadow: isActive && tab.id === "ALL" ? "0 4px 12px rgba(109, 40, 217, 0.28)" : "var(--glass-shadow)",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "0.35rem",
+                  transition: "all 0.2s ease"
+                }}
+              >
+                <span style={{ color: isActive ? tab.activeColor : tab.dotColor, fontSize: "0.76rem" }}>{tab.icon}</span>
+                {tab.label} ({counts[tab.id as keyof typeof counts]})
+              </button>
+            );
+          })}
         </div>
 
         {/* Roster cards */}
@@ -420,82 +488,91 @@ export default function DailyRosterMonitor({ roster }: { roster: RosterItem[] })
             <p style={{ color: "var(--text-muted)", fontSize: "0.85rem" }}>No personnel found for the selected criteria.</p>
           </div>
         ) : (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))", gap: "1rem" }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(310px, 1fr))", gap: "1rem" }}>
             {filteredRoster.map((item) => {
               const badge = item.adjustment
                 ? item.adjustment.status === "PRESENT"
-                  ? { label: "Present (manual)", color: "#10b981", bg: "rgba(16,185,129,0.1)", icon: "✓" }
-                  : { label: "Absent (manual)", color: "#94a3b8", bg: "rgba(148,163,184,0.08)", icon: "✕" }
-                : STATUS_MAP[item.state] || STATUS_MAP.NOT_STARTED;
+                  ? { label: "Present (manual)", color: "#10b981", bg: "rgba(16,185,129,0.12)", icon: "●" }
+                  : { label: "Absent (manual)", color: "#94a3b8", bg: "rgba(148,163,184,0.12)", icon: "○" }
+                : item.state === "SHIFT_STARTED"
+                  ? { label: "Working / Present", color: "#10b981", bg: "rgba(16,185,129,0.12)", icon: "●" }
+                  : item.state === "ON_BREAK"
+                    ? { label: "On Break", color: "#f59e0b", bg: "rgba(245,158,11,0.12)", icon: "●" }
+                    : item.state === "SHIFT_ENDED"
+                      ? { label: "Shift Ended", color: "#f43f5e", bg: "rgba(244,63,94,0.12)", icon: "●" }
+                      : { label: "Not Started / Absent", color: "#64748b", bg: "rgba(148,163,184,0.12)", icon: "○" };
               const hasActivity = item.state !== "NOT_STARTED" && !!item.startTime;
 
               return (
                 <div key={item.id}
-                  style={{ borderRadius: "18px", overflow: "hidden", background: "rgba(12,12,18,0.7)", border: "1px solid rgba(255,255,255,0.07)", backdropFilter: "blur(20px)", padding: "1.1rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.75rem", position: "relative", transition: "transform 0.2s, box-shadow 0.2s" }}
-                  onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-3px)"; e.currentTarget.style.boxShadow = "0 8px 24px rgba(0,0,0,0.12)"; }}
-                  onMouseLeave={e => { e.currentTarget.style.transform = ""; e.currentTarget.style.boxShadow = ""; }}
+                  style={{ borderRadius: "22px", overflow: "hidden", background: "var(--bg-card)", border: "1px solid var(--glass-border)", boxShadow: "var(--glass-shadow)", padding: "1.15rem 1.25rem", display: "flex", flexDirection: "column", gap: "0.85rem", position: "relative", transition: "transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease" }}
+                  onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.borderColor = "rgba(124, 58, 237, 0.35)"; e.currentTarget.style.boxShadow = "0 14px 30px rgba(109, 40, 217, 0.14), var(--glass-shadow)"; }}
+                  onMouseLeave={e => { e.currentTarget.style.transform = ""; e.currentTarget.style.borderColor = "var(--glass-border)"; e.currentTarget.style.boxShadow = "var(--glass-shadow)"; }}
                 >
-                  {/* Top accent */}
-                  <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "3px", background: "var(--brand-primary)" }} />
-
-                  {/* Avatar + Name */}
-                  <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-                    <Avatar name={item.name} />
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <p style={{ fontWeight: 800, fontSize: "0.95rem", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{item.name}</p>
-                      <p style={{ fontSize: "0.72rem", color: "var(--text-muted)" }}>🏷️ {item.slotName}</p>
+                  {/* Header: Avatar + Name/Slot/Location + Status Pill */}
+                  <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "0.65rem" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", minWidth: 0 }}>
+                      <Avatar name={item.name} dotColor={badge.color} />
+                      <div style={{ minWidth: 0 }}>
+                        <p style={{ fontWeight: 900, fontSize: "1rem", margin: 0, color: "var(--text-main)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{item.name}</p>
+                        <p style={{ fontSize: "0.72rem", color: "var(--text-muted)", margin: "0.15rem 0 0 0", fontWeight: 700 }}>☕ {item.slotName}</p>
+                        <p style={{ fontSize: "0.7rem", color: "var(--text-muted)", margin: "0.1rem 0 0 0" }}>📍 {item.location}</p>
+                      </div>
                     </div>
-                  </div>
 
-                  {/* Location + Status */}
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem" }}>
-                    <span style={{ padding: "0.2rem 0.55rem", background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", borderRadius: "6px", fontSize: "0.7rem", color: "var(--text-muted)", fontWeight: 600 }}>📍 {item.location}</span>
-                    <span style={{ padding: "0.25rem 0.6rem", borderRadius: "6px", background: badge.bg, border: `1px solid ${badge.color}25`, fontSize: "0.68rem", fontWeight: 800, color: badge.color, display: "inline-flex", alignItems: "center", gap: "0.25rem" }}>
+                    <span style={{ padding: "0.28rem 0.65rem", borderRadius: "999px", background: badge.bg, border: `1px solid ${badge.color}30`, fontSize: "0.68rem", fontWeight: 800, color: badge.color, display: "inline-flex", alignItems: "center", gap: "0.3rem", flexShrink: 0, whiteSpace: "nowrap" }}>
                       <span>{badge.icon}</span> {badge.label}
                     </span>
                   </div>
+
                   {item.adjustment?.reason && (
                     <p style={{ margin: "-0.35rem 0 0", fontSize: "0.7rem", color: "var(--text-muted)" }}>
                       Correction note: {item.adjustment.reason}
                     </p>
                   )}
 
-                  {/* Stats grid */}
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.5rem", background: "rgba(0,0,0,0.2)", padding: "0.65rem 0.85rem", borderRadius: "12px", border: "1px solid rgba(255,255,255,0.03)" }}>
-                    <div>
-                      <span style={{ display: "block", fontSize: "0.6rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Clock In</span>
-                      <span style={{ fontSize: "0.8rem", fontWeight: 700, fontFamily: "monospace" }}>{fmtCard(item.startTime)}</span>
+                  {/* Time Stats Panel */}
+                  <div style={{ background: "var(--bg-elevated)", padding: "0.8rem 0.9rem", borderRadius: "16px", border: "1px solid var(--glass-border)", display: "flex", flexDirection: "column", gap: "0.65rem" }}>
+                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "0.5rem" }}>
+                      <div style={{ borderRight: "1px solid var(--glass-border)", paddingRight: "0.4rem" }}>
+                        <span style={{ display: "block", fontSize: "0.58rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>🕒 Clock In</span>
+                        <span style={{ fontSize: "0.84rem", fontWeight: 800, fontFamily: "monospace", color: "var(--text-main)" }}>{fmtCard(item.startTime)}</span>
+                      </div>
+                      <div style={{ borderRight: "1px solid var(--glass-border)", paddingRight: "0.4rem" }}>
+                        <span style={{ display: "block", fontSize: "0.58rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>🕒 Clock Out</span>
+                        <span style={{ fontSize: "0.84rem", fontWeight: 800, fontFamily: "monospace", color: "var(--text-main)" }}>{fmtCard(item.endTime)}</span>
+                      </div>
+                      <div>
+                        <span style={{ display: "block", fontSize: "0.58rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>☕ Break</span>
+                        <span style={{ fontSize: "0.84rem", fontWeight: 900, fontFamily: "monospace", color: item.breakTimeStr && item.breakTimeStr !== "--" ? "var(--status-warning)" : "var(--text-muted)" }}>{item.breakTimeStr || "--"}</span>
+                      </div>
                     </div>
-                    <div>
-                      <span style={{ display: "block", fontSize: "0.6rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Clock Out</span>
-                      <span style={{ fontSize: "0.8rem", fontWeight: 700, fontFamily: "monospace" }}>{fmtCard(item.endTime)}</span>
-                    </div>
-                    <div style={{ borderTop: "1px solid rgba(255,255,255,0.05)", paddingTop: "0.4rem", marginTop: "0.1rem" }}>
-                      <span style={{ display: "block", fontSize: "0.6rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Break</span>
-                      <span style={{ fontSize: "0.8rem", fontWeight: 800, fontFamily: "monospace", color: item.breakTimeStr && item.breakTimeStr !== "--" ? "#f59e0b" : "var(--text-muted)" }}>{item.breakTimeStr || "--"}</span>
-                    </div>
-                    <div style={{ borderTop: "1px solid rgba(255,255,255,0.05)", paddingTop: "0.4rem", marginTop: "0.1rem" }}>
-                      <span style={{ display: "block", fontSize: "0.6rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Worked</span>
-                      <span style={{ fontSize: "0.8rem", fontWeight: 900, fontFamily: "monospace", color: item.workTimeStr && item.workTimeStr !== "--" ? "var(--brand-accent)" : "var(--text-muted)" }}>{item.workTimeStr || "--"}</span>
+
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: "0.45rem", borderTop: "1px solid var(--glass-border)" }}>
+                      <span style={{ fontSize: "0.62rem", color: "var(--text-muted)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.04em" }}>💼 Worked</span>
+                      {item.workTimeStr && item.workTimeStr !== "--" ? (
+                        <span style={{ padding: "0.2rem 0.65rem", borderRadius: "999px", background: "rgba(16, 185, 129, 0.14)", color: "var(--status-success)", fontSize: "0.8rem", fontWeight: 900, fontFamily: "monospace" }}>
+                          {item.workTimeStr}
+                        </span>
+                      ) : (
+                        <span style={{ fontSize: "0.8rem", fontWeight: 700, color: "var(--text-muted)", fontFamily: "monospace" }}>--</span>
+                      )}
                     </div>
                   </div>
 
                   {/* Action buttons */}
-                  <div style={{ display: "flex", gap: "0.5rem" }}>
-                    {/* Advance */}
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "0.5rem" }}>
                     <button type="button" onClick={() => setAdvanceModal(item)}
-                      style={{ flex: 1, padding: "0.5rem 0.4rem", background: "var(--glass-hover)", border: "1px solid var(--glass-border)", borderRadius: "10px", cursor: "pointer", fontSize: "0.72rem", fontWeight: 700, color: "var(--brand-primary-light)", transition: "all 0.2s", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem" }}
-                    >💳 Advance</button>
+                      style={{ padding: "0.52rem 0.5rem", background: "linear-gradient(135deg, #6d28d9, #7c3aed)", border: "none", borderRadius: "999px", cursor: "pointer", fontSize: "0.74rem", fontWeight: 800, color: "#ffffff", boxShadow: "0 4px 12px rgba(109, 40, 217, 0.25)", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem" }}
+                    >📊 Advance</button>
 
-                    {/* Activity */}
                     <button type="button" onClick={() => hasActivity && setActivityModal(item)} disabled={!hasActivity}
                       title={hasActivity ? "View today's activity" : "No activity recorded"}
-                      style={{ flex: 1, padding: "0.5rem 0.4rem", background: hasActivity ? "var(--glass-hover)" : "transparent", border: "1px solid var(--glass-border)", borderRadius: "10px", cursor: hasActivity ? "pointer" : "not-allowed", fontSize: "0.72rem", fontWeight: 700, color: hasActivity ? "var(--brand-primary-light)" : "var(--text-muted)", transition: "all 0.2s", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem", opacity: hasActivity ? 1 : 0.5 }}
+                      style={{ padding: "0.52rem 0.5rem", background: "var(--bg-elevated)", border: "1px solid var(--glass-border)", borderRadius: "999px", cursor: hasActivity ? "pointer" : "not-allowed", fontSize: "0.74rem", fontWeight: 800, color: hasActivity ? "var(--brand-primary-light)" : "var(--text-muted)", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem", opacity: hasActivity ? 1 : 0.5 }}
                     >📋 Activity</button>
 
-                    {/* Profile */}
                     <Link href={`/admin/staff/${item.id}`}
-                      style={{ flex: 1.2, textAlign: "center", padding: "0.5rem 0.4rem", background: "var(--glass-hover)", border: "1px solid var(--glass-border)", borderRadius: "10px", fontSize: "0.72rem", fontWeight: 700, color: "var(--brand-primary-light)", display: "flex", alignItems: "center", justifyContent: "center", transition: "all 0.2s", gap: "0.25rem" }}
+                      style={{ padding: "0.52rem 0.5rem", background: "var(--bg-elevated)", border: "1px solid var(--glass-border)", borderRadius: "999px", fontSize: "0.74rem", fontWeight: 800, color: "var(--brand-primary-light)", display: "flex", alignItems: "center", justifyContent: "center", gap: "0.3rem" }}
                     >👤 Profile</Link>
                   </div>
                 </div>

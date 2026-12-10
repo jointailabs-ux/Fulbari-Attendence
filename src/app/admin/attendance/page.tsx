@@ -26,18 +26,26 @@ const GRAD_PALETTES = [
   ["#0891b2", "#0e7490"],
 ];
 
-function Avatar({ name, index }: { name: string; index: number }) {
+function Avatar({ name, index, dotColor }: { name: string; index: number; dotColor: string }) {
   const [c1, c2] = GRAD_PALETTES[index % GRAD_PALETTES.length];
   const initials = name.split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase();
   return (
-    <div style={{
-      width: "44px", height: "44px", borderRadius: "12px", flexShrink: 0,
-      background: `linear-gradient(135deg, ${c1}, ${c2})`,
-      display: "flex", alignItems: "center", justifyContent: "center",
-      fontWeight: 900, fontSize: "0.95rem", color: "white",
-      boxShadow: `0 4px 10px ${c1}40`,
-    }}>
-      {initials}
+    <div style={{ position: "relative", width: "48px", height: "48px", flexShrink: 0 }}>
+      <div style={{
+        width: "48px", height: "48px", borderRadius: "50%",
+        background: `linear-gradient(135deg, ${c1}, ${c2})`,
+        display: "flex", alignItems: "center", justifyContent: "center",
+        fontWeight: 900, fontSize: "0.98rem", color: "white",
+        boxShadow: `0 6px 14px ${c1}40`,
+      }}>
+        {initials}
+      </div>
+      <span style={{
+        position: "absolute", right: 0, bottom: 0,
+        width: "13px", height: "13px", borderRadius: "50%",
+        background: dotColor,
+        border: "2.5px solid var(--bg-card)",
+      }} />
     </div>
   );
 }
@@ -547,32 +555,23 @@ export default function AttendanceHistoryPage() {
                 {/* Top border accent line */}
                 <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "3.5px", background: `linear-gradient(90deg, ${c1}, ${c2})` }} />
 
-                {/* Avatar + Profile Title Row */}
-                <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-                  <Avatar name={item.name} index={idx} />
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <p style={{ fontWeight: 800, fontSize: "0.95rem", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{item.name}</p>
-                    <p style={{ fontSize: "0.72rem", color: "var(--text-muted)" }}>
-                      🏷️ {item.slotName}
-                    </p>
+                {/* Avatar + Profile Title Row + Status */}
+                <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "0.65rem" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", minWidth: 0 }}>
+                    <Avatar name={item.name} index={idx} dotColor={badge.color} />
+                    <div style={{ minWidth: 0 }}>
+                      <p style={{ fontWeight: 900, fontSize: "0.98rem", margin: 0, color: "var(--text-main)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{item.name}</p>
+                      <p style={{ fontSize: "0.72rem", color: "var(--text-muted)", margin: "0.15rem 0 0 0", fontWeight: 700 }}>☕ {item.slotName}</p>
+                      <p style={{ fontSize: "0.7rem", color: "var(--text-muted)", margin: "0.1rem 0 0 0" }}>📍 {item.location}</p>
+                    </div>
                   </div>
-                </div>
-
-                {/* Info Location & Status Badges */}
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem" }}>
-                  <span style={{
-                    padding: "0.2rem 0.55rem", background: "rgba(255,255,255,0.04)",
-                    border: "1px solid rgba(255,255,255,0.08)", borderRadius: "6px",
-                    fontSize: "0.7rem", color: "var(--text-muted)", fontWeight: 600
-                  }}>
-                    📍 {item.location}
-                  </span>
                   
                   <span style={{
-                    padding: "0.25rem 0.6rem", borderRadius: "6px",
-                    background: badge.bg, border: `1px solid ${badge.color}25`,
+                    padding: "0.28rem 0.65rem", borderRadius: "999px",
+                    background: badge.bg, border: `1px solid ${badge.color}30`,
                     fontSize: "0.68rem", fontWeight: 800, color: badge.color,
-                    display: "inline-flex", alignItems: "center", gap: "0.25rem"
+                    display: "inline-flex", alignItems: "center", gap: "0.28rem",
+                    flexShrink: 0, whiteSpace: "nowrap"
                   }}>
                     <span>{badge.icon}</span> {badge.label}
                   </span>
@@ -583,31 +582,36 @@ export default function AttendanceHistoryPage() {
                   </p>
                 )}
 
-                {/* Grid stats: Check-in, Out, Break & Work Duration */}
+                {/* Grid stats: 3-col Clock In/Out/Break + Worked pill */}
                 <div style={{
-                  display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.55rem",
-                  background: "var(--bg-elevated)", padding: "0.75rem 0.9rem", borderRadius: "14px",
-                  border: "1px solid var(--glass-border)"
+                  background: "var(--bg-elevated)", padding: "0.8rem 0.9rem", borderRadius: "16px",
+                  border: "1px solid var(--glass-border)", display: "flex", flexDirection: "column", gap: "0.65rem"
                 }}>
-                  <div>
-                    <span style={{ display: "block", fontSize: "0.6rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Clock In</span>
-                    <span style={{ fontSize: "0.82rem", fontWeight: 700, fontFamily: "monospace", color: "var(--text-main)" }}>{formatTime(item.startTime)}</span>
+                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "0.5rem" }}>
+                    <div style={{ borderRight: "1px solid var(--glass-border)", paddingRight: "0.4rem" }}>
+                      <span style={{ display: "block", fontSize: "0.58rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>🕒 Clock In</span>
+                      <span style={{ fontSize: "0.82rem", fontWeight: 800, fontFamily: "monospace", color: "var(--text-main)" }}>{formatTime(item.startTime)}</span>
+                    </div>
+                    <div style={{ borderRight: "1px solid var(--glass-border)", paddingRight: "0.4rem" }}>
+                      <span style={{ display: "block", fontSize: "0.58rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>🕒 Clock Out</span>
+                      <span style={{ fontSize: "0.82rem", fontWeight: 800, fontFamily: "monospace", color: "var(--text-main)" }}>{formatTime(item.endTime)}</span>
+                    </div>
+                    <div>
+                      <span style={{ display: "block", fontSize: "0.58rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>☕ Break</span>
+                      <span style={{ fontSize: "0.82rem", fontWeight: 900, fontFamily: "monospace", color: item.breakTimeStr !== "--" ? "var(--status-warning)" : "var(--text-muted)" }}>
+                        {item.breakTimeStr}
+                      </span>
+                    </div>
                   </div>
-                  <div>
-                    <span style={{ display: "block", fontSize: "0.6rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Clock Out</span>
-                    <span style={{ fontSize: "0.82rem", fontWeight: 700, fontFamily: "monospace", color: "var(--text-main)" }}>{formatTime(item.endTime)}</span>
-                  </div>
-                  <div style={{ borderTop: "1px solid var(--glass-border)", paddingTop: "0.45rem", marginTop: "0.1rem" }}>
-                    <span style={{ display: "block", fontSize: "0.6rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Break</span>
-                    <span style={{ fontSize: "0.82rem", fontWeight: 800, fontFamily: "monospace", color: item.breakTimeStr !== "--" ? "var(--status-warning)" : "var(--text-muted)" }}>
-                      {item.breakTimeStr}
-                    </span>
-                  </div>
-                  <div style={{ borderTop: "1px solid var(--glass-border)", paddingTop: "0.45rem", marginTop: "0.1rem" }}>
-                    <span style={{ display: "block", fontSize: "0.6rem", color: "var(--text-muted)", fontWeight: 700, textTransform: "uppercase" }}>Worked</span>
-                    <span style={{ fontSize: "0.82rem", fontWeight: 900, fontFamily: "monospace", color: item.workTimeStr !== "--" ? "var(--status-success)" : "var(--text-muted)" }}>
-                      {item.workTimeStr}
-                    </span>
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", paddingTop: "0.45rem", borderTop: "1px solid var(--glass-border)" }}>
+                    <span style={{ fontSize: "0.62rem", color: "var(--text-muted)", fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.04em" }}>💼 Worked</span>
+                    {item.workTimeStr !== "--" ? (
+                      <span style={{ padding: "0.2rem 0.65rem", borderRadius: "999px", background: "rgba(16, 185, 129, 0.14)", color: "var(--status-success)", fontSize: "0.8rem", fontWeight: 900, fontFamily: "monospace" }}>
+                        {item.workTimeStr}
+                      </span>
+                    ) : (
+                      <span style={{ fontSize: "0.8rem", fontWeight: 700, color: "var(--text-muted)", fontFamily: "monospace" }}>--</span>
+                    )}
                   </div>
                 </div>
 
