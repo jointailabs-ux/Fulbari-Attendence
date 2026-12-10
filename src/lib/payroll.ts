@@ -131,7 +131,7 @@ export function calculateWeeklyFreeLeaves(
       const earned = daysWorked >= 6;
       if (earned) totalFreeLeaves++;
       breakdown.push({
-        weekLabel: `Week ${idx} (${mon} ${week.start}â€“${week.end})`,
+        weekLabel: `Week ${idx} (${mon} ${week.start} - ${week.end})`,
         daysWorked,
         daysInMonth: week.dates.length,
         earned,
